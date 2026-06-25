@@ -1,0 +1,25 @@
+# Foreign language markers for etymological filtering
+# Borrowed words have no Arabic morphological root - they are phonetic transcriptions
+FOREIGN_LANGUAGE_MARKERS = [
+    "du persan", "mot persan", "emprunt au persan", "apparenté au persan", "du vieux perse",
+    "from pers", "mot d’origine iranienne", "du grec", "mot grec", "emprunt au grec",
+    "emprunté au grec", "apparenté au grec", "via le grec", "du nom grec", "comme le grec",
+    "comp. le grec", "du toponyme grec", "mot italique", "du turc", "mot turc", "motturc",
+    "via le turc", "du vieux-turc", "emprunt au turc", "du pehlevi", "Du pehlevi",
+    "étymon pehlevi", "composition des mots pehlevis", "dont le pehlevi",
+    "apparenté au pehlevi", "d’un pehlevi reconstitué", "emprunt au pehlevi", "dans l’akkadien", "via l’akkadien",
+    "apparenté à l’akkadien", "rapprocher de l’akkadien", "du génois", "du sanskrit",
+    "d’origine sanskrite", "cf. sanskrit", "du pali", "du sumérien", "cf. sumérien",
+    "d’origine sumérienne", "du latin", "emprunt au latin", "du bas latin", "via le latin",
+    "de l’italien", "de l’ancien égyptien", "emprunt à l’égyptien", "du copte sahidique",
+    "du copte bohaïrique", "du copte", "mois copte", "mot d’origine copte", "de l’hébreu",
+    "emprunté à l’hébreu", "devin hébreux", "du syriaque", "mot syriaque",
+    "par l’intermédiaire du syriaque", "via le syriaque", "mois syriaque", "mois syrien",
+    "du calendrier syrien", "le sogdien", "emprunt à l’araméen", "mot d’origine araméenne",
+    "par l’araméen", "de l’araméen", "emprunt à l’espagnol", "emprunt au français",
+    "du français", "du francique", "de l’allemand", "mot d’origine mongole", "du mongol",
+    "vieux mot babylonien", "du néo-babylonien", "de la racine sémitique", "via le sémitique",
+    "du sémitique occidental", "dans d’autres langues sémitiques", "d’origine iranienne", 
+    "comme le persan", "du chinois", "à une langue africaine", "Afr", "mot éthiopien"
+]
+

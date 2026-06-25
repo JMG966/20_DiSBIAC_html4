@@ -1,0 +1,30 @@
+Ordre des séquences.
+Une séquence est composée comme suit: le mot "Séquence " suivi de 2 caractères de translittération
+Ordre des caractères de translittération:
+ʾb hamza-b
+ʾt hamza-t
+...
+ʾʿ hamza ayin
+...
+bʾ b-hamza
+bt b-t
+...
+ʿʾ ayin-hamza
+ʿb ayin-b
+ʿt ayin-t
+...
+ʿh ayin-h
+...
+hʾ h-hamza
+hb - h-b
+...
+hʿ
+...
+hn h-n
+Et 27 séquences "exotiques
+{ʾ,w/y}
+{b,w/y}
+...
+{ʿ,w/y}
+...
+{h,w/y}

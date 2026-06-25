@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiSBIAC — Workflow Complet</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fafafa;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.1em; opacity: 0.9; }
+        nav {
+            background: #ecf0f1;
+            padding: 30px 40px;
+            border-bottom: 1px solid #bdc3c7;
+        }
+        nav h2 { font-size: 1.2em; margin-bottom: 15px; color: #2c3e50; }
+        nav ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+        nav a { color: #2980b9; text-decoration: none; padding: 8px 12px; display: block; border-left: 3px solid #3498db; padding-left: 12px; }
+        nav a:hover { background: #d5dbdb; }
+        main { padding: 40px; }
+        section { margin-bottom: 50px; }
+        h2 { color: #2c3e50; font-size: 1.8em; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #3498db; }
+        h3 { color: #34495e; font-size: 1.3em; margin-top: 25px; margin-bottom: 15px; }
+        h4 { color: #555; font-size: 1.1em; margin-top: 15px; margin-bottom: 10px; font-weight: 600; }
+        p { margin-bottom: 15px; }
+        strong { color: #2c3e50; font-weight: 600; }
+        code { background: #ecf0f1; padding: 3px 8px; border-radius: 3px; font-family: 'Monaco', 'Courier New', monospace; font-size: 0.9em; }
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        th {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td { padding: 12px 15px; border-bottom: 1px solid #ecf0f1; }
+        tr:hover { background: #f8f9fa; }
+        ul, ol { margin: 15px 0 15px 30px; }
+        li { margin-bottom: 10px; }
+        .box {
+            background: #ecf0f1;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .box.warning {
+            background: #fef5e7;
+            border-left-color: #f39c12;
+        }
+        .box.success {
+            background: #eafaf1;
+            border-left-color: #27ae60;
+        }
+        .flow-diagram {
+            background: #f8f9fa;
+            border: 1px solid #bdc3c7;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-family: 'Monaco', monospace;
+            white-space: pre;
+            overflow-x: auto;
+            color: #222;
+        }
+        footer {
+            background: #ecf0f1;
+            padding: 20px 40px;
+            text-align: center;
+            color: #555;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 DiSBIAC — Workflow Complet</h1>
+            <p>Documentation détaillée de toutes les étapes automatiques et manuelles</p>
+        </header>
+
+        <nav>
+            <h2>Navigation</h2>
+            <ul>
+                <li><a href="#overview">Vue d'ensemble</a></li>
+                <li><a href="#phase1">Phase 1: Pipeline Principal</a></li>
+                <li><a href="#phase2a">Phase 2A: Pipeline A</a></li>
+                <li><a href="#manual">Points Manuels</a></li>
+                <li><a href="#phase2b">Phase 2B: Pipeline B</a></li>
+                <li><a href="#flow">Flux Complet</a></li>
+                <li><a href="#checklist">Checklist</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="overview">
+                <h2>Vue d'ensemble</h2>
+                <p>Le pipeline DiSBIAC transforme un document ODT source en un corpus HTML complet avec analyse morphologique arabe. Il se déploie en <strong>deux phases principales</strong> :</p>
+
+                <div class="box">
+                    <h3>Phase 1 : Pipeline Principal (automatique)</h3>
+                    <p><code>00_pipeline.py</code> — Étapes 01 à 04_01</p>
+                    <ul>
+                        <li>Entrée : fichier ODT source</li>
+                        <li>Sortie : HTML balisé + 3 CSVs de classification</li>
+                        <li>S'arrête après classification initiale</li>
+                    </ul>
+                </div>
+
+                <div class="box">
+                    <h3>Phase 2 : Workflows Manuels (hybride)</h3>
+                    <p><code>00_pipeline_A.py</code> + travail manuel optionnel</p>
+                    <ul>
+                        <li>Étapes 04_02a à 04_04</li>
+                        <li>Inclut des points d'intervention manuelle</li>
+                        <li>Produit HTML final avec racines injectées</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="phase1">
+                <h2>Phase 1 : Pipeline Principal</h2>
+                <h3>Lancement</h3>
+                <pre>python scripts/00_pipeline.py [--stop-after ETAPE]</pre>
+
+                <h3>Les 5 étapes</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Script</th>
+                            <th>Entrée</th>
+                            <th>Sortie</th>
+                            <th>Opération</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>01</strong></td>
+                            <td><code>01_00_flatten_html.py</code></td>
+                            <td>20260602_DiSBIAC.odt</td>
+                            <td><code>_pandoc_flattened.html</code></td>
+                            <td>Pandoc ODT→HTML + normalisations Unicode</td>
+                        </tr>
+                        <tr>
+                            <td><strong>02</strong></td>
+                            <td><code>02_00_normalize_structure.py</code></td>
+                            <td><code>_pandoc_flattened.html</code></td>
+                            <td><code>_normalized.html</code></td>
+                            <td>Normalise les balises HTML et l'espacement</td>
+                        </tr>
+                        <tr>
+                            <td><strong>03</strong></td>
+                            <td><code>03_00_postprocess.py</code></td>
+                            <td><code>_normalized.html</code></td>
+                            <td><code>_03h.html</code></td>
+                            <td>8 sous-modules : Unicode, hamza, alif, caractères</td>
+                        </tr>
+                        <tr>
+                            <td><strong>04</strong></td>
+                            <td><code>04_00_tag.py</code></td>
+                            <td><code>_03h.html</code></td>
+                            <td><code>_04.html</code></td>
+                            <td>Balisage structurel avec 29 regex + IDs stables</td>
+                        </tr>
+                        <tr>
+                            <td><strong>04_01</strong></td>
+                            <td><code>04_01_classify_entries.py</code></td>
+                            <td><code>_04.html</code></td>
+                            <td>3 fichiers CSV</td>
+                            <td>Classification initiale des 29 989 entrées</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Sorties de la Phase 1</h3>
+                <pre>docs/
+  └─ 20260602_DiSBIAC_04.html          (29 989 entrées balisées)
+
+travail/resolus/
+  ├─ 04_01a_racine_explicite.csv       (9 814 entrées avec √)
+  └─ 04_01b_emprunts.csv               (750 emprunts non-arabes)
+
+travail/residuels/
+  └─ 04_01c_residuel.csv               (20 175 à traiter)</pre>
+
+                <div class="box warning">
+                    <strong>⚠️ Point d'arrêt critique :</strong> Le pipeline s'arrête ici. La suite nécessite un lancement manuel de <code>00_pipeline_A.py</code>
+                </div>
+            </section>
+
+            <section id="phase2a">
+                <h2>Phase 2A : Pipeline A</h2>
+                <h3>Lancement</h3>
+                <pre>python scripts/00_pipeline_A.py</pre>
+
+                <h3>Prérequis</h3>
+                <ul>
+                    <li>✓ <code>docs/20260X_DiSBIAC_04.html</code> (produit par Phase 1)</li>
+                    <li>✓ <code>travail/manuels/corrections.csv</code> (trésor manuel)</li>
+                </ul>
+
+                <h3>Les 5 étapes automatiques</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Script</th>
+                            <th>Sortie</th>
+                            <th>Nb entrées</th>
+                            <th>Fonction</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>04_02a</strong></td>
+                            <td><code>04_02a_norm.py</code></td>
+                            <td><code>04_02a.csv</code></td>
+                            <td>20 175</td>
+                            <td>Normalise ar/tr</td>
+                        </tr>
+                        <tr>
+                            <td><strong>04_02b</strong></td>
+                            <td><code>04_02b_classify_quad.py</code></td>
+                            <td>Resolus B / Residuel B</td>
+                            <td>~20k / ~9.5k</td>
+                            <td>Détecte quadrilitères</td>
+                        </tr>
+                        <tr>
+                            <td><strong>04_02c</strong></td>
+                            <td><code>04_02c_find_pattern.py</code></td>
+                            <td>Resolus C / Residuel C</td>
+                            <td>~1.7k / ~750</td>
+                            <td>Applique schèmes YAML</td>
+                        </tr>
+                        <tr>
+                            <td><strong>04_02d</strong></td>
+                            <td><code>04_02d_split_residuel.py</code></td>
+                            <td><code>flag.csv</code></td>
+                            <td>0-750</td>
+                            <td>Sépare pour révision manuelle</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="manual">
+                <h2>Points d'intervention manuelle</h2>
+
+                <h3>Point #1 : flag.csv (généré automatiquement)</h3>
+                <div class="box">
+                    <p><strong>Généré par :</strong> <code>04_02d_split_residuel.py</code></p>
+                    <p><strong>Contient :</strong> 0-750 entrées non résolues par le pipeline</p>
+                    <p><strong>Procédure :</strong></p>
+                    <ul>
+                        <li>Si vide → aucune action, continue vers Pipeline B</li>
+                        <li>Si non vide → <code>make_flag_review.py</code> propose revue interactive</li>
+                        <li>Saisissez les racines manuellement</li>
+                        <li>Résultats versés dans <code>corrections.csv</code></li>
+                    </ul>
+                </div>
+
+                <h3>Point #2 : corrections.csv (trésor manuel persistant)</h3>
+                <div class="box success">
+                    <p><strong>Nature :</strong> Le point critique du pipeline — persiste entre les runs</p>
+                    <p><strong>Format :</strong></p>
+                    <pre>travail/manuels/corrections.csv
+Colonnes clés: id, mot_ar, racine_decidee, ...</pre>
+                    <p><strong>Actions :</strong></p>
+                    <ul>
+                        <li>Enrichir avec résultats de flag.csv</li>
+                        <li>Ajouter racines pour les résiduels</li>
+                        <li>Corriger les racines existantes</li>
+                    </ul>
+                    <p><strong>Utilisation :</strong> Scripts 04_03-04 appliquent ces corrections au HTML final</p>
+                </div>
+            </section>
+
+            <section id="phase2b">
+                <h2>Phase 2B : Pipeline B (automatique)</h2>
+                <p>Après flag.csv et/ou corrections.csv, Pipeline A continue automatiquement :</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Script</th>
+                            <th>Fonction</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>04_02e</strong></td>
+                            <td><code>04_02e_extract_root.py</code></td>
+                            <td>Fusionne quad + schèmes → 04_02_resolus.csv</td>
+                        </tr>
+                        <tr>
+                            <td><strong>04_03</strong></td>
+                            <td><code>04_03_appliquer_corrections.py</code></td>
+                            <td>Applique racines manuelles au résiduel</td>
+                        </tr>
+                        <tr>
+                            <td><strong>04_04</strong></td>
+                            <td><code>04_04_inject_racine.py</code></td>
+                            <td>Injecte √ dans HTML</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Phases finales (05-10)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Script</th>
+                            <th>Sortie</th>
+                            <th>Fonction</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>05_00_nav.py</code></td>
+                            <td><code>_05.html</code></td>
+                            <td>Ajoute navigation latérale</td>
+                        </tr>
+                        <tr>
+                            <td><code>08_filter_by_radical.py</code></td>
+                            <td><code>08_filter_by_radical.html</code></td>
+                            <td>Filtre par racine</td>
+                        </tr>
+                        <tr>
+                            <td><code>10_merge.py</code></td>
+                            <td><strong>20260602_DiSBIAC_merged.html</strong></td>
+                            <td><strong>Fusion finale (37 MB autonome)</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="flow">
+                <h2>Flux de données complet</h2>
+                <div class="flow-diagram">20260602_DiSBIAC.odt
+  │
+  ├─ [00_pipeline.py : 01→04_01]
+  │  ├─ HTML 04 (29 989 entrées)
+  │  ├─ Resolus A/B (10 564)
+  │  └─ Residuel 01c (20 175)
+  │
+  ├─ [00_pipeline_A : 04_02a→04_02d]
+  │  ├─ Resolus B (20k quad)
+  │  ├─ Resolus C (1.7k schèmes)
+  │  └─ Residuel C (750)
+  │       ↓
+  │  flag.csv → revue interactive (optionnel)
+  │       ↓
+  │  corrections.csv (enrichi)
+  │
+  ├─ [00_pipeline_A : 04_02e→04_04]
+  │  ├─ Merge resolus
+  │  ├─ Applique corrections
+  │  └─ Injecte √ dans HTML
+  │
+  └─ [Phases 05-10]
+     └─ 20260602_DiSBIAC_merged.html (30 005 entrées)</div>
+            </section>
+
+            <section id="checklist">
+                <h2>Checklist d'exécution</h2>
+                <ol>
+                    <li>Lancer <code>python scripts/00_pipeline.py</code></li>
+                    <li>Vérifier <code>docs/20260X_DiSBIAC_04.html</code> produit</li>
+                    <li>Lancer <code>python scripts/00_pipeline_A.py</code></li>
+                    <li>SI flag.csv non vide → traiter avec make_flag_review.py</li>
+                    <li>Pipeline B continue automatiquement</li>
+                    <li>Vérifier HTML final</li>
+                    <li>Phases finales produisent <code>20260602_DiSBIAC_merged.html</code></li>
+                </ol>
+            </section>
+        </main>
+
+        <footer>
+            <p><strong>DiSBIAC</strong> — Conception, organisation et supervision : Jean-Marc Guyetand</p>
+            <p>Documentation | Juin 2026</p>
+        </footer>
+    </div>
+</body>
+</html>

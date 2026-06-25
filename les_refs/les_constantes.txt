@@ -1,0 +1,44 @@
+# Mot arabe
+ar_re = r"[\u0600-\u06FF]+"
+
+# Mot de translitération
+tr_re = r"[√’'ʾ’ʔṭṯẗǧġḡğḥḫḍḏḑšṣẓ‛ẖṅṇūīāâabdfhiklmnqrstuwyz]+"
+
+# Séparateurs/ponctuations/chiffres à ignorer après la translitération
+sep_re = r"[\s,.;:!?/\-–—IVXLCDM0-9]*"
+
+# Liste des mots courts à ignorer
+mots_courts = {"a", "u", "i", "au", "de", "en", "in", "as", "ca", "ça", "ce", "ci", "du", "dû", "es", "et", "eu", "fi", "je", "la", "le", "lu", "ma", "me", "mi", "mu", "ne", "ni", "nu", "on", "or", "os", "ou", "pu", "ra", "re", "ri", "sa", "se", "si", "su", "ta", "te", "tu", "un", "us", "va", "vu"}
+
+
+# Ordre alpha
+’
+'
+ʾ
+’
+b
+t
+ṯ
+ǧḡğ
+ḥ
+ḫ
+ẖ
+d
+ḏ
+ḑ
+s
+š
+ṣ
+ḍ
+ṭ
+ẓ
+‛
+ġ
+q
+k
+l
+m
+n
+ṅ
+ṇ
+h

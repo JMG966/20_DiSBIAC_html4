@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Aide — DiSBIAC</title>
+  <script>(function(){try{var t=localStorage.getItem('disbiac-theme');if(t==='dark')document.documentElement.className+=' dark-mode';}catch(e){}}());</script>
+  <style>
+    html, body { height: 100%; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; background: #f7f7f7; color: #222; }
+    /* ── Tabs ──────────────────────────────────────────────── */
+    #tab-bar {
+      display: flex; background: #f0f0f8;
+      border-bottom: 1px solid #d4d6e8;
+      position: sticky; top: 0; z-index: 60;
+    }
+    /* ── Ribbon tools ───────────────────────────────────────── */
+    #ribbon-tools {
+      display: flex; align-items: stretch; flex-wrap: wrap;
+      background: #fafafa; padding: 2px 4px 0;
+      border-bottom: 1px solid #d4d6e8;
+      position: sticky; top: 37px; z-index: 50;
+    }
+    .tab-btn {
+      padding: 6px 22px; border: none; border-bottom: 3px solid transparent;
+      background: transparent; cursor: pointer; font-size: .9em; font-family: inherit;
+      color: #555; transition: background .1s, border-color .15s;
+    }
+    .tab-btn:hover  { background: #e8ebf8; }
+    .tab-btn.active { border-bottom-color: #7080cc; color: #1a1a8c; font-weight: 600; background: #fff; }
+    #pane-help  { display: flex; flex-wrap: wrap; }
+    #pane-about { display: none; flex-wrap: wrap; }
+    #editor-about { display: none; } /* masqué par défaut, géré par switchTab() */
+    .rib-group {
+      display: flex; flex-direction: column; align-items: stretch;
+      padding: 2px 8px 0; min-height: 52px; border-right: 1px solid #e4e6f0;
+    }
+    .rib-group:last-child { border-right: none; }
+    .rib-group-btns {
+      display: flex; align-items: center; gap: 3px;
+      flex: 1; flex-wrap: wrap; align-content: center; padding-bottom: 2px;
+    }
+    .rib-group-label {
+      font-size: .62em; color: #9a9ca8; text-align: center;
+      padding: 1px 0 3px; margin-top: auto;
+      border-top: 1px solid #e8eaf4; white-space: nowrap;
+      letter-spacing: .03em; text-transform: uppercase;
+    }
+    .rib-tool-btn {
+      padding: 3px 8px; border: 1px solid transparent; border-radius: 3px;
+      background: transparent; cursor: pointer; font-size: .82em; font-family: inherit;
+      color: #333; transition: background .1s, border-color .1s;
+    }
+    .rib-tool-btn:hover  { background: #e8ebf8; border-color: #c0c8ef; }
+    .rib-tool-btn.active { background: #dce0f8; color: #1a1a8c; border-color: #8898cc; font-weight: 600; }
+    select {
+      padding: 2px 4px; border: 1px solid #c0c8ef; border-radius: 3px;
+      font-size: .85em; font-family: inherit; background: #fff; color: #333; cursor: pointer;
+    }
+    /* ── Editor ─────────────────────────────────────────────── */
+    .editor-pane {
+      height: calc(100vh - 56px);
+      display: flex; flex-direction: column;
+      padding: 10px 16px; box-sizing: border-box;
+    }
+    .editor-content {
+      flex: 1; border: 1px solid #d4d6e8; border-radius: 5px;
+      padding: 12px 16px; overflow-y: auto; outline: none;
+      font-size: 14px; line-height: 1.6; background: #fff;
+    }
+    .editor-content:focus { border-color: #8898cc; box-shadow: 0 0 0 2px rgba(136,152,204,.18); }
+    h2 {
+      font-size: 1.25em; color: #c06080;
+      border-left: 5px solid #c06080;
+      position: sticky; top: -12px; z-index: 20;
+      background: #edeef8;
+      margin: -12px -16px 0.8em -16px;
+      padding: .45em .8em .45em .65em;
+      box-shadow: 0 2px 6px rgba(0,0,0,.12);
+    }
+    h3 { font-size: 1.05em; color: #555; margin-top: 1.2em; }
+    /* ── Dark mode ───────────────────────────────────────────── */
+    html.dark-mode body { background: #1a1a1a; color: #e8e8e8; }
+    html.dark-mode #ribbon-tools { background: #252535; border-bottom-color: #444; }
+    html.dark-mode .rib-group { border-right-color: #444; }
+    html.dark-mode .rib-group-label { color: #777; border-top-color: #444; }
+    html.dark-mode .rib-tool-btn { color: #ccc; }
+    html.dark-mode .rib-tool-btn:hover  { background: #2a2a4a; border-color: #444; }
+    html.dark-mode .rib-tool-btn.active { background: #2a2a5a; color: #8abaff; border-color: #5a5a9a; }
+    html.dark-mode select { background: #252535; color: #ccc; border-color: #444; }
+    html.dark-mode .editor-content { background: #1e1e2e; color: #e8e8e8; border-color: #444; }
+    html.dark-mode h2 { background: #252535; color: #a080c0; border-left-color: #a080c0; }
+    html.dark-mode h3 { color: #aaa; }
+    html.dark-mode #tab-bar { background: #1e1e2e; border-bottom-color: #444; }
+    html.dark-mode .tab-btn { color: #ccc; }
+    html.dark-mode .tab-btn:hover  { background: #2a2a4a; }
+    html.dark-mode .tab-btn.active { background: #252535; color: #8abaff; border-bottom-color: #5a5a9a; }
+    /* ── Couleur ────────────────────────────────────────────── */
+    .col-label {
+      display: flex; align-items: center; gap: 3px; font-size: .82em;
+      cursor: pointer; color: #333; padding: 2px 5px; border-radius: 3px;
+      border: 1px solid transparent; transition: background .1s, border-color .1s;
+    }
+    .col-label:hover { background: #e8ebf8; border-color: #c0c8ef; }
+    .col-label input[type="color"] {
+      width: 22px; height: 18px; padding: 0; border: 1px solid #c0c8ef;
+      border-radius: 2px; cursor: pointer; vertical-align: middle;
+    }
+    html.dark-mode .col-label { color: #ccc; }
+    html.dark-mode .col-label:hover { background: #2a2a4a; border-color: #444; }
+    html.dark-mode .col-label input[type="color"] { border-color: #444; }
+    /* ── Mode lecture (iframe dans merged.html) ─────────────── */
+    body.in-iframe #ribbon-tools { display: none !important; }
+    body.in-iframe .editor-pane  { height: calc(100vh - 32px); }
+  </style>
+</head>
+<body>
+<script>(function(){if(window.self!==window.top)document.body.classList.add('in-iframe');}());</script>
+<div id="tab-bar">
+  <button id="tab-help"  class="tab-btn active" onclick="switchTab('help')">Aide</button>
+  <button id="tab-about" class="tab-btn"         onclick="switchTab('about')">À propos</button>
+  <button id="btn-save" class="tab-btn" style="margin-left:auto;color:#1a5aaa;font-weight:600" onclick="saveToSelf()" title="Sauvegarder aide.html sur le disque">&#x1F4E5; Sauvegarder</button>
+  <button id="btn-export" class="tab-btn" style="color:#2a7a2a;font-weight:600" onclick="exportToTarget()" oncontextmenu="exportToTarget(true);return false" title="Exporter vers merged.html (clic droit = changer de cible)">&#x1F4E4; Exporter</button>
+</div>
+<div id="ribbon-tools">
+  <div id="pane-help">
+    <div class="rib-group">
+      <div class="rib-group-btns">
+        <select id="sel-font-help" title="Police" onchange="edCmd('help','fontName',this.value);this.blur()">
+          <option value="Arial">Arial</option>
+          <option value="Times New Roman">Times New Roman</option>
+          <option value="Courier New">Courier New</option>
+          <option value="Georgia">Georgia</option>
+          <option value="Verdana">Verdana</option>
+        </select>
+        <select id="sel-size-help" title="Taille" onchange="edSetFontSize('help',this.value);this.blur()">
+          <option value="8">8 pt</option>
+          <option value="9">9 pt</option>
+          <option value="10">10 pt</option>
+          <option value="11">11 pt</option>
+          <option value="12" selected>12 pt</option>
+          <option value="14">14 pt</option>
+          <option value="16">16 pt</option>
+          <option value="18">18 pt</option>
+          <option value="20">20 pt</option>
+          <option value="24">24 pt</option>
+          <option value="28">28 pt</option>
+          <option value="36">36 pt</option>
+          <option value="48">48 pt</option>
+          <option value="72">72 pt</option>
+        </select>
+      </div>
+      <div class="rib-group-label">Police</div>
+    </div>
+    <div class="rib-group">
+      <div class="rib-group-btns">
+        <button class="rib-tool-btn" data-cmd="bold"      onclick="edCmd('help','bold')"      title="Gras (Ctrl+B)"><b>G</b></button>
+        <button class="rib-tool-btn" data-cmd="italic"    onclick="edCmd('help','italic')"    title="Italique (Ctrl+I)"><i>I</i></button>
+        <button class="rib-tool-btn" data-cmd="underline" onclick="edCmd('help','underline')" title="Souligné (Ctrl+U)"><u>S</u></button>
+        <button class="rib-tool-btn" id="fmt-paint-help" onmousedown="edFormatPainter('help',this,event)" title="Copier le format"><svg width="14" height="14" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="1" y="0.5" width="8" height="5" rx="0.5" fill="#FFC000" stroke="#E0A000" stroke-width="0.5"/><line x1="5" y1="5.5" x2="5" y2="9.5" stroke="#595959" stroke-width="1.5"/><rect x="3" y="9.5" width="4" height="3.5" rx="1" fill="#4472C4"/></svg></button>
+      </div>
+      <div class="rib-group-label">Mise en forme</div>
+    </div>
+    <div class="rib-group">
+      <div class="rib-group-btns">
+        <button class="rib-tool-btn" data-cmd="strikeThrough" onclick="edCmd('help','strikeThrough')" title="Barré"><s>S</s></button>
+        <button class="rib-tool-btn" data-cmd="superscript"   onclick="edCmd('help','superscript')"   title="Exposant">x<sup>2</sup></button>
+        <button class="rib-tool-btn" data-cmd="subscript"     onclick="edCmd('help','subscript')"     title="Indice">x<sub>2</sub></button>
+      </div>
+      <div class="rib-group-label">Style</div>
+    </div>
+    <div class="rib-group">
+      <div class="rib-group-btns">
+        <label class="col-label" title="Couleur du texte" onmousedown="edSaveSelection('help')">A <input type="color" value="#000000" onchange="edApplyColor('help','foreColor',this.value)"></label>
+        <label class="col-label" title="Surlignage"       onmousedown="edSaveSelection('help')">&#x1F58A; <input type="color" value="#ffff00" onchange="edApplyColor('help','hiliteColor',this.value)"></label>
+      </div>
+      <div class="rib-group-label">Couleur</div>
+    </div>
+    <div class="rib-group">
+      <div class="rib-group-btns">
+        <button class="rib-tool-btn" onclick="edCmd('help','justifyLeft')"   title="Aligner à gauche">&#x2190;</button>
+        <button class="rib-tool-btn" onclick="edCmd('help','justifyCenter')" title="Centrer">&#x21D4;</button>
+        <button class="rib-tool-btn" onclick="edCmd('help','justifyRight')"  title="Aligner à droite">&#x2192;</button>
+        <button class="rib-tool-btn" onclick="edCmd('help','justifyFull')"   title="Justifier">&#x2261;</button>
+      </div>
+      <div class="rib-group-label">Alignement</div>
+    </div>
+    <div class="rib-group">
+      <div class="rib-group-btns">
+        <button class="rib-tool-btn" onclick="edCmd('help','insertUnorderedList')" title="Liste à puces">&#x2022; Puces</button>
+        <button class="rib-tool-btn" onclick="edCmd('help','insertOrderedList')"   title="Liste numérotée">1. Num.</button>
+        <button class="rib-tool-btn" onclick="edCmd('help','indent')"              title="Augmenter le retrait">&#x21E5; +</button>
+        <button class="rib-tool-btn" onclick="edCmd('help','outdent')"             title="Diminuer le retrait">&#x21E4; &minus;</button>
+      </div>
+      <div class="rib-group-label">Paragraphe</div>
+    </div>
+    <div class="rib-group">
+      <div class="rib-group-btns">
+        <button class="rib-tool-btn" onclick="edInsertImage('help')" title="Insérer une image">&#x1F4F7; Image</button>
+      </div>
+      <div class="rib-group-label">Insérer</div>
+    </div>
+    <div class="rib-group">
+      <div class="rib-group-btns">
+        <button class="rib-tool-btn" onclick="edCmd('help','undo')" title="Annuler (Ctrl+Z)">&#x21A9;</button>
+        <button class="rib-tool-btn" onclick="edCmd('help','redo')" title="Rétablir (Ctrl+Y)">&#x21AA;</button>
+      </div>
+      <div class="rib-group-label">Historique</div>
+    </div>
+    <div class="rib-group">
+      <div class="rib-group-btns">
+        <button class="rib-tool-btn" id="btn-dark" onclick="toggleDark()" title="Basculer Dark mode">&#x1F319; Dark</button>
+
+      </div>
+      <div class="rib-group-label">Actions</div>
+    </div>
+  </div>
+  <div id="pane-about">
+    <div class="rib-group">
+      <div class="rib-group-btns">
+        <select id="sel-font-about" title="Police" onchange="edCmd('about','fontName',this.value);this.blur()">
+          <option value="Arial">Arial</option>
+          <option value="Times New Roman">Times New Roman</option>
+          <option value="Courier New">Courier New</option>
+          <option value="Georgia">Georgia</option>
+          <option value="Verdana">Verdana</option>
+        </select>
+        <select id="sel-size-about" title="Taille" onchange="edSetFontSize('about',this.value);this.blur()">
+          <option value="8">8 pt</option>
+          <option value="9">9 pt</option>
+          <option value="10">10 pt</option>
+          <option value="11">11 pt</option>
+          <option value="12" selected>12 pt</option>
+          <option value="14">14 pt</option>
+          <option value="16">16 pt</option>
+          <option value="18">18 pt</option>
+          <option value="20">20 pt</option>
+          <option value="24">24 pt</option>
+          <option value="28">28 pt</option>
+          <option value="36">36 pt</option>
+          <option value="48">48 pt</option>
+          <option value="72">72 pt</option>
+        </select>
+      </div>
+      <div class="rib-group-label">Police</div>
+    </div>
+    <div class="rib-group">
+      <div class="rib-group-btns">
+        <button class="rib-tool-btn" data-cmd="bold"      onclick="edCmd('about','bold')"      title="Gras (Ctrl+B)"><b>G</b></button>
+        <button class="rib-tool-btn" data-cmd="italic"    onclick="edCmd('about','italic')"    title="Italique (Ctrl+I)"><i>I</i></button>
+        <button class="rib-tool-btn" data-cmd="underline" onclick="edCmd('about','underline')" title="Souligné (Ctrl+U)"><u>S</u></button>
+        <button class="rib-tool-btn" id="fmt-paint-about" onmousedown="edFormatPainter('about',this,event)" title="Copier le format"><svg width="14" height="14" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="1" y="0.5" width="8" height="5" rx="0.5" fill="#FFC000" stroke="#E0A000" stroke-width="0.5"/><line x1="5" y1="5.5" x2="5" y2="9.5" stroke="#595959" stroke-width="1.5"/><rect x="3" y="9.5" width="4" height="3.5" rx="1" fill="#4472C4"/></svg></button>
+      </div>
+      <div class="rib-group-label">Mise en forme</div>
+    </div>
+    <div class="rib-group">
+      <div class="rib-group-btns">
+        <button class="rib-tool-btn" data-cmd="strikeThrough" onclick="edCmd('about','strikeThrough')" title="Barré"><s>S</s></button>
+        <button class="rib-tool-btn" data-cmd="superscript"   onclick="edCmd('about','superscript')"   title="Exposant">x<sup>2</sup></button>
+        <button class="rib-tool-btn" data-cmd="subscript"     onclick="edCmd('about','subscript')"     title="Indice">x<sub>2</sub></button>
+      </div>
+      <div class="rib-group-label">Style</div>
+    </div>
+    <div class="rib-group">
+      <div class="rib-group-btns">
+        <label class="col-label" title="Couleur du texte" onmousedown="edSaveSelection('about')">A <input type="color" value="#000000" onchange="edApplyColor('about','foreColor',this.value)"></label>
+        <label class="col-label" title="Surlignage"       onmousedown="edSaveSelection('about')">&#x1F58A; <input type="color" value="#ffff00" onchange="edApplyColor('about','hiliteColor',this.value)"></label>
+      </div>
+      <div class="rib-group-label">Couleur</div>
+    </div>
+    <div class="rib-group">
+      <div class="rib-group-btns">
+        <button class="rib-tool-btn" onclick="edCmd('about','justifyLeft')"   title="Aligner à gauche">&#x2190;</button>
+        <button class="rib-tool-btn" onclick="edCmd('about','justifyCenter')" title="Centrer">&#x21D4;</button>
+        <button class="rib-tool-btn" onclick="edCmd('about','justifyRight')"  title="Aligner à droite">&#x2192;</button>
+        <button class="rib-tool-btn" onclick="edCmd('about','justifyFull')"   title="Justifier">&#x2261;</button>
+      </div>
+      <div class="rib-group-label">Alignement</div>
+    </div>
+    <div class="rib-group">
+      <div class="rib-group-btns">
+        <button class="rib-tool-btn" onclick="edCmd('about','insertUnorderedList')" title="Liste à puces">&#x2022; Puces</button>
+        <button class="rib-tool-btn" onclick="edCmd('about','insertOrderedList')"   title="Liste numérotée">1. Num.</button>
+        <button class="rib-tool-btn" onclick="edCmd('about','indent')"              title="Augmenter le retrait">&#x21E5; +</button>
+        <button class="rib-tool-btn" onclick="edCmd('about','outdent')"             title="Diminuer le retrait">&#x21E4; &minus;</button>
+      </div>
+      <div class="rib-group-label">Paragraphe</div>
+    </div>
+    <div class="rib-group">
+      <div class="rib-group-btns">
+        <button class="rib-tool-btn" onclick="edInsertImage('about')" title="Insérer une image">&#x1F4F7; Image</button>
+      </div>
+      <div class="rib-group-label">Insérer</div>
+    </div>
+    <div class="rib-group">
+      <div class="rib-group-btns">
+        <button class="rib-tool-btn" onclick="edCmd('about','undo')" title="Annuler (Ctrl+Z)">&#x21A9;</button>
+        <button class="rib-tool-btn" onclick="edCmd('about','redo')" title="Rétablir (Ctrl+Y)">&#x21AA;</button>
+      </div>
+      <div class="rib-group-label">Historique</div>
+    </div>
+    <div class="rib-group">
+      <div class="rib-group-btns">
+        <button class="rib-tool-btn" onclick="toggleDark()" title="Dark mode">&#x1F319; Dark</button>
+
+      </div>
+      <div class="rib-group-label">Actions</div>
+    </div>
+  </div>
+</div>
+<div class="editor-pane" id="editor-help">
+  <div class="editor-content" id="help-content" contenteditable="true"
+       oninput="edSave('help')" onkeydown="edKeydown(event,'help')">
+<!-- BEGIN-CONTENT -->
+
+<!-- BEGIN-CONTENT -->
+
+<!-- BEGIN-CONTENT -->
+
+<!-- BEGIN-CONTENT -->
+
+<!-- BEGIN-CONTENT -->
+
+<!-- BEGIN-CONTENT -->
+
+<!-- BEGIN-CONTENT -->
+<h2>Aide pour l'utilisation de l'outil de gestion du DiSBIAC.</h2><div><font size="4"><b><br></b></font><ol><li><font size="4"><b>Présentation</b></font></li><ul><li><div><span style="font-size: 11pt;">L'outil s'ouvre sur la page d'introduction du DiSBIAC</span><font size="4">.</font></div></li><li><div><font size="4"><span style="font-size: 14px;">La page d'accueil est organisée en deux zones: à gauche la navigation et à droite le texte.</span></font></div></li><li><div><font size="4"><span style="font-size: 14px;">Les onglets permettent de visualiser les zones de travail "Filtrage par Radicale" et "Filtrage par Digramme".</span></font></div></li></ul><li><font size="4"><b>Navigation</b></font></li><ul><li>L'affichage est géré par deux boutons:</li><ul><li>Thème Okabe-Ito pour les daltoniens</li><li>Dark/light mode pour l'affichage clair ou sombre</li></ul><li>3 boutons permettent de modifier l'affichage des signets:</li><ul><li>tout ouvrir pour présenter la totalité des signets</li><li>tout fermer pour n'afficher que les signets des fascicules</li><li>affichage initial qui est un choix médian de présentation d'un certain nombre de signets.&nbsp;</li><li>Les signets qui ont des "enfants" peuvent être développés/réduits avec les flèches qui les précèdent.</li></ul><li>Le clic sur un signet affiche la "cible" en haut de la page dans zone de texte.</li><li>Une zone de texte en haut du document ("breadcrumb") affiche, en haut de la fenêtre, la référence du paragraphe positionné en haut de la page.</li><li>La "breadcrumb" est synchronisée avec la barre de navigation où on voit le paragraphe actif (celui qui est en haut de la page) surligné en gris.</li></ul><div><br></div><li><span style="font-size: 14pt;"><b>Texte du document</b></span></li><ul><li>L'adresse de la zone de texte qui figure en haut du document ("breadcrumb") permet de savoir dans quelle rubrique nous nous trouvons.</li><li>Le passage du pointeur sur les notes (chiffres en exposant) permet la lecture immédiate de ladite note.</li><div><br></div></ul><li><font size="4"><b>Les pages</b></font></li><ul><li><span style="font-size: 14.6667px;">Accès aux pages de travail et d'aide par les boutons de la bare de menu</span></li><li>Deux pages permettent de faire des consultations fines et d'exporter (tableau, texte en ligne) les résultats</li><ul><li>&nbsp;une page "Aide" (page courante)</li><li>une page "A propos"</li></ul></ul><ol><li><u>Page "Radicale"</u></li><ul><li>Permet la consultation du contenu du DiSBIAC en sélectionnant une lettre radicale.</li></ul><ol><ul><li>Le ruban est alors composé des zones suivantes:</li><ul><li>LETTRE: Le bouton "Clavier" déploie un clavier virtuel permettant le choix de la lettre dont on veut approfondir l'environnement morphologique</li><li>RUBRIQUE: permet de choisir, si nécessaire, dans quel type de rubrique du DiSBIAC on veut effectuer la recherche (choix d'une ou plusieurs rubriques possible: cases à cocher)</li><li>POSITION: Les boutons permettent d'afficher les entrées lexicales dont la lettre choisie est à la position dans la "racine" est indiquée par le bouton (les badges donnent le nombre d'occurrences de ce choix)</li><ul><li>La disposition initiale est sur "Tout afficher". La totalité des entrées lexicales, quelle que soit la position de la lettre sélectionnée dans la "racine" est affichée.</li><li>La "racine" est la version normalisée, si nécessaire, du premier mot arabe de l'entrée lexicale.</li></ul><li>RACINE: Les boutons permettent de choisir le nombre de lettres des mots que l'on veut explorer</li><ul><li>La disposition initiale est sur "Toutes". La totalité des entrées lexicales, quelle que soit la longueur de la "racine" contenant la lettre sélectionnée est affichée.</li><li>Cet affichage est conditionné par le choix fait dans le groupe "RACINE".</li><li>Les boutons permettent de sélectionner les entrées lexicale, dont la lettre est sélectionnée, en fonction de la longueur de la "racine" (les badges donnent le nombre d'occurrences de ce choix).</li><li>La "racine" est la version normalisée, si nécessaire, du premier mot arabe de l'entrée lexicale.</li></ul><li>SELECTION &amp; EXPORT: permet l'export des lignes sélectionnées sous forme de tableau ou de texte en ligne</li><li>EMPRUNTS: permet d'afficher/masquer les mots d'origine non-arabe</li><ul><li>Les mots d'origine non-arabe (emprunts) peuvent être affichés (standard) ou masqués avec le bouton correspondant dans le ruban (EMPRUNTS).</li><li>Les lignes contenant des mots d'origine non-arabe sont surlignées en orange.</li></ul><li>CONSIDERATIONS GENERALES sur les fonctionnalités du tableau</li><ul><li>Au début de chaque ligne une case de sélection permet l'export</li><li>Dans la colonne Chemin / ID, le bouton "Atteindre" permet d'atteindre cette entrée dans le DiSBIAC</li></ul></ul></ul><ol></ol></ol><li><u>Page "Digramme"</u></li><blockquote style="margin: 0px 0px 0px 40px; border: none; padding: 0px;"><blockquote style="margin: 0px 0px 0px 40px; border: none; padding: 0px;"></blockquote></blockquote><ul><li>Permet la consultation du contenu du DiSBIAC en sélectionnant deux radicales</li><ul><li>Le ruban est composé des zones suivantes:</li><ul><li>LETTRES: Le bouton "Clavier" déploie un clavier virtuel permettant le choix de deux lettres dont on veut approfondir l'environnement lexical</li><li>RUBRIQUE: permet de choisir, si nécessaire, dans quel type de rubrique du DiSBIAC on veut effectuer la recherche (choix d'une ou plusieurs rubriques possible: cases à cocher)</li><li>DIGRAMME: Affichage des deux lettres dans l'ordre de sélection</li><ul><li>Le bouton Inverser permet d'explorer la séquence inverse</li></ul><li>MODE: les 4 boutons filtrent selon l'ordre des lettres: direct-consécutives, direct-séparées, inverse-consécutives, inverse-séparées</li><li>RACINE: Les boutons permettent de choisir le nombre de lettres des mots que l'on veut explorer</li><ul><li>La disposition initiale est sur "Toutes". La totalité des entrées lexicales, quelle que soit la longueur de la "racine" contenant la lettre sélectionnée est affichée.</li><li>Cet affichage est conditionné par le choix fait dans le groupe "RACINE".</li><li>Les boutons permettent de sélectionner les entrées lexicale, dont la lettre est sélectionnée, en fonction de la longueur de la "racine" (les badges donnent le nombre d'occurrences de ce choix).</li><li>La "racine" est la version normalisée, si nécessaire, du premier mot arabe de l'entrée lexicale.</li></ul><li>SELECTION &amp; EXPORT: permet l'export des lignes sélectionnées sous forme de tableau ou de texte en ligne</li><li>EMPRUNTS: permet d'afficher/masquer les mots d'origine non-arabe</li><ul><li>Les mots d'origine non-arabe (emprunts) peuvent être affichés (standard) ou masqués avec le bouton correspondant dans le ruban (EMPRUNTS).</li><li>Les lignes contenant des mots d'origine non-arabe sont surlignées en orange.</li></ul></ul></ul></ul></ol></ol></div><div><div style="color: rgb(204, 204, 204); background-color: rgb(31, 31, 31); font-family: Menlo, Monaco, &quot;Courier New&quot;, monospace; font-size: 16px; line-height: 24px; white-space: pre;"><div></div></div></div>
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  
+<!-- END-CONTENT -->
+  </div>
+</div>
+<div class="editor-pane" id="editor-about">
+  <div class="editor-content" id="about-content" contenteditable="true"
+       oninput="edSave('about')" onkeydown="edKeydown(event,'about')">
+<!-- BEGIN-ABOUT-CONTENT -->
+
+<!-- BEGIN-ABOUT-CONTENT -->
+
+<!-- BEGIN-ABOUT-CONTENT -->
+
+<!-- BEGIN-ABOUT-CONTENT -->
+
+<!-- BEGIN-ABOUT-CONTENT -->
+
+<!-- BEGIN-ABOUT-CONTENT -->
+
+<!-- BEGIN-ABOUT-CONTENT -->
+<h2><span style="font-size: 13pt;"></span>À propos du DiSBIAC — Dictionnaire des séquences bilitères initiales de lʾarabe classique</h2>
+<br><p><span style="font-size: 14pt;"><strong>DiSBIAC</strong> - <u><b>Édition numérique</b></u> générée à partir de <i>20260621_DiSBIAC_mod2.odt </i><span style="color: rgb(0, 0, 0); text-align: center;">© Jean-Claude Rolland</span></span></p><p><br></p><p><b>Versions :<br>- v.1.1. : </b>Première version opérationnelle : 20260301<br><b>- v.1.2. : </b>;Mises à jours variées : 20260625</p><p>------------</p><p><b>Updates :<br>- v.1.2. : </b>Synchronisation de la barre de navigation avec la "breadcrumb"</p><p>------------</p><p><b>Auteur :</b> Jean-Marc Guyetand</p><p><b>Contact :</b> jeanmarc.guyetand@gmail.com</p><div><br></div>
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  
+<!-- END-ABOUT-CONTENT -->
+  </div>
+</div>
+<script>
+var _fileHandle = null;
+
+async function _pickTarget() {
+  const [h] = await window.showOpenFilePicker({
+    types: [{ description: 'HTML', accept: {'text/html': ['.html']} }]
+  });
+  _fileHandle = h;
+  var btn = document.getElementById('btn-export');
+  if (btn) btn.title = '→ ' + h.name;
+}
+
+var _selfHandle = null;
+
+async function saveToSelf(forceChange) {
+  try {
+    if (!_selfHandle || forceChange) {
+      const [h] = await window.showOpenFilePicker({
+        types: [{ description: 'HTML', accept: {'text/html': ['.html']} }],
+        id: 'aide-self'
+      });
+      _selfHandle = h;
+      var btn = document.getElementById('btn-save');
+      if (btn) btn.title = '\u2192 ' + h.name;
+    }
+    if (!_selfHandle) return;
+    var perm = await _selfHandle.requestPermission({mode: 'readwrite'});
+    if (perm !== 'granted') { alert('Permission refus\u00e9e'); return; }
+    var file = await _selfHandle.getFile();
+    var content = await file.text();
+    var helpHTML  = document.getElementById('help-content').innerHTML;
+    var aboutHTML = document.getElementById('about-content').innerHTML;
+    var c1 = content.replace(
+      /(\/\*\s*BEGIN-CONTENT\s*\*\/|\x3C!--\s*BEGIN-CONTENT\s*--\x3E)[\s\S]*?(\/\*\s*END-CONTENT\s*\*\/|\x3C!--\s*END-CONTENT\s*--\x3E)/,
+      '<!-- BEGIN-CONTENT -->\n' + helpHTML + '\n<!-- END-CONTENT -->'
+    );
+    var c2 = c1.replace(
+      /(\/\*\s*BEGIN-ABOUT-CONTENT\s*\*\/|\x3C!--\s*BEGIN-ABOUT-CONTENT\s*--\x3E)[\s\S]*?(\/\*\s*END-ABOUT-CONTENT\s*\*\/|\x3C!--\s*END-ABOUT-CONTENT\s*--\x3E)/,
+      '<!-- BEGIN-ABOUT-CONTENT -->\n' + aboutHTML + '\n<!-- END-ABOUT-CONTENT -->'
+    );
+    if (c2 === content) { alert('\u26a0\ufe0f Marqueurs BEGIN/END-CONTENT introuvables dans ce fichier'); return; }
+    var writable = await _selfHandle.createWritable();
+    await writable.write(c2);
+    await writable.close();
+    var now = new Date().toLocaleTimeString('fr-FR');
+    alert('\u2705 Sauvegard\u00e9 \u00e0 ' + now + ' \u2192 ' + _selfHandle.name);
+  } catch(e) {
+    if (e.name !== 'AbortError') alert('Erreur : ' + e.message);
+  }
+}
+
+async function exportToTarget(forceChange) {
+  try {
+    if (!_fileHandle || forceChange) await _pickTarget();
+    if (!_fileHandle) return;
+    var perm = await _fileHandle.requestPermission({mode: 'readwrite'});
+    if (perm !== 'granted') { alert('Permission refusée'); return; }
+    var file = await _fileHandle.getFile();
+    var content = await file.text();
+    var helpHTML  = document.getElementById('help-content').innerHTML;
+    var aboutHTML = document.getElementById('about-content').innerHTML;
+    var helpB64  = btoa(unescape(encodeURIComponent(helpHTML)));
+    var aboutB64 = btoa(unescape(encodeURIComponent(aboutHTML)));
+    var c1 = content.replace(/var _helpData="[^"]*"/, 'var _helpData="' + helpB64 + '"');
+    var c2 = c1.replace(/var _aboutData="[^"]*"/, 'var _aboutData="' + aboutB64 + '"');
+    if (c2 === content) { alert('⚠️ Balises _helpData/_aboutData introuvables dans ce fichier'); return; }
+    var writable = await _fileHandle.createWritable();
+    await writable.write(c2);
+    await writable.close();
+    var now = new Date().toLocaleTimeString('fr-FR');
+    var ko  = Math.round(c2.length / 1024);
+    document.querySelectorAll('#btn-export').forEach(function(b){ b.title = '→ ' + _fileHandle.name + ' (clic droit = changer)'; });
+    alert('✅ Exporté à ' + now + ' (' + ko + ' ko) → ' + _fileHandle.name);
+  } catch(e) {
+    if (e.name !== 'AbortError') alert('Erreur : ' + e.message);
+  }
+}
+function edCmd(pane, cmd, val) {
+  var el = document.getElementById(pane+'-content');
+  el.focus();
+  document.execCommand(cmd, false, val || null);
+  _edUpdateToolbar(pane);
+  edSave(pane);
+}
+var _savedSel = {};
+function edSaveSelection(pane) {
+  var sel = window.getSelection();
+  if (sel && sel.rangeCount > 0) _savedSel[pane] = sel.getRangeAt(0).cloneRange();
+}
+function edApplyColor(pane, cmd, color) {
+  var el = document.getElementById(pane+'-content');
+  el.focus();
+  if (_savedSel[pane]) {
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(_savedSel[pane]);
+  }
+  document.execCommand(cmd, false, color);
+  edSave(pane);
+}
+function edSetFontSize(pane, pt) {
+  var el = document.getElementById(pane+'-content');
+  el.focus();
+  document.execCommand('fontSize', false, '7');
+  el.querySelectorAll('font[size="7"]').forEach(function(f) {
+    var sp = document.createElement('span');
+    sp.style.fontSize = pt + 'pt';
+    while (f.firstChild) sp.appendChild(f.firstChild);
+    f.parentNode.replaceChild(sp, f);
+  });
+  edSave(pane);
+}
+var _fmtPaint = null;
+function _edGetFormatAtCursor() {
+  var bold      = document.queryCommandState('bold');
+  var italic    = document.queryCommandState('italic');
+  var underline = document.queryCommandState('underline');
+  var strike    = document.queryCommandState('strikeThrough');
+  var fontName  = ''; var fontSizePt = 12;
+  var sel = window.getSelection();
+  if (sel && sel.rangeCount > 0) {
+    var node = sel.anchorNode;
+    if (node && node.nodeType === 3) node = node.parentElement;
+    if (node && node.nodeType === 1) {
+      var cs = window.getComputedStyle(node);
+      fontName = cs.fontFamily.replace(/["']/g, '').split(',')[0].trim();
+      var px = parseFloat(cs.fontSize);
+      if (!isNaN(px)) fontSizePt = Math.round(px * 0.75);
+    }
+  }
+  return {bold:bold, italic:italic, underline:underline, strike:strike, fontName:fontName, fontSizePt:fontSizePt};
+}
+function _edUpdateToolbar(pane) {
+  var tb = document.getElementById('pane-'+pane);
+  if (!tb) return;
+  var fmt = _edGetFormatAtCursor();
+  ['bold','italic','underline','strikeThrough','superscript','subscript'].forEach(function(cmd) {
+    var btn = tb.querySelector('[data-cmd="'+cmd+'"]');
+    if (btn) btn.classList.toggle('active', document.queryCommandState(cmd));
+  });
+  var selFont = document.getElementById('sel-font-'+pane);
+  if (selFont && fmt.fontName) {
+    var fLow = fmt.fontName.toLowerCase();
+    Array.from(selFont.options).forEach(function(o) {
+      if (o.value.toLowerCase() === fLow) selFont.value = o.value;
+    });
+  }
+  var selSize = document.getElementById('sel-size-'+pane);
+  if (selSize && fmt.fontSizePt) {
+    var sizes = Array.from(selSize.options).map(function(o){ return Number(o.value); });
+    var nearest = sizes.reduce(function(a,b){
+      return Math.abs(b-fmt.fontSizePt)<Math.abs(a-fmt.fontSizePt)?b:a;
+    });
+    selSize.value = String(nearest);
+  }
+}
+function edFormatPainter(pane, btn, evt) {
+  if (evt) evt.preventDefault(); // keep focus/selection in editor
+  if (_fmtPaint && _fmtPaint.pane === pane) { _fmtPaint=null; btn.classList.remove('active'); return; }
+  var fmt = _edGetFormatAtCursor();
+  _fmtPaint = {pane:pane, bold:fmt.bold, italic:fmt.italic, underline:fmt.underline,
+               strike:fmt.strike, fontName:fmt.fontName, fontSizePt:fmt.fontSizePt};
+  btn.classList.add('active');
+}
+function _edApplyFormatPainter(pane) {
+  if (!_fmtPaint || _fmtPaint.pane !== pane) return;
+  var sel = window.getSelection();
+  if (!sel || sel.isCollapsed) return; // need a non-empty selection
+  var fp = _fmtPaint; _fmtPaint = null;
+  var btn = document.getElementById('fmt-paint-'+pane);
+  if (btn) btn.classList.remove('active');
+  var el = document.getElementById(pane+'-content'); el.focus();
+  if (fp.bold      !== document.queryCommandState('bold'))          document.execCommand('bold');
+  if (fp.italic    !== document.queryCommandState('italic'))        document.execCommand('italic');
+  if (fp.underline !== document.queryCommandState('underline'))     document.execCommand('underline');
+  if (fp.strike    !== document.queryCommandState('strikeThrough')) document.execCommand('strikeThrough');
+  if (fp.fontName)   document.execCommand('fontName', false, fp.fontName);
+  if (fp.fontSizePt) edSetFontSize(pane, fp.fontSizePt);
+  edSave(pane);
+}
+function edInsertImage(pane) {
+  var inp = document.createElement('input'); inp.type='file'; inp.accept='image/*';
+  inp.onchange = function() {
+    if (!inp.files||!inp.files[0]) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var el = document.getElementById(pane+'-content'); el.focus();
+      document.execCommand('insertHTML', false, '<img src="'+e.target.result+'" style="max-width:100%;height:auto">');
+      edSave(pane);
+    };
+    reader.readAsDataURL(inp.files[0]);
+  };
+  inp.click();
+}
+function edClear(pane) {
+  if (!confirm('Vider le contenu de cet onglet ?')) return;
+  document.getElementById(pane+'-content').innerHTML = ''; edSave(pane);
+}
+function edSave(pane) {
+  try { localStorage.setItem('disbiac-editor-'+pane, document.getElementById(pane+'-content').innerHTML); } catch(e) {}
+}
+function edKeydown(e, pane) {
+  if (e.key === 'Tab') { e.preventDefault(); edCmd(pane, e.shiftKey ? 'outdent' : 'indent'); }
+}
+function toggleDark() {
+  var d = document.documentElement.classList.toggle('dark-mode');
+  try { localStorage.setItem('disbiac-theme', d ? 'dark' : ''); } catch(e) {}
+}
+function switchTab(pane) {
+  ['help', 'about'].forEach(function(p) {
+    document.getElementById('tab-' + p).classList.toggle('active', p === pane);
+    document.getElementById('pane-' + p).style.display = p === pane ? 'flex' : 'none';
+    document.getElementById('editor-' + p).style.display = p === pane ? 'flex' : 'none';
+  });
+}
+document.addEventListener('selectionchange', function() {
+  ['help', 'about'].forEach(function(p) {
+    if (document.activeElement && document.activeElement.id === p + '-content') _edUpdateToolbar(p);
+  });
+});
+document.addEventListener('mouseup', function() {
+  ['help', 'about'].forEach(function(p) {
+    if (!_fmtPaint || _fmtPaint.pane !== p) return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed) return;
+    var el = document.getElementById(p + '-content');
+    var node = sel.focusNode || sel.anchorNode;
+    if (el && node && el.contains(node)) _edApplyFormatPainter(p);
+  });
+});
+</script>
+</body>
+</html>
+

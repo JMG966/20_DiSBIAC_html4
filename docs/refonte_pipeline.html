@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Refonte du pipeline DiSBIAC — Feuille de route</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui; background: #f5f5f5; color: #222; }
+
+  .header { background: #1a1a2e; color: #fff; padding: 24px 32px; }
+  .header h1 { font-size: 1.6em; margin-bottom: 4px; }
+  .header .ts { color: #aab; font-size: 0.85em; }
+
+  .status-bar { display: flex; gap: 16px; padding: 16px 32px; background: #fff; border-bottom: 1px solid #ddd; }
+  .badge { padding: 8px 18px; border-radius: 20px; font-weight: 600; font-size: 0.9em; }
+  .badge.done { background: #d4edda; color: #155724; }
+  .badge.prog { background: #fff3cd; color: #856404; }
+  .badge.todo { background: #e2e3e5; color: #555; }
+
+  .pipeline { max-width: 1000px; margin: 24px auto; padding: 0 20px; }
+  .pipeline h2 { font-size: 1.3em; margin: 24px 0 12px 0; color: #1a1a8c; }
+
+  .card { background: #fff; border-radius: 10px; padding: 16px 20px; margin: 6px 0; border: 1px solid #ddd; }
+  .card.done { border-left: 5px solid #4caf50; background: #f8fff8; }
+  .card.prog { border-left: 5px solid #ff9800; background: #fffef8; }
+  .card.hold { border-left: 5px solid #bbb; background: #fafafa; }
+  .card.stop { border-left: 5px solid #e91e63; background: #fff8fa; }
+
+  .card .sname { font-family: monospace; font-weight: 700; font-size: 0.95em; color: #1a1a2e; }
+  .card .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  .done .dot { background: #4caf50; }
+  .prog .dot { background: #ff9800; }
+  .hold .dot { background: #bbb; }
+  .stop .dot { background: #e91e63; }
+
+  .card .tag { display: inline-block; font-size: 0.7em; padding: 2px 8px; border-radius: 10px; margin-right: 8px; color: #fff; font-weight: 600; }
+  .t01 { background: #4a90d9; } .t02 { background: #4a9a4a; } .t03 { background: #d4a040; }
+  .t04 { background: #8a4ac0; } .tA { background: #c05050; } .tB { background: #2e8b57; }
+  .tC { background: #1a6aaa; } .tOrch { background: #555; }
+
+  .card .io { margin: 6px 0; font-size: 0.82em; color: #555; }
+  .card .io .file { font-family: monospace; background: #eee; padding: 1px 6px; border-radius: 3px; font-size: 0.92em; }
+  .card .io .arr { color: #888; margin: 0 8px; }
+  .card .desc { font-size: 0.85em; color: #444; margin: 6px 0; line-height: 1.6; }
+  .card .desc b { color: #1a1a2e; }
+  .card .act { margin-top: 8px; padding: 8px 12px; background: #fffbe6; border-radius: 6px; font-size: 0.82em; border: 1px dashed #e0c040; line-height: 1.5; }
+  .card .act b { color: #856404; }
+  .card .act i { color: #666; display: block; margin-top: 3px; }
+
+  .sub { margin-left: 40px; border-left: 2px solid #ddd; padding-left: 16px; }
+  .sub .card { margin: 4px 0; }
+
+  /* Bifurcation : deux branches parallèles */
+  .branch-box { margin: 8px 0 8px 40px; border-left: 3px dashed #c05050; padding-left: 16px; }
+  .branch-label { font-size: 0.82em; color: #856404; margin-bottom: 10px; }
+  .branch-row { display: flex; gap: 0; align-items: flex-start; }
+  .branch-col { flex: 1 1 0; min-width: 0; }
+  .branch-col .card { margin: 0; height: auto; }
+  .branch-connector { display: flex; align-items: center; justify-content: center; min-width: 80px; padding: 0 10px; }
+  .connector-text { background: #fff3cd; border: 1px dashed #c05050; border-radius: 6px; padding: 6px 10px; font-size: 0.72em; text-align: center; color: #856404; line-height: 1.3; }
+
+  .leg { display: flex; gap: 20px; flex-wrap: wrap; margin: 16px 0; font-size: 0.85em; }
+  .leg span { display: flex; align-items: center; gap: 6px; }
+  .leg .ld { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+  hr { border: none; border-top: 1px solid #ddd; margin: 24px 0; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🔄 Refonte du pipeline DiSBIAC</h1>
+  <p class="ts">Feuille de route — créé le 2026-07-21 — dernière mise à jour : <strong>2026-07-21</strong></p>
+</div>
+
+<div class="status-bar">
+  <span class="badge done">✅ Contrôlé : 5/19</span>
+  <span class="badge prog">🔧 En cours : 0/19</span>
+  <span class="badge todo">⬜ À faire : 14/19</span>
+</div>
+
+<div class="pipeline">
+
+  <h2>🗺️ Pipeline — ordre d'exécution</h2>
+
+  <div class="leg">
+    <span><span class="ld" style="background:#4caf50;"></span> Contrôle terminé</span>
+    <span><span class="ld" style="background:#ff9800;"></span> Contrôle en cours</span>
+    <span><span class="ld" style="background:#bbb;"></span> À contrôler</span>
+    <span><span class="ld" style="background:#e91e63;"></span> Point d'arrêt manuel</span>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 00_pipeline.py -->
+  <!-- ============================================================ -->
+  <div class="card prog">
+    <span class="sname"><span class="dot"></span><span class="tag tOrch">ORCHESTRATEUR</span> 00_pipeline.py</span>
+    <div class="io"><span class="file">ODT source</span> <span class="arr">→</span> <span class="file">_04.html</span> + CSV + enchaîne sur Pipeline A</div>
+    <div class="desc">Orchestrateur principal. Déroulé en 9 étapes internes (détaillées ci-dessous).</div>
+    <div class="act">
+      <b>🔧 En cours :</b> étapes 0a, 0b contrôlées — étapes 1 à 7 restent à contrôler.
+    </div>
+  </div>
+
+  <div class="sub">
+
+    <div class="card done">
+      <span class="sname"><span class="dot"></span><span class="tag tOrch">INTERNE</span> 0a — Venv check</span>
+      <div class="io">Input : processus Python en cours</div>
+      <div class="desc">Vérifie que le script tourne dans le venv <code>/Users/jean-marcguyetand/venvs/disbiac</code>.<br>Si non, relance le processus avec <code>os.execv()</code> dans le bon interpréteur Python.</div>
+      <div class="act">✅ Contrôlé — mécanisme standard, pas de problème.</div>
+    </div>
+
+    <div class="card done">
+      <span class="sname"><span class="dot"></span><span class="tag tOrch">INTERNE</span> 0b — Sélecteur Finder</span>
+      <div class="io">Input : interaction utilisateur — dialogue AppleScript macOS</div>
+      <div class="desc"><code>pick_odt()</code> ouvre le Finder natif filtré sur <code>*.odt</code>. Retourne le <code>Path</code> du fichier choisi (ex: <code>20260325_DiSBIAC.odt</code>).</div>
+      <div class="act">✅ Contrôlé — mécanisme standard, pas de problème.</div>
+    </div>
+
+    <div class="card hold">
+      <span class="sname"><span class="dot"></span><span class="tag t01">PHASE 01</span> 01_00_flatten_html.py</span>
+      <div class="io"><span class="file">*.odt</span> <span class="arr">→</span> <span class="file">docs/{stem}_pandoc_flattened.html</span></div>
+      <div class="desc">
+        Dézippe l'ODT<br>
+        Normalise les espaces Unicode dans <code>content.xml</code> et <code>styles.xml</code><br>
+        Corrige un bug d'héritage de gras Pandoc (styles de paragraphe bold non propagés)<br>
+        Appelle Pandoc en ligne de commande pour conversion HTML<br>
+        Corrige l'espacement entre séparateurs et balises inline<br>
+        Extrait les images<br>
+        <b>Seule étape avec contrôle de code retour.</b> Arrêt avec <code>--stop-after 01</code>.
+      </div>
+      <div class="act">
+        <b>⬜ Modification prévue :</b> ajouter une vérification de taille du HTML produit (&gt; 500 octets) après Pandoc.
+        <i>Pourquoi : détecter une conversion vide ou tronquée.</i>
+      </div>
+    </div>
+
+    <div class="card hold">
+      <span class="sname"><span class="dot"></span><span class="tag t02">PHASE 02</span> 02_00_normalize_structure.py</span>
+      <div class="io"><span class="file">_pandoc_flattened.html</span> <span class="arr">→</span> <span class="file">docs/{stem}_normalized.html</span></div>
+      <div class="desc">
+        Orchestrateur qui enchaîne 5 sous-modules sur le même objet BeautifulSoup :<br>
+        <code>02_01</code> — désimbrique les &lt;strong&gt; imbriqués<br>
+        <code>02_02</code> — absorbe l'arabe nu voisin dans le &lt;strong&gt;<br>
+        <code>02_03</code> — enveloppe l'arabe résiduel dans &lt;span lang="ar"&gt;<br>
+        <code>02_04</code> — fusionne les &lt;strong&gt; adjacents<br>
+        <code>02_05</code> — absorbe les &lt;sup&gt; dans le &lt;strong&gt; parent<br>
+        Arrêt avec <code>--stop-after 02</code>.
+      </div>
+      <div class="act">
+        <b>⬜ Modification prévue :</b> nettoyer le chemin par défaut <code>docs/20260318_DiSBIAC_pandoc_flattened.html</code> en dur → le remplacer par <code>None</code> avec un commentaire.
+        <i>Pourquoi : ce chemin daté n'existe plus et crée de la confusion.</i>
+      </div>
+    </div>
+
+    <div class="card hold">
+      <span class="sname"><span class="dot"></span><span class="tag t03">PHASE 03</span> 03_00_postprocess.py</span>
+      <div class="io"><span class="file">_normalized.html</span> <span class="arr">→</span> <span class="file">docs/{stem}_03h.html</span></div>
+      <div class="desc">
+        Orchestrateur de 8 sous-modules :<br>
+        <code>03_01</code> — restructure les blocks (blockquote→em, listes…)<br>
+        <code>03_02</code> — normalise les caractères dans &lt;strong&gt; (NFC, hamza)<br>
+        <code>03_03</code> — corrige les hamza résiduels hors &lt;strong&gt;<br>
+        <code>03_04</code> — normalise l'alif initial<br>
+        <code>03_05</code> — corrige les translittérations non standard (ğ→ǧ, ḡ→ġ…)<br>
+        <code>03_06</code> — normalise les apostrophes hors &lt;strong&gt;<br>
+        <code>03_07</code> — corrige le tanwīn espacé<br>
+        <code>03_08</code> — nettoie les balises vides et doublons<br>
+        Arrêt avec <code>--stop-after 03</code>.
+      </div>
+      <div class="act">
+        <b>⬜ Modification prévue :</b> nettoyer le chemin par défaut <code>docs/20260318_DiSBIAC_normalized.html</code> en dur.
+        <i>Pourquoi : même raison que 02_00 — chemin obsolète.</i>
+      </div>
+    </div>
+
+    <div class="card hold">
+      <span class="sname"><span class="dot"></span><span class="tag t04">PHASE 04_00</span> 04_00_tag.py</span>
+      <div class="io"><span class="file">_03h.html</span> <span class="arr">→</span> <span class="file">docs/{stem}_04.html</span></div>
+      <div class="desc">
+        Parse le HTML en blocs de paragraphes<br>
+        Applique 29 règles de classification regex pour identifier chaque paragraphe (fascicule, séquence, sens, lexical_entry…)<br>
+        Construit une arborescence de &lt;div&gt; imbriquées avec IDs stables (ex: f1-q1-s1-x3)<br>
+        Injecte le CSS complet (cadres colorés, dark mode, palette Okabe-Ito daltonien) et le JS des tooltips footnotes<br>
+        <b>Le chemin du HTML produit est stocké dans la variable <code>tag_out</code>.</b> Arrêt avec <code>--stop-after 04</code>.
+      </div>
+      <div class="act">Aucune modification prévue — pas de problème identifié.</div>
+    </div>
+
+    <div class="card hold">
+      <span class="sname"><span class="dot"></span><span class="tag t04">PHASE 04_01</span> 04_01_classify_entries.py</span>
+      <div class="io"><span class="file">_04.html</span> (via <code>tag_out</code>) <span class="arr">→</span> <span class="file">04_01a_racine_explicite.csv</span>, <span class="file">04_01b_emprunts.csv</span>, <span class="file">04_01c_residuel.csv</span></div>
+      <div class="desc">
+        Par court chaque <code>div.lexical_entry</code> du HTML et classe en 3 catégories :<br>
+        (a) √ présent → racine explicite<br>
+        (b) marqueur de langue étrangère → emprunt<br>
+        (c) tout le reste → résiduel à traiter par Pipeline A<br>
+        Arrêt avec <code>--stop-after 04_01</code>.
+      </div>
+      <div class="act">Aucune modification prévue — le problème de double exécution est réglé par les modifications sur les deux orchestrateurs (A1 + A2).</div>
+    </div>
+
+    <div class="card hold">
+      <span class="sname"><span class="dot"></span><span class="tag tOrch">RÉCONCILIATION</span> reconcilier.py</span>
+      <div class="io"><span class="file">_04.html</span> + <span class="file">corrections.csv</span> <span class="arr">→</span> <span class="file">corrections.csv</span> (mise à jour)</div>
+      <div class="desc">
+        Compare le nouveau <code>_04.html</code> avec <code>corrections.csv</code> et classifie chaque entrée en 5 cas :<br>
+        exact (id inchangé)<br>
+        x décalé (même mot dans même conteneur → màj auto)<br>
+        ambigu (même mot ailleurs → à confirmer)<br>
+        nouveau<br>
+        orphelin (disparu du HTML)<br>
+        Si orphelins ou ambigus, ouvre une revue interactive avec <code>make_reconciliation_review.py</code>.
+      </div>
+      <div class="act">Aucune modification prévue — pas de problème identifié.</div>
+    </div>
+
+    <div class="card done">
+      <span class="sname"><span class="dot"></span><span class="tag tOrch">ENCHAÎNEMENT</span> Étape 7 — vers Pipeline A ✅ A2</span>
+      <div class="io">Input : <code>skip_04_01=True, html_04=tag_out</code></div>
+      <div class="desc">
+        Importe <code>00_pipeline_A.py</code> comme un module Python et appelle <code>_mod_A.main(skip_04_01=True, html_04=tag_out)</code>.<br>
+        Pipeline A démarre sans ré-exécuter <code>04_01</code> et avec le chemin exact du <code>_04.html</code>.
+      </div>
+      <div class="act">
+        <b>✅ Fait (étape A2).</b>
+        <i><code>skip_04_01=True</code> évite la double exécution de 04_01. <code>html_04=tag_out</code> transmet le chemin du <code>_04.html</code> (produit à l'étape 4).</i>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 00_pipeline_A.py -->
+  <!-- ============================================================ -->
+  <div class="card prog">
+    <span class="sname"><span class="dot"></span><span class="tag tOrch">ORCHESTRATEUR A+B+C</span> 00_pipeline_A.py</span>
+    <div class="io"><span class="file">CSV résiduels</span> <span class="arr">→</span> <span class="file">_05.html</span> final + index + renvois</div>
+    <div class="desc">
+      Orchestrateur des Pipelines A, B et C.<br>
+      Appelé par <code>00_pipeline.py</code> ou exécutable seul.<br>
+      Enchaîne l'extraction morphologique automatique, l'injection des racines, la navigation, l'index de filtrage, les renvois et le merge final.
+    </div>
+    <div class="act">
+      <b>✅ Fait (étape A1) :</b> <code>main()</code> accepte maintenant <code>skip_04_01: bool = False</code> et <code>html_04: Path | None = None</code>.
+      <i>Pourquoi : si skip_04_01=True, l'étape 04_01 est sautée (déjà faite par 00_pipeline.py). Si html_04 est fourni, il est transmis aux sous-modules au lieu d'utiliser _latest_04(). Aucun changement fonctionnel en usage standalone.</i>
+    </div>
+  </div>
+
+  <!-- Pipeline A -->
+  <div class="sub">
+
+    <div class="card hold">
+      <span class="sname"><span class="dot"></span><span class="tag tA">PIPELINE A</span> 04_02a_norm.py</span>
+      <div class="io"><span class="file">04_01c_residuel.csv</span> <span class="arr">→</span> <span class="file">04_02a.csv</span></div>
+      <div class="desc">
+        <b>Normalise mot_ar — 8 règles :</b><br>
+        suppression ات, ة, يّ finaux<br>
+        normalisation آ→ءا<br>
+        dédoublement shadda<br>
+        normalisation hamza<br>
+        tanween<br>
+        suppression voyelles<br>
+        <b>Puis translit — 4 règles :</b><br>
+        suppression āt, aẗ, iyy finaux<br>
+        suppression voyelles courtes
+      </div>
+      <div class="act">Aucune modification prévue.</div>
+    </div>
+
+    <div class="card hold">
+      <span class="sname"><span class="dot"></span><span class="tag tA">PIPELINE A</span> 04_02b_classify_quad.py</span>
+      <div class="io"><span class="file">04_02a.csv</span> <span class="arr">→</span> <span class="file">04_02b_resolus.csv</span> + <span class="file">04_02b_residuel.csv</span></div>
+      <div class="desc">Détecte 40+ patterns quadrilitères (C1C2C1C2, C1C2اC3يC4, C1C2C3C4, etc.) et repère la gémination C2=C3 (patterns trilitères déguisés en quad).</div>
+      <div class="act">Aucune modification prévue.</div>
+    </div>
+
+    <div class="card hold">
+      <span class="sname"><span class="dot"></span><span class="tag tA">PIPELINE A</span> 04_02c_find_pattern.py</span>
+      <div class="io"><span class="file">04_02b_residuel.csv</span> <span class="arr">→</span> <span class="file">04_02c_resolus.csv</span> + <span class="file">04_02c_residuel.csv</span></div>
+      <div class="desc">Correspondance avec ~150 patterns YAML (schèmes arabes standard : فعَل, يفعَل, مفعول, etc.). Extrait la racine par mapping des radicales ف/ع/ل/ط selon le gabarit.</div>
+      <div class="act">Aucune modification prévue.</div>
+    </div>
+
+  </div>
+
+  <!-- BIFURCATION : deux branches parallèles -->
+  <div class="branch-box">
+    <div class="branch-label">↳ Bifurcation après 04_02c — deux branches <b>parallèles</b> (même niveau)</div>
+    <div class="branch-row">
+
+      <div class="branch-col branch-d">
+        <div class="card stop">
+          <span class="sname"><span class="dot"></span><span class="tag tA">PIPELINE A</span> 04_02d_split_residuel.py</span>
+          <div class="io"><span class="file">← 04_02c_residuel.csv</span><br><span class="file">→ flag.csv</span> <span style="color:#e91e63;">🛑 manuel</span></div>
+          <div class="desc">Génère flag.csv pour travail manuel, en excluant les entrées déjà validées dans corrections.csv.<br>🛑 <b>Point d'arrêt :</b> remplir flag.csv → corrections.csv avant de continuer.</div>
+          <div class="act">Aucune modification prévue.</div>
+        </div>
+      </div>
+
+      <div class="branch-connector">
+        <div class="connector-text">04_02c<br>produit<br>2 sorties</div>
+      </div>
+
+      <div class="branch-col branch-e">
+        <div class="card hold">
+          <span class="sname"><span class="dot"></span><span class="tag tB">PIPELINE B</span> 04_02e_extract_root.py</span>
+          <div class="io">
+            <span class="file">← 04_02b_resolus.csv</span><br>
+            <span class="file">← 04_02c_resolus.csv</span><br>
+            <span class="file">← 04_01b_emprunts.csv</span><br>
+            <span class="arr">→</span> <span class="file">04_02_resolus.csv</span>
+          </div>
+          <div class="desc">Fusionne 3 sources (quad + pattern + emprunts) et extrait la racine finalisée. Emprunts = type_forme=emprunt.</div>
+          <div class="act">Aucune modification prévue.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Pipeline B (suite) -->
+  <div class="sub">
+
+    <div class="card hold">
+      <span class="sname"><span class="dot"></span><span class="tag tB">PIPELINE B</span> 04_03_appliquer_corrections.py</span>
+      <div class="io"><span class="file">04_02_resolus.csv</span> + <span class="file">corrections.csv</span> <span class="arr">→</span> <span class="file">04_02_resolus.csv</span> (finalisé)</div>
+      <div class="desc">Intègre les corrections manuelles (corrections.csv) dans le CSV final : met à jour les entrées existantes, ajoute les entrées résiduelles traitées manuellement.</div>
+      <div class="act">Aucune modification prévue.</div>
+    </div>
+
+    <div class="card hold">
+      <span class="sname"><span class="dot"></span><span class="tag tB">PIPELINE B</span> 04_04_inject_racine.py</span>
+      <div class="io"><span class="file">_04.html</span> (modifié sur place)</div>
+      <div class="desc">
+        Injecte √racine dans chaque div.lexical_entry (juste après la translittération dans le premier &lt;strong&gt;)<br>
+        Marque les emprunts avec data-type="emprunt"<br>
+        Fait un backup avant écriture.
+      </div>
+      <div class="act">
+        <b>⬜ Modification prévue :</b> clarifier le message de backup dans le log : « Sauvegarde de l'état AVANT injection racines (post-04_03) ».
+        <i>Pourquoi : le message actuel ne précise pas ce qui est sauvegardé.</i>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Pipeline C -->
+  <div class="sub">
+
+    <div class="card hold">
+      <span class="sname"><span class="dot"></span><span class="tag tC">PIPELINE C</span> 05_00_nav.py</span>
+      <div class="io"><span class="file">_04.html</span> <span class="arr">→</span> <span class="file">_05.html</span></div>
+      <div class="desc">Injecte le panneau latéral de navigation (310px) avec arborescence cliquable, fil d'Ariane, dark mode, mode Okabe-Ito (daltonien), boutons expand/collapse tout et reset.</div>
+      <div class="act">
+        <b>⬜ Modification à prévoir :</b> suivi de la position dans le panneau latéral (highlight de la lexical_entry qui apparaît dans la breadcrumb).
+      </div>
+    </div>
+
+    <div class="card hold">
+      <span class="sname"><span class="dot"></span><span class="tag tC">PIPELINE C</span> 08_filter_pipeline.py</span>
+      <div class="io"><span class="file">_05.html</span> <span class="arr">→</span> <span class="file">08_filter_by_radical.html</span></div>
+      <div class="desc">
+        Génère un index de filtrage par lettre radicale arabe :<br>
+        indexe toutes les lexical_entry<br>
+        construit un clavier JS interactif<br>
+        produit un rapport HTML par lettre.
+      </div>
+      <div class="act">Aucune modification prévue.</div>
+    </div>
+
+    <div class="card hold">
+      <span class="sname"><span class="dot"></span><span class="tag tC">PIPELINE C</span> 09_extract_renvois.py</span>
+      <div class="io"><span class="file">_05.html</span> <span class="arr">→</span> <span class="file">les_refs/renvois.json</span></div>
+      <div class="desc">
+        Extrait les renvois inter-séquences depuis 3 sources : div.renvois, div.renvoi_vers, ref-flottante.<br>
+        Résout les labels de séquence et produit un JSON structuré.
+      </div>
+      <div class="act">Aucune modification prévue.</div>
+    </div>
+
+    <div class="card hold">
+      <span class="sname"><span class="dot"></span><span class="tag tC">PIPELINE C</span> 10_merge.py</span>
+      <div class="io"><span class="file">_05.html</span> + <span class="file">index</span> <span class="arr">→</span> fichier final</div>
+      <div class="desc">Merge final : fusionne le corpus navigable (_05.html) avec l'index de filtrage par radicale dans un seul fichier HTML.</div>
+      <div class="act">Aucune modification prévue.</div>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <h2>📓 Journal des modifications</h2>
+
+  <div class="card done">
+    <span class="sname"><span class="dot"></span>Étape A1 — 2026-07-21 — ✅ Terminé</span>
+    <div class="desc"><strong>00_pipeline_A.py</strong> : <code>main()</code> accepte maintenant <code>skip_04_01: bool = False</code> et <code>html_04: Path | None = None</code>. Si <code>skip_04_01=True</code>, l'étape 04_01 est sautée avec un message. Si <code>html_04</code> est fourni, il est transmis à 04_04 et utilisé pour localiser le _04.html (au lieu de _latest_04()).</div>
+    <div class="act"><b>Résultat :</b> aucun changement fonctionnel en usage standalone ; compatible avec l'enchaînement depuis 00_pipeline.py.</div>
+  </div>
+
+  <div class="card done">
+    <span class="sname"><span class="dot"></span>Étape A2 — 2026-07-21 — ✅ Terminé</span>
+    <div class="desc"><strong>00_pipeline.py</strong> : remplacement de l'appel <code>_mod_A.main()</code> par <code>_mod_A.main(skip_04_01=True, html_04=tag_out)</code> à la ligne ~190.</div>
+    <div class="act"><b>Résultat :</b> Pipeline A reçoit désormais le chemin exact du <code>_04.html</code> et ne ré-exécute plus <code>04_01_classify_entries</code>.</div>
+  </div>
+
+  <div class="card done">
+    <span class="sname"><span class="dot"></span>Étape B — 2026-07-21 — ✅ Terminé</span>
+    <div class="desc"><strong>00_pipeline.py :</strong> docstring mise à jour (reconcilier, enchaînement auto, nouveaux stop-after), vérifications de sortie (exists + st_size > 0) après chaque étape 02-04_01, import Path redondant supprimé, <code>--stop-after reconcilier</code> et <code>--stop-after review</code> ajoutés, appel <code>_mod_A.main(skip_04_01=True, html_04=tag_out)</code> rétabli.</div>
+    <div class="act"><b>Résultat :</b> le pipeline s'arrête immédiatement sur erreur à toute étape, et peut être stoppé après reconcilier ou review.</div>
+  </div>
+
+</div>
+
+</body>
+</html>

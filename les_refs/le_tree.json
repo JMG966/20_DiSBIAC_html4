@@ -1,0 +1,512 @@
+{
+    "document": {
+        "open": "début du document",
+        "close": "fin du document",
+        "parent": [],
+        "siblings": [],
+        "children": [
+            "fascicule"
+        ]
+    },
+    "introduction": {
+        "open": "début du document",
+        "close": "<fascicule>",
+        "parent": [
+            "document"
+        ],
+        "siblings": [
+            "fascicule"
+        ],
+        "children": []
+    },
+    "fascicule": {
+        "open": "^Fascicule.*$",
+        "close": "<fascicule>, </document>",
+        "parent": [
+            "document"
+        ],
+        "siblings": [],
+        "children": [
+            "sequence",
+            "Note"
+        ]
+    },
+    "sequence": {
+        "open": "^Séquences?(.*)",
+        "close": "<sequence>, </fascicule>",
+        "parent": [
+            "fascicule",
+            "lexical_entry"
+        ],
+        "siblings": [],
+        "children": [
+            "sens",
+            "NB",
+            "remarque",
+            "note",
+            "semantisme"
+        ]
+    },
+    "sens": {
+        "open": "^Sens\\s*\\d*\\s*\\.?\\s*:\\s*.*$",
+        "close": "<sens>, <autres_items>, <semantisme>, <remarque>, <note>",
+        "parent": [
+            "sequence",
+            "semantisme"
+        ],
+        "siblings": [
+            "remarque",
+            "note",
+            "NB",
+            "semantisme"
+        ],
+        "children": [
+            "sub_sens",
+            "remarque",
+            "NB",
+            "note",
+            "lexical_entry"
+        ]
+    },
+    "sub_sens": {
+        "open": "^\\s?\\t?Sens\\s*\\d+\\.\\d+\\s*\\.?\\s*:?(.*)",
+        "close": "<sens>",
+        "parent": [
+            "sens",
+            "sub_sens",
+            "note"
+        ],
+        "siblings": [],
+        "children": [
+            "sub_sub_sens",
+            "lexical_entry"
+        ]
+    },
+    "sub_sub_sens": {
+        "open": "^\\s?\\t?Sens\\s*\\d+\\.\\d+\\.\\d+\\s*\\.?\\s*:?(.*)",
+        "close": "<sub_sens>",
+        "parent": [
+            "sub_sens"
+        ],
+        "siblings": [],
+        "children": [
+            "lexical_entry"
+        ]
+    },
+    "NB": {
+        "open": "^NB\\.?\\d?\\s?:?",
+        "close": "<sens>, <lexical_entry>, <sub_sens>, </sens>, <NB>, </noms_bases>, </le_cas>",
+        "parent": [
+            "sequence",
+            "sens",
+            "autres_items",
+            "lexical_entry",
+            "noms_bases"
+        ],
+        "siblings": [
+            "sens",
+            "remarque",
+            "note",
+            "semantisme"
+        ],
+        "children": []
+    },
+    "remarque": {
+        "open": "^Remarque ?((préliminaire)|(générale))?",
+        "close": "<sequence>, <sens>, <semantisme>, <renvois>, <NB>, <note>",
+        "parent": [
+            "sequence",
+            "sens",
+            "semantisme",
+            "renvois"
+        ],
+        "siblings": [
+            "sens",
+            "NB",
+            "note",
+            "semantisme"
+        ],
+        "children": []
+    },
+    "note": {
+        "open": "^Notes? ?(préliminaires?)?",
+        "close": "<sequence>, <sens>, <NB>, <remarque>, <semantisme>",
+        "parent": [
+            "fascicule",
+            "sequence",
+            "sens"
+        ],
+        "siblings": [
+            "sens",
+            "NB",
+            "remarque",
+            "semantisme"
+        ],
+        "children": []
+    },
+    "semantisme": {
+        "open": "^(I|II)\\. Les?( autres)? sémantismes?( du côté)?",
+        "close": "<sens>, <NB>, <remarque>, <note>",
+        "parent": [
+            "sequence"
+        ],
+        "siblings": [
+            "sens",
+            "NB",
+            "remarque",
+            "note"
+        ],
+        "children": [
+            "remarque",
+            "sens"
+        ]
+    },
+    "autres_items": {
+        "open": "^\\t?\\s?Autres items",
+        "close": "<sequence>",
+        "parent": [
+            "sequence",
+            "lexical_entry"
+        ],
+        "siblings": [
+            "sens",
+            "NB",
+            "remarque",
+            "note",
+            "semantisme"
+        ],
+        "children": [
+            "noms_bases",
+            "termes_scitech",
+            "emprunts",
+            "inexpliques",
+            "term_gram",
+            "interjections",
+            "renvois",
+            "form_onomatop",
+            "mot_isole",
+            "mots_composes"
+        ]
+    },
+    "noms_bases": {
+        "open": "^\\s?Noms-bases",
+        "close": "</autres_items>, <termes_scitech>, <emprunts>, <term_gram>, <interjections>, <renvois>, <form_onomatop>, <mot_isole>, <mots_composes>",
+        "parent": [
+            "autres_items",
+            "sens"
+        ],
+        "siblings": [
+            "termes<_scitech",
+            "emprunts",
+            "term_gram",
+            "interjections",
+            "renvois",
+            "form_onomatop",
+            "mot_isole",
+            "mots_composes"
+        ],
+        "children": [
+            "lexical_entry"
+        ]
+    },
+    "termes_scitech": {
+        "open": "^(Termes? scientifiques ou techniques|Terme technique|Termes scientifiques)",
+        "close": "<noms_bases>, <emprunts>, <term_gram>, <interjections>, <renvois>, <autres_renvois>, <form_onomatop>, <mot_isole>, <mots_composes>",
+        "parent": [
+            "autres_items",
+            "sens"
+        ],
+        "siblings": [
+            "noms_bases",
+            "emprunts",
+            "term_gram",
+            "interjections",
+            "renvois",
+            "autres_renvois",
+            "form_onomatop",
+            "mot_isole",
+            "mots_composes"
+        ],
+        "children": [
+            "lexical_entry",
+            "diverses",
+            "le_cas",
+            "bota_zoo",
+            "habil",
+            "autres_termes"
+        ]
+    },
+    "diverses": {
+        "open": "^Diverses sortes de dattes",
+        "close": "<le_cas>, <bota_zoo>, <habil>, <autres_termes>",
+        "parent": [
+            "term_scitech"
+        ],
+        "siblings": [
+            "le_cas",
+            "bota_zoo",
+            "habil",
+            "autres_termes"
+        ],
+        "children": [
+            "lexical_entry"
+        ]
+    },
+    "le_cas": {
+        "open": "^Le cas de عجوز ‛ağūz",
+        "close": "<diverses>, <bota_zoo>, <habil>, <autres_termes>",
+        "parent": [
+            "term_scitech"
+        ],
+        "siblings": [
+            "diverses",
+            "bota_zoo",
+            "habil",
+            "autres_termes"
+        ],
+        "children": [
+            "lexical_entry"
+        ]
+    },
+    "bota_zoo": {
+        "open": "^\\t?Termes? de (botanique( ou d’agriculture)?|zoologie( ou d’élevage)?)",
+        "close": "<diverses>, <le_cas>, <habil>, <autres_termes>",
+        "parent": [
+            "term_scitech"
+        ],
+        "siblings": [
+            "diverses",
+            "le_cas",
+            "habil",
+            "autres_termes"
+        ],
+        "children": [
+            "lexical_entry"
+        ]
+    },
+    "habil": {
+        "open": "^\\tTermes d’habillement",
+        "close": "<diverses>, <le_cas>, <bota_zoo>, <autres_termes>",
+        "parent": [
+            "term_scitech"
+        ],
+        "siblings": [
+            "diverses",
+            "le_cas",
+            "bota_zoo",
+            "autres_termes"
+        ],
+        "children": [
+            "lexical_entry"
+        ]
+    },
+    "autres_termes": {
+        "open": "^\\t?Autres termes",
+        "close": "<diverses>, <le_cas>, <bota_zoo>, <habil>",
+        "parent": [
+            "term_scitech"
+        ],
+        "siblings": [
+            "diverses",
+            "le_cas",
+            "bota_zoo",
+            "habil"
+        ],
+        "children": [
+            "lexical_entry"
+        ]
+    },
+    "emprunts": {
+        "open": "^Emprunts",
+        "close": "<noms_bases>, <termes_scitech>, <term_gram>, <interjections>, <renvois>, <form_onomatop>, <mot_isole>, <mots_composes>",
+        "parent": [
+            "autres_items",
+            "sens"
+        ],
+        "siblings": [
+            "noms_bases",
+            "termes_scitech",
+            "term_gram",
+            "interjections",
+            "renvois",
+            "form_onomatop",
+            "mot_isole",
+            "mots_composes"
+        ],
+        "children": [
+            "lexical_entry"
+        ]
+    },
+    "term_gram": {
+        "open": "^Terminologie grammaticale",
+        "close": "<noms_bases>, <termes_scitech>, <emprunts>, <interjections>, <renvois>, <form_onomatop>, <mot_isole>, <mots_composes>",
+        "parent": [
+            "autres_items"
+        ],
+        "siblings": [
+            "noms_bases",
+            "termes_scitech",
+            "emprunts",
+            "interjections",
+            "renvois",
+            "form_onomatop",
+            "mot_isole",
+            "mots_composes"
+        ],
+        "children": [
+            "lexical_entry"
+        ]
+    },
+    "interjections": {
+        "open": "^Interjections",
+        "close": "<noms_bases>, <termes_scitech>, <emprunts>, <term_gram>, <renvois>, <form_onomatop>, <mot_isole>, <mots_composes>",
+        "parent": [
+            "autres_items"
+        ],
+        "siblings": [
+            "noms_bases",
+            "termes_scitech",
+            "emprunts",
+            "term_gram",
+            "renvois",
+            "form_onomatop",
+            "mot_isole",
+            "mots_composes"
+        ],
+        "children": [
+            "lexical_entry"
+        ]
+    },
+    "renvois": {
+        "open": "^Renvois",
+        "close": "<noms_bases>, <termes_scitech>, <emprunts>, <term_gram>, <interjections>, <form_onomatop>, <mot_isole>, <mots_composes>, <inexpliques>",
+        "parent": [
+            "autres_items",
+            "sens"
+        ],
+        "siblings": [
+            "noms_bases",
+            "termes_scitech",
+            "emprunts",
+            "term_gram",
+            "interjections",
+            "form_onomatop",
+            "mot_isole",
+            "mots_composes"
+        ],
+        "children": [
+            "lexical_entry",
+            "renvoi_vers",
+            "autres_renvois"
+        ]
+    },
+    "renvoi_vers": {
+        "open": "^Renvois?\\s+vers\\b",
+        "close": "<autres_renvois>, </renvois>",
+        "parent": [
+            "renvois"
+        ],
+        "siblings": [
+            "autres_renvois"
+        ],
+        "children": [
+            "lexical_entry"
+        ]
+    },
+    "inexpliques": {
+        "open": "^Inexpliqués",
+        "close": "</inexpliques>, </autres_items>",
+        "parent": [
+            "autres_items",
+            "lexical_entry"
+        ],
+        "siblings": [],
+        "children": [
+            "lexical_entry"
+        ]
+    },
+    "autres_renvois": {
+        "open": "^Autres renvois",
+        "close": "<noms_bases>, <termes_scitech>, <emprunts>, <term_gram>, <interjections>, <form_onomatop>, <mot_isole>, <mots_composes>, </renvois>",
+        "parent": [
+            "renvois"
+        ],
+        "siblings": [
+            "renvoi_vers"
+        ],
+        "children": [
+            "lexical_entry"
+        ]
+    },
+    "form_onomatop": {
+        "open": "^Formations? onomatopéiques?(.*)",
+        "close": "<noms_bases>, <termes_scitech>, <emprunts>, <term_gram>, <interjections>, <renvois>, <mot_isole>, <mots_composes>",
+        "parent": [
+            "autres_items"
+        ],
+        "siblings": [
+            "noms_bases",
+            "termes_scitech",
+            "emprunts",
+            "term_gram",
+            "interjections",
+            "renvois",
+            "mot_isole",
+            "mots_composes"
+        ],
+        "children": [
+            "lexical_entry"
+        ]
+    },
+    "mot_isole": {
+        "open": "^Mot isolé",
+        "close": "<noms_bases>, <termes_scitech>, <emprunts>, <term_gram>, <interjections>, <renvois>, <form_onomatop>, <mots_composes>",
+        "parent": [
+            "autres_items"
+        ],
+        "siblings": [
+            "noms_bases",
+            "termes_scitech",
+            "emprunts",
+            "term_gram",
+            "interjections",
+            "renvois",
+            "form_onomatop",
+            "mots_composes"
+        ],
+        "children": [
+            "lexical_entry"
+        ]
+    },
+    "mots_composés": {
+        "open": "^Mots? composés?",
+        "close": "<noms_bases>, <termes_scitech>, <emprunts>, <term_gram>, <interjections>, <renvois>, <form_onomatop>, <mot_isole>",
+        "parent": [
+            "autres_items"
+        ],
+        "siblings": [
+            "noms_bases",
+            "termes_scitech",
+            "emprunts",
+            "term_gram",
+            "interjections",
+            "renvois",
+            "form_onomatop",
+            "mot_isole"
+        ],
+        "children": [
+            "lexical_entry"
+        ]
+    },
+    "lexical_entry": {
+    "open": "^[\\u0600-\\u06FF]{2,}(.*)",
+        "close": "<lexical_entry>, </sens>, </sub_sens>, </sub_sub_sens>, </noms_bases>, </termes_scitech>, </emprunts>, </term_gram>, </interjections>, </renvois>, </autres_renvois>, </form_onomatop>, </mot_isole>, </mots_composes>, </diverses>, </le_cas>, </bota_zoo>, </habil>, </autres_termes>, <NB>",
+        "parent": [
+            "sens", "sub_sens", "sub_sub_sens", "noms_bases", "termes_scitech", "emprunts", "renvois", "term_gram", "interjections", "renvois", "autres_renvois", "form_onomatop", "mot_isole", "mots_composes", "diverses", "le_cas", "bota_zoo", "habil", "autres_termes"
+        ],
+        "siblings": [
+            "NB", "lexical_entry"
+        ],
+        "children": []
+    }
+}

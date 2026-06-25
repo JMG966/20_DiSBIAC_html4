@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Réconciliation — révision</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Georgia', serif; margin: 0; background: #f4f1eb; color: #1a1a1a; }
+  header { background: #2c3e50; color: #ecf0f1; padding: 1rem 2rem; }
+  header h1 { margin: 0; font-size: 1.4rem; }
+  header p  { margin: .25rem 0 0; font-size: .85rem; opacity: .8; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+  h2 { font-size: 1.1rem; border-bottom: 2px solid #7f8c8d; padding-bottom: .4rem; margin-top: 2rem; color: #2c3e50; }
+  .case { background: #fff; border: 1px solid #ddd; border-radius: 6px; margin: 1rem 0; padding: 1rem; }
+  .case.decided-transfer { border-left: 5px solid #27ae60; }
+  .case.decided-ignore   { border-left: 5px solid #e74c3c; }
+  .case.decided-keep     { border-left: 5px solid #2980b9; }
+  .case.decided-delete   { border-left: 5px solid #e67e22; }
+  .case-header { display: flex; align-items: center; gap: 1rem; margin-bottom: .75rem; flex-wrap: wrap; }
+  .mot-ar { font-size: 1.5rem; font-family: 'Amiri', serif; direction: rtl; }
+  .ids { font-size: .75rem; color: #7f8c8d; font-family: monospace; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .col { background: #f8f7f3; border-radius: 4px; padding: .75rem; font-size: .78rem; overflow: auto; max-height: 260px; }
+  .col h4 { margin: 0 0 .5rem; font-size: .8rem; color: #555; }
+  .col .id-label { font-family: monospace; background: #e8e8e8; padding: 1px 5px; border-radius: 3px; }
+  .corr-meta { font-size: .75rem; background: #fffbe6; border: 1px solid #f0e68c; border-radius: 4px; padding: .4rem .6rem; margin-top: .5rem; }
+  .corr-meta span { margin-right: .75rem; }
+  .corr-meta .label { color: #888; }
+  .actions { display: flex; gap: .5rem; margin-top: .75rem; flex-wrap: wrap; }
+  button { padding: .4rem .9rem; border: none; border-radius: 4px; cursor: pointer; font-size: .82rem; font-weight: bold; }
+  .btn-transfer { background: #27ae60; color: #fff; }
+  .btn-ignore   { background: #e74c3c; color: #fff; }
+  .btn-keep     { background: #2980b9; color: #fff; }
+  .btn-delete   { background: #e67e22; color: #fff; }
+  .btn-reset    { background: #ecf0f1; color: #555; border: 1px solid #bbb; }
+  .decision-badge { font-size: .75rem; padding: 2px 8px; border-radius: 10px; font-weight: bold; }
+  .badge-transfer { background: #d5f5e3; color: #1e8449; }
+  .badge-ignore   { background: #fde8e8; color: #c0392b; }
+  .badge-keep     { background: #d6eaf8; color: #1a5276; }
+  .badge-delete   { background: #fde8d8; color: #a04000; }
+  .candidat-block { margin-bottom: .75rem; border-bottom: 1px dashed #ddd; padding-bottom: .75rem; }
+  .candidat-block:last-child { border-bottom: none; margin-bottom: 0; }
+  .multi-hint { font-size: .75rem; color: #e67e22; font-style: italic; margin-bottom: .5rem; }
+  select.cand-select { font-size: .8rem; border: 1px solid #bbb; border-radius: 4px; padding: 2px 6px; max-width: 260px; }
+  #export-bar { position: sticky; bottom: 0; background: #2c3e50; color: #ecf0f1; padding: .75rem 2rem; display: flex; align-items: center; gap: 1.5rem; }
+  #export-bar .progress { flex: 1; font-size: .85rem; }
+  #export-bar button { background: #27ae60; color: #fff; font-size: .9rem; padding: .5rem 1.5rem; }
+  #export-bar button:disabled { background: #7f8c8d; cursor: not-allowed; }
+  .sim-bar { height: 8px; border-radius: 4px; background: #e0e0e0; margin: 4px 0 2px; overflow: hidden; }
+  .sim-fill { height: 100%; border-radius: 4px; transition: width .4s; }
+  .sim-high   .sim-fill { background: #27ae60; }
+  .sim-medium .sim-fill { background: #f39c12; }
+  .sim-low    .sim-fill { background: #e74c3c; }
+  .sim-label { font-size: .72rem; color: #555; }
+  .suggestion-badge { font-size: .75rem; padding: 2px 8px; border-radius: 10px; font-weight: bold; margin-left: .5rem; }
+  .sug-transfer { background: #d5f5e3; color: #1e8449; }
+  .sug-ignore   { background: #fde8e8; color: #c0392b; }
+  .def-compare { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: .5rem 0; font-size: .75rem; background: #f0f4f8; border-radius: 4px; padding: .5rem; }
+  .def-compare .def-box { }
+  .def-compare .def-label { font-weight: bold; color: #555; margin-bottom: 2px; font-size: .7rem; }
+  .def-compare .def-text  { color: #222; line-height: 1.4; }
+  /* masquer les éléments non essentiels de l'article importé */
+  .article-html .lexical_entry { border: none !important; padding: 0 !important; margin: 0 !important; }
+  .progress-bar { height: 6px; background: #ecf0f1; border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .progress-fill { height: 100%; background: #27ae60; transition: width .3s; }
+  abbr { text-decoration: none; border-bottom: 1px dotted #aaa; cursor: help; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Réconciliation DiSBIAC — révision des cas ambigus &amp; orphelins</h1>
+  <p>Prenez vos décisions, puis cliquez <strong>✔ Envoyer les décisions</strong>.</p>
+</header>
+
+<div class="container" id="app">
+  <div id="section-ambigus"></div>
+  <div id="section-orphelins"></div>
+</div>
+
+<div id="export-bar">
+  <div class="progress">
+    <div id="progress-text">0 / 0 décisions prises</div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+  <button id="btn-export" disabled onclick="exportDecisions()">✔ Envoyer les décisions</button>
+</div>
+
+<script>
+const DATA = {
+  "ambigus": [
+    {
+      "id_nouveau": "f2-q10-k1-e1-x1",
+      "mot": "باز",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f2-q10-k1-e1-x1\">\n<p class=\"lexical_entry_header\"><strong>باز bāz </strong>(<em>variante</em> : <strong>بأز\nbaʾz) </strong>faucon ; <em>en général\n</em>oiseau de proie : <em>du pehlevi</em> bāz “id.” <em>Dérivés</em> :\n<strong>بازدار bāzdār, بيزار\nbayzār, بازٍ\nbāz<sup>in</sup></strong> fauconnier.</p>\n</div>",
+      "def_nouveau": "( variante : بأز baʾz) faucon ; en général oiseau de proie : du pehlevi bāz “id.” Dérivés : بازدار bāzdār, بيزار bayzār, بازٍ bāz fauconnier.",
+      "candidats": [
+        {
+          "id": "f2-q10-k1-i1-x1",
+          "racine_decidee": "bwz",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f2-q10-k1-i1-x1\">\n<p class=\"lexical_entry_header\"><strong>باز bāz </strong>timbale, <em>instrument de musique dont les\nderviches surtout se servent dans leurs processions</em></p>\n</div>",
+          "def_text": "timbale, instrument de musique dont les derviches surtout se servent dans leurs processions",
+          "sim": 0.03
+        }
+      ],
+      "best_sim": 0.03,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f2-q11-k1-e1-x4",
+      "mot": "بس",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f2-q11-k1-e1-x4\">\n<p class=\"lexical_entry_header\"><strong>بس bas </strong>(<em>vulg</em>.) assez : <em>probablement du\npehlevi</em> vas “assez”, <em>du vieux perse</em> vas “souhaiter,\ndésirer”.</p>\n</div>",
+      "def_nouveau": "( vulg .) assez : probablement du pehlevi vas “assez”, du vieux perse vas “souhaiter, désirer”.",
+      "candidats": [
+        {
+          "id": "f2-q11-s7-x1",
+          "racine_decidee": "bsbs",
+          "type_forme": "",
+          "notes": "[auto]",
+          "html": "<div class=\"lexical_entry\" id=\"f2-q11-s7-x1\">\n<p class=\"lexical_entry_header\"><strong>بس بس bas bas</strong> mots dont on se sert\nquand on veut que la chamelle qu’on va traire se tienne tranquille –\n<strong>بسّ bassa </strong>faire marcher doucement, ou exciter, ou calmer\nune chamelle en répétant les mots <em>bas bas</em> –\nIV. appeler les chèvres à l’eau – <strong>بسوس basūs</strong> chamelle\nqui ne donne du lait que lorsque en la trayant on répète les mots\n<em>bas bas</em></p>\n</div>",
+          "def_text": "mots dont on se sert quand on veut que la chamelle qu’on va traire se tienne tranquille – بسّ bassa faire marcher doucement, ou exciter, ou calmer une chamelle en répétant les mots bas bas – IV. appeler les chèvres à l’eau – بسوس basūs chamelle qui ne donne du lait que lorsque en la trayant on répète les mots bas bas",
+          "sim": 0.02
+        }
+      ],
+      "best_sim": 0.02,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f2-q22-k1-e1-x1",
+      "mot": "بال",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f2-q22-k1-e1-x1\">\n<p class=\"lexical_entry_header\"><strong>بال bāl, بَالَة\nbālaẗ, بِيلَة bīlaẗ </strong>baleine : <em>du persan</em>\nvāl, <em>id</em>. </p>\n</div>",
+      "def_nouveau": "baleine : du persan vāl, id .",
+      "candidats": [
+        {
+          "id": "f2-q22-k1-i1-x2",
+          "racine_decidee": "bwl",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f2-q22-k1-i1-x2\">\n<p class=\"lexical_entry_header\"><strong>بَالَة bālaẗ </strong>sac à aromates, à parfums ; flacon</p>\n</div>",
+          "def_text": "sac à aromates, à parfums ; flacon",
+          "sim": 0.0
+        }
+      ],
+      "best_sim": 0.0,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f2-q25-k1-e1-x2",
+      "mot": "بهرامج",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f2-q25-k1-e1-x2\">\n<p class=\"lexical_entry_header\"><strong>بهرامج bahrāmaǧ </strong><em>espèce</em> de saule de Balkh et\ndu Khorassan : <em>mot persan</em>.</p>\n</div>",
+      "def_nouveau": "espèce de saule de Balkh et du Khorassan : mot persan .",
+      "candidats": [
+        {
+          "id": "f2-q25-k1-i1-x15",
+          "racine_decidee": "",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f2-q25-k1-i1-x15\">\n<p class=\"lexical_entry_header\"><strong>بهمن bahman </strong><em>espèce</em> de plante</p>\n</div>",
+          "def_text": "espèce de plante",
+          "sim": 0.2
+        }
+      ],
+      "best_sim": 0.2,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f3-q18-k1-r1-x1",
+      "mot": "تغس",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f3-q18-k1-r1-x1\">\n<p class=\"lexical_entry_header\"><strong>تغس taġs</strong> temps gris, lorsque le ciel est couvert par\nde petits nuages : <em>voir séq</em>. <strong>ġs</strong>, <em>sens</em>\n2.</p>\n</div>",
+      "def_nouveau": "temps gris, lorsque le ciel est couvert par de petits nuages : voir séq . ġs , sens 2.",
+      "candidats": [
+        {
+          "id": "f19-q12-s2-x8",
+          "racine_decidee": "tġs",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f19-q12-s2-x8\">\n<p class=\"lexical_entry_header\"><strong>تغس</strong> taġs temps gris, lorsque le ciel est couvert par de petits nuages\n</p>\n</div>",
+          "def_text": "taġs temps gris, lorsque le ciel est couvert par de petits nuages",
+          "sim": 0.65
+        }
+      ],
+      "best_sim": 0.65,
+      "suggestion": "ignore",
+      "renvoi_detected": true,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f5-q11-k1-e1-x3",
+      "mot": "جيسوان",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f5-q11-k1-e1-x3\">\n<p class=\"lexical_entry_header\"><strong>جيسوان ǧaysuwān</strong> espèce de palmier regardée comme la\nmeilleure : <em>du persan</em> gīsuwān.</p>\n</div>",
+      "def_nouveau": "espèce de palmier regardée comme la meilleure : du persan gīsuwān.",
+      "candidats": [
+        {
+          "id": "f5-q11-k1-i1-x1",
+          "racine_decidee": "",
+          "type_forme": "",
+          "notes": "",
+          "html": "<span class=\"absent\">⚠ ID absent du HTML</span>",
+          "def_text": "",
+          "sim": 0.0
+        }
+      ],
+      "best_sim": 0.0,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f6-q3-s1-ss5-x6",
+      "mot": "حتك",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f6-q3-s1-ss5-x6\">\n<p class=\"lexical_entry_header\"><strong>حتك ḥataka </strong>marcher rapidement d’un pas serré – V.\nmarcher rapidement d’un pas serré</p>\n</div>",
+      "def_nouveau": "marcher rapidement d’un pas serré – V. marcher rapidement d’un pas serré",
+      "candidats": [
+        {
+          "id": "f6-q21-s1-x2",
+          "racine_decidee": "ḥtk",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f6-q21-s1-x2\">\n<p class=\"lexical_entry_header\"><strong>حتك ḥataka </strong>racler ; gratter, racler la terre pour y\nfaire son nid (se dit de l’autruche) (<em>cf. séq.\n</em><strong>ḥt</strong><em>, « Renvois »</em>)  </p>\n</div>",
+          "def_text": "racler ; gratter, racler la terre pour y faire son nid (se dit de l’autruche) ( cf. séq. ḥt , « Renvois » )",
+          "sim": 0.0
+        }
+      ],
+      "best_sim": 0.0,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f6-q3-s3-x9",
+      "mot": "حتك",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f6-q3-s3-x9\">\n<p class=\"lexical_entry_header\"><strong>حتك ḥatak </strong>petits d’autruche – <strong>حتكّى\nḥitikkā</strong> pas, démarche d’un homme très petit</p>\n<p class=\"ref-flottante ref-extension\"><em>Extension :</em> <strong>حوتك ḥawtak </strong>petit, maigre, et\nmangeant beaucoup – <strong>حوتكة ḥawtakaẗ </strong>pas, démarche d’un\nhomme très petit </p>\n</div>",
+      "def_nouveau": "petits d’autruche – حتكّى ḥitikkā pas, démarche d’un homme très petit",
+      "candidats": [
+        {
+          "id": "f6-q21-s1-x2",
+          "racine_decidee": "ḥtk",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f6-q21-s1-x2\">\n<p class=\"lexical_entry_header\"><strong>حتك ḥataka </strong>racler ; gratter, racler la terre pour y\nfaire son nid (se dit de l’autruche) (<em>cf. séq.\n</em><strong>ḥt</strong><em>, « Renvois »</em>)  </p>\n</div>",
+          "def_text": "racler ; gratter, racler la terre pour y faire son nid (se dit de l’autruche) ( cf. séq. ḥt , « Renvois » )",
+          "sim": 0.03
+        }
+      ],
+      "best_sim": 0.03,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f6-q3-k1-r1-x1",
+      "mot": "حتك",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f6-q3-k1-r1-x1\">\n<p class=\"lexical_entry_header\"><strong>حتك ḥataka </strong>racler ; gratter, racler la terre,\n<em>etc</em>. : <em>voir séq. </em> <strong>ḥk</strong>,\n<em>sens</em> 1.</p>\n</div>",
+      "def_nouveau": "racler ; gratter, racler la terre, etc . : voir séq. ḥk , sens 1.",
+      "candidats": [
+        {
+          "id": "f6-q21-s1-x2",
+          "racine_decidee": "ḥtk",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f6-q21-s1-x2\">\n<p class=\"lexical_entry_header\"><strong>حتك ḥataka </strong>racler ; gratter, racler la terre pour y\nfaire son nid (se dit de l’autruche) (<em>cf. séq.\n</em><strong>ḥt</strong><em>, « Renvois »</em>)  </p>\n</div>",
+          "def_text": "racler ; gratter, racler la terre pour y faire son nid (se dit de l’autruche) ( cf. séq. ḥt , « Renvois » )",
+          "sim": 0.22
+        }
+      ],
+      "best_sim": 0.22,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f10-q15-s2-x4",
+      "mot": "رطم",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f10-q15-s2-x4\">\n<p class=\"lexical_entry_header\"><strong>رطم raṭama </strong>jeter qqn dans un bourbier ;\n<em>fig</em>. embarrasser, embrouiller qqn de manière qu’il lui soit\ndifficile de se dégager ; rendre les excréments (se dit des animaux) –\n<strong>رطم ruṭima</strong> être constipé – IV. se\ntaire, ne pas desserrer les dents – V. retenir les excréments, ne pas\nles lâcher – VIII. s’embourber et avoir de la peine à se tirer d’un\nbourbier ; se compliquer, s’embrouiller pour qqn (se dit d’une affaire)\n; être accumulé, entassé et foulé (se dit des choses) ; retenir les\nexcréments, ne pas les lâcher – <strong>راطم rāṭim</strong> qui se\ncolle, qui reste attaché, agglutiné à qqch – <strong>رطام ruṭām</strong>\nconstipation – <strong>رطمة raṭmaẗ</strong> chose ou affaire\nembrouillée, dont il est difficile de se tirer – <strong>رطوم\nraṭūm</strong> qui a le vagin étroit (femme ou femelle) ; qui n’a que le\ncanal urinatoire (femme) </p>\n</div>",
+      "def_nouveau": "jeter qqn dans un bourbier ; fig . embarrasser, embrouiller qqn de manière qu’il lui soit difficile de se dégager ; rendre les excréments (se dit des animaux) – رطم ruṭima être constipé – IV. se taire, ne pas desserrer les dents – V. retenir les excréments, ne pas les lâcher – VIII. s’embourber et avoir de la peine à se tirer d’un bourbier ; se compliquer, s’embrouiller pour qqn (se dit d’une affaire) ; être accumulé, entassé et foulé (se dit des choses) ; retenir les excréments, ne pas les lâcher – راطم rāṭim qui se colle, qui reste attaché, agglutiné à qqch – رطام ruṭām constipation – رطمة raṭmaẗ chose ou affaire embrouillée, dont il est difficile de se tirer – رطوم raṭūm qui a le vagin étroit (femme ou femelle) ; qui n’a que le canal urinatoire (femme)",
+      "candidats": [
+        {
+          "id": "f10-q15-s1-x4",
+          "racine_decidee": "rṭm",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f10-q15-s1-x4\">\n<p class=\"lexical_entry_header\"><strong>رطم </strong>cohabiter avec une femme – <strong>مرطومة\nmarṭūmaẗ</strong> suspecte de mauvaise vie, de désordre (femme)</p>\n</div>",
+          "def_text": "cohabiter avec une femme – مرطومة marṭūmaẗ suspecte de mauvaise vie, de désordre (femme)",
+          "sim": 0.03
+        }
+      ],
+      "best_sim": 0.03,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f14-q23-s1-x3",
+      "mot": "صمى",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f14-q23-s1-x3\">\n<p class=\"lexical_entry_header\"><strong>صمى ṣamā</strong> marcher avec rapidité – IV. se mettre à\nmarcher d’un pas ferme en rongeant les mors (se dit d’un cheval) ; se\ndépêcher, accélérer le pas – VII. être rapide, véloce –\n<strong>صميان ṣamayān</strong> rapide, véloce</p>\n</div>",
+      "def_nouveau": "marcher avec rapidité – IV. se mettre à marcher d’un pas ferme en rongeant les mors (se dit d’un cheval) ; se dépêcher, accélérer le pas – VII. être rapide, véloce – صميان ṣamayān rapide, véloce",
+      "candidats": [
+        {
+          "id": "f14-q23-s6-x2",
+          "racine_decidee": "ṣmy",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f14-q23-s6-x2\">\n<p class=\"lexical_entry_header\"><strong>صمى </strong>tomber à l’improviste sur qqn, assaillir ;\ntomber roide mort, être tué sur place (se dit, p. ex., d’une bête fauve\nqui meurt de suite à la place où elle a été frappée) ; arriver à qqn (se\ndit d’un accident) – IV. frapper, atteindre sa proie de manière qu’elle\ntombe roide morte – VII. descendre tout d’un coup, s’abattre brusquement\n(se dit d’un oiseau) ; se répandre sur qqch et inonder, <em>au pr. et au\nfig</em>. – <strong>صميان ṣamayān</strong> impétueux,\nqui attaque avec impétuosité </p>\n</div>",
+          "def_text": "tomber à l’improviste sur qqn, assaillir ; tomber roide mort, être tué sur place (se dit, p. ex., d’une bête fauve qui meurt de suite à la place où elle a été frappée) ; arriver à qqn (se dit d’un accident) – IV. frapper, atteindre sa proie de manière qu’elle tombe roide morte – VII. descendre tout d’un coup, s’abattre brusquement (se dit d’un oiseau) ; se répandre sur qqch et inonder, au pr. et au fig . – صميان ṣamayān impétueux, qui attaque avec impétuosité",
+          "sim": 0.14
+        }
+      ],
+      "best_sim": 0.14,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f14-q23-s5-x2",
+      "mot": "صمى",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f14-q23-s5-x2\">\n<p class=\"lexical_entry_header\"><strong>صمى ṣamā</strong> pousser, exciter et forcer qqn à qqch</p>\n</div>",
+      "def_nouveau": "pousser, exciter et forcer qqn à qqch",
+      "candidats": [
+        {
+          "id": "f14-q23-s6-x2",
+          "racine_decidee": "ṣmy",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f14-q23-s6-x2\">\n<p class=\"lexical_entry_header\"><strong>صمى </strong>tomber à l’improviste sur qqn, assaillir ;\ntomber roide mort, être tué sur place (se dit, p. ex., d’une bête fauve\nqui meurt de suite à la place où elle a été frappée) ; arriver à qqn (se\ndit d’un accident) – IV. frapper, atteindre sa proie de manière qu’elle\ntombe roide morte – VII. descendre tout d’un coup, s’abattre brusquement\n(se dit d’un oiseau) ; se répandre sur qqch et inonder, <em>au pr. et au\nfig</em>. – <strong>صميان ṣamayān</strong> impétueux,\nqui attaque avec impétuosité </p>\n</div>",
+          "def_text": "tomber à l’improviste sur qqn, assaillir ; tomber roide mort, être tué sur place (se dit, p. ex., d’une bête fauve qui meurt de suite à la place où elle a été frappée) ; arriver à qqn (se dit d’un accident) – IV. frapper, atteindre sa proie de manière qu’elle tombe roide morte – VII. descendre tout d’un coup, s’abattre brusquement (se dit d’un oiseau) ; se répandre sur qqch et inonder, au pr. et au fig . – صميان ṣamayān impétueux, qui attaque avec impétuosité",
+          "sim": 0.06
+        }
+      ],
+      "best_sim": 0.06,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f16-q7-s4-x2",
+      "mot": "مطخ",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f16-q7-s4-x2\">\n<p class=\"lexical_entry_header\"><strong>مطخ maṭaḫa</strong> lécher (le miel, etc.) (<em>cf. séq</em>.\n<strong>mṭ</strong>, « <em>Renvois</em> »)</p>\n</div>",
+      "def_nouveau": "lécher (le miel, etc.) ( cf. séq . mṭ , « Renvois »)",
+      "candidats": [
+        {
+          "id": "f16-q7-s2-x10",
+          "racine_decidee": "mṭḫ",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f16-q7-s2-x10\">\n<p class=\"lexical_entry_header\"><strong>مطخ مطخ miṭiḫ ! miṭiḫ</strong> ! mots dont on se sert pour\ndire à qqn qu’il a menti (cf. séq. <strong>mṭ</strong>, « Renvois »)</p>\n</div>",
+          "def_text": "! mots dont on se sert pour dire à qqn qu’il a menti (cf. séq. mṭ , « Renvois »)",
+          "sim": 0.19
+        },
+        {
+          "id": "f24-q16-k1-r1-x2",
+          "racine_decidee": "",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f24-q16-k1-r1-x2\">\n<p class=\"lexical_entry_header\"><strong>مطخ مطخ miṭiḫ miṭiḫ</strong> mots pour dire “Tu as menti !” :\n<em>voir séq.</em> <strong>ṭḫ</strong>, <em>sens</em> 2.</p>\n</div>",
+          "def_text": "mots pour dire “Tu as menti !” : voir séq. ṭḫ , sens 2.",
+          "sim": 0.06
+        }
+      ],
+      "best_sim": 0.19,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f16-q10-s1-ss3-x3",
+      "mot": "طرطر",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f16-q10-s1-ss3-x3\">\n<p class=\"lexical_entry_header\"><strong>طرطر √ṭrṭr – طرطور ṭurṭūr </strong>long,\ngrand et mince (se dit d’un homme) ; bonnet long, haut, pointu, en laine\nou en fourrure, porté en Égypte par les cavaliers appelés en turc\n<em>daliy</em> ou <em>dalātī</em>, ou des derviches, ou des Bédouins –\n<strong>طرطورة ṭurṭūraẗ </strong>crête du coq</p>\n</div>",
+      "def_nouveau": "long, grand et mince (se dit d’un homme) ; bonnet long, haut, pointu, en laine ou en fourrure, porté en Égypte par les cavaliers appelés en turc daliy ou dalātī , ou des derviches, ou des Bédouins – طرطورة ṭurṭūraẗ crête du coq",
+      "candidats": [
+        {
+          "id": "f16-q10-s6-x1",
+          "racine_decidee": "ṭrṭr",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f16-q10-s6-x1\">\n<p class=\"lexical_entry_header\"><strong>طرطر</strong> appeler une chèvre, des chèvres, pour les\ntraire ; parler – <strong>طرطر ṭurṭur </strong>mot de convention que\nl’on emploie pour engager à séjourner dans le voisinage du temple de la\nMecque – <strong>طرطرة ṭarṭuraẗ </strong>voix de l’oiseau Katha\n(<em>qaṭā</em>)</p>\n</div>",
+          "def_text": "appeler une chèvre, des chèvres, pour les traire ; parler – طرطر ṭurṭur mot de convention que l’on emploie pour engager à séjourner dans le voisinage du temple de la Mecque – طرطرة ṭarṭuraẗ voix de l’oiseau Katha ( qaṭā )",
+          "sim": 0.05
+        }
+      ],
+      "best_sim": 0.05,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f16-q10-s2-ss2-x2",
+      "mot": "طرطر",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f16-q10-s2-ss2-x2\">\n<p class=\"lexical_entry_header\"><strong>طرطر √ṭrṭr – رطور ṭurṭūr </strong>esclave ou\ndomestique chétif, faible et peu propre aux travaux fatigants</p>\n</div>",
+      "def_nouveau": "esclave ou domestique chétif, faible et peu propre aux travaux fatigants",
+      "candidats": [
+        {
+          "id": "f16-q10-s6-x1",
+          "racine_decidee": "ṭrṭr",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f16-q10-s6-x1\">\n<p class=\"lexical_entry_header\"><strong>طرطر</strong> appeler une chèvre, des chèvres, pour les\ntraire ; parler – <strong>طرطر ṭurṭur </strong>mot de convention que\nl’on emploie pour engager à séjourner dans le voisinage du temple de la\nMecque – <strong>طرطرة ṭarṭuraẗ </strong>voix de l’oiseau Katha\n(<em>qaṭā</em>)</p>\n</div>",
+          "def_text": "appeler une chèvre, des chèvres, pour les traire ; parler – طرطر ṭurṭur mot de convention que l’on emploie pour engager à séjourner dans le voisinage du temple de la Mecque – طرطرة ṭarṭuraẗ voix de l’oiseau Katha ( qaṭā )",
+          "sim": 0.0
+        }
+      ],
+      "best_sim": 0.0,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f16-q10-s3-ss4-x2",
+      "mot": "طرطر",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f16-q10-s3-ss4-x2\">\n<p class=\"lexical_entry_header\"><strong>طرطر ṭarṭara </strong>se vanter </p>\n</div>",
+      "def_nouveau": "se vanter",
+      "candidats": [
+        {
+          "id": "f16-q10-s6-x1",
+          "racine_decidee": "ṭrṭr",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f16-q10-s6-x1\">\n<p class=\"lexical_entry_header\"><strong>طرطر</strong> appeler une chèvre, des chèvres, pour les\ntraire ; parler – <strong>طرطر ṭurṭur </strong>mot de convention que\nl’on emploie pour engager à séjourner dans le voisinage du temple de la\nMecque – <strong>طرطرة ṭarṭuraẗ </strong>voix de l’oiseau Katha\n(<em>qaṭā</em>)</p>\n</div>",
+          "def_text": "appeler une chèvre, des chèvres, pour les traire ; parler – طرطر ṭurṭur mot de convention que l’on emploie pour engager à séjourner dans le voisinage du temple de la Mecque – طرطرة ṭarṭuraẗ voix de l’oiseau Katha ( qaṭā )",
+          "sim": 0.0
+        }
+      ],
+      "best_sim": 0.0,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f16-q20-k1-e1-x1",
+      "mot": "طاق",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f16-q20-k1-e1-x1\">\n<p class=\"lexical_entry_header\"><strong>طاق ṭāq </strong>arche, arcade, tout ouvrage\ncintré ; fenêtre, croisée – <strong>طاقة ṭāqaẗ\n</strong>arche, toute construction cintrée ; fenêtre : <em>du\npersan</em> tāk, <em>même sens.</em></p>\n</div>",
+      "def_nouveau": "arche, arcade, tout ouvrage cintré ; fenêtre, croisée – طاقة ṭāqaẗ arche, toute construction cintrée ; fenêtre : du persan tāk, même sens.",
+      "candidats": [
+        {
+          "id": "f16-q20-s1-x3",
+          "racine_decidee": "ṭwq",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f16-q20-s1-x3\">\n<p class=\"lexical_entry_header\"><strong>طاق ṭāq.3</strong> couche ou pli (dans les\nchoses superposées les unes aux autres, <em>p. ex</em>. un morceau de\ncuir cousu sur un autre, etc.) – <strong>طاقة ṭāqaẗ\n</strong>couche, série, rangée ; poignée de cheveux, de poils, de crins,\netc. ; botte d’herbes odoriférantes étendue à plat </p>\n</div>",
+          "def_text": "couche ou pli (dans les choses superposées les unes aux autres, p. ex . un morceau de cuir cousu sur un autre, etc.) – طاقة ṭāqaẗ couche, série, rangée ; poignée de cheveux, de poils, de crins, etc. ; botte d’herbes odoriférantes étendue à plat",
+          "sim": 0.04
+        }
+      ],
+      "best_sim": 0.04,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f21-q13-s1-ss2-x3",
+      "mot": "قوش",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f21-q13-s1-ss2-x3\">\n<p class=\"lexical_entry_header\"><strong>قوش √qwš – قواشة qawāšaẗ</strong> ce qui a\nété taillé d’une vigne</p>\n</div>",
+      "def_nouveau": "ce qui a été taillé d’une vigne",
+      "candidats": [
+        {
+          "id": "f21-q13-s3-x2",
+          "racine_decidee": "qšqš",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f21-q13-s3-x2\">\n<p class=\"lexical_entry_header\"><strong>قوش قوش qūš qūš</strong> mots dont on se sert pour chasser,\npour éloigner un chien </p>\n</div>",
+          "def_text": "mots dont on se sert pour chasser, pour éloigner un chien",
+          "sim": 0.0
+        }
+      ],
+      "best_sim": 0.0,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f21-q13-s2-x3",
+      "mot": "قوش",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f21-q13-s2-x3\">\n<p class=\"lexical_entry_header\"><strong>قوش qūš </strong>homme petit de taille –<strong> قاش qāš ماش\nmāš</strong> ustensiles, menu mobilier de la maison</p>\n</div>",
+      "def_nouveau": "homme petit de taille – قاش qāš ماش māš ustensiles, menu mobilier de la maison",
+      "candidats": [
+        {
+          "id": "f21-q13-s3-x2",
+          "racine_decidee": "qšqš",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f21-q13-s3-x2\">\n<p class=\"lexical_entry_header\"><strong>قوش قوش qūš qūš</strong> mots dont on se sert pour chasser,\npour éloigner un chien </p>\n</div>",
+          "def_text": "mots dont on se sert pour chasser, pour éloigner un chien",
+          "sim": 0.0
+        }
+      ],
+      "best_sim": 0.0,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f22-q2-s1-ss2-x9",
+      "mot": "كوكب",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f22-q2-s1-ss2-x9\">\n<p class=\"lexical_entry_header\"><strong>كوكب kawkab </strong>étoile, astre – <strong>كوكبة kawkabaẗ\n</strong>une étoile, etc. – <strong>مكوكب mukawkab </strong>étoilé,\nbrillant d’étoiles (<em>voir aussi sens</em> 2.4)</p>\n</div>",
+      "def_nouveau": "étoile, astre – كوكبة kawkabaẗ une étoile, etc. – مكوكب mukawkab étoilé, brillant d’étoiles ( voir aussi sens 2.4)",
+      "candidats": [
+        {
+          "id": "f22-q2-s2-ss4-x3",
+          "racine_decidee": "kwkb",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f22-q2-s2-ss4-x3\">\n<p class=\"lexical_entry_header\"><strong>كوكب kawkaba</strong> briller, étinceler (se dit d’un fer\nluisant) – <strong>كوكب kawkab</strong> éclat, brillant (d’un fer poli\net luisant) ; sabre, lame ; tout objet rond et luisant ; clou, et tête\nd’un clou ; <em>métaph</em>. fleur (dans un parterre de fleurs) ; le\nblanc de l’œil ; eau qui jaillit dans une source ; talc (pierre\ntransparente) ; morceau de terre d’une nuance différente de celle\nd’alentour ; gouttes de rosée sur les plantes ; intensité de la chaleur\n; champignon ; la meilleure partie, le meilleur morceau (d’une chose) ;\nchef, prince, le premier parmi les siens ; cavalier ; homme armé de\ntoutes pièces ; jeune homme adulte ; terre (<em>voir aussi sens</em>\n1.2)</p>\n</div>",
+          "def_text": "briller, étinceler (se dit d’un fer luisant) – كوكب kawkab éclat, brillant (d’un fer poli et luisant) ; sabre, lame ; tout objet rond et luisant ; clou, et tête d’un clou ; métaph . fleur (dans un parterre de fleurs) ; le blanc de l’œil ; eau qui jaillit dans une source ; talc (pierre transparente) ; morceau de terre d’une nuance différente de celle d’alentour ; gouttes de rosée sur les plantes ; intensité de la chaleur ; champignon ; la meilleure partie, le meilleur morceau (d’une chose) ; chef, prince, le premier parmi les siens ; cavalier ; homme armé de toutes pièces ; jeune homme adulte ; terre ( voir aussi sens 1.2)",
+          "sim": 0.08
+        }
+      ],
+      "best_sim": 0.08,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f22-q2-s3-ss1-x8",
+      "mot": "كوكب",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f22-q2-s3-ss1-x8\">\n<p class=\"lexical_entry_header\"><strong>كوكب kawkab </strong>cachot</p>\n</div>",
+      "def_nouveau": "cachot",
+      "candidats": [
+        {
+          "id": "f22-q2-s2-ss4-x3",
+          "racine_decidee": "kwkb",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f22-q2-s2-ss4-x3\">\n<p class=\"lexical_entry_header\"><strong>كوكب kawkaba</strong> briller, étinceler (se dit d’un fer\nluisant) – <strong>كوكب kawkab</strong> éclat, brillant (d’un fer poli\net luisant) ; sabre, lame ; tout objet rond et luisant ; clou, et tête\nd’un clou ; <em>métaph</em>. fleur (dans un parterre de fleurs) ; le\nblanc de l’œil ; eau qui jaillit dans une source ; talc (pierre\ntransparente) ; morceau de terre d’une nuance différente de celle\nd’alentour ; gouttes de rosée sur les plantes ; intensité de la chaleur\n; champignon ; la meilleure partie, le meilleur morceau (d’une chose) ;\nchef, prince, le premier parmi les siens ; cavalier ; homme armé de\ntoutes pièces ; jeune homme adulte ; terre (<em>voir aussi sens</em>\n1.2)</p>\n</div>",
+          "def_text": "briller, étinceler (se dit d’un fer luisant) – كوكب kawkab éclat, brillant (d’un fer poli et luisant) ; sabre, lame ; tout objet rond et luisant ; clou, et tête d’un clou ; métaph . fleur (dans un parterre de fleurs) ; le blanc de l’œil ; eau qui jaillit dans une source ; talc (pierre transparente) ; morceau de terre d’une nuance différente de celle d’alentour ; gouttes de rosée sur les plantes ; intensité de la chaleur ; champignon ; la meilleure partie, le meilleur morceau (d’une chose) ; chef, prince, le premier parmi les siens ; cavalier ; homme armé de toutes pièces ; jeune homme adulte ; terre ( voir aussi sens 1.2)",
+          "sim": 0.0
+        }
+      ],
+      "best_sim": 0.0,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f23-q2-k1-e1-x1",
+      "mot": "لوبياء",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f23-q2-k1-e1-x1\">\n<p class=\"lexical_entry_header\"><strong>لوبياء lūbiyāʾ, لوباء\nlūbāʾ, لوبية lūbiyaẗ </strong>haricot\n(esp. aluvia) : emprunt au persan.</p>\n</div>",
+      "def_nouveau": "haricot (esp. aluvia) : emprunt au persan.",
+      "candidats": [
+        {
+          "id": "f23-q2-k1-i1-x14",
+          "racine_decidee": "",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f23-q2-k1-i1-x14\">\n<p class=\"lexical_entry_header\"><strong>لولب lawlab </strong>instrument de chirurgie à l’aide duquel\non élargit l’orifice de l’utérus ; trou de la serrure – <strong>لولبيّ\nlawlabiyy </strong>qui a la forme de <em>lawlab</em><span class=\"fn-ref\" tabindex=\"0\"><sup>546</sup></span>\n– <strong>ملولب mulawlab </strong>petit outil évasé au bout avec lequel\non applique du collyre sur les paupières</p>\n</div>",
+          "def_text": "instrument de chirurgie à l’aide duquel on élargit l’orifice de l’utérus ; trou de la serrure – لولبيّ lawlabiyy qui a la forme de lawlab – ملولب mulawlab petit outil évasé au bout avec lequel on applique du collyre sur les paupières",
+          "sim": 0.03
+        }
+      ],
+      "best_sim": 0.03,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f24-q7-s4-x4",
+      "mot": "مطخ",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f24-q7-s4-x4\">\n<p class=\"lexical_entry_header\"><strong>مطخ √mṭḫ – مطّاخ maṭṭāḫ</strong> fier ; sot,\nfat (<em>cf. séq</em>. <strong>mṭ</strong>, « <em>Renvois</em> ») </p>\n</div>",
+      "def_nouveau": "fier ; sot, fat ( cf. séq . mṭ , « Renvois »)",
+      "candidats": [
+        {
+          "id": "f16-q7-s2-x10",
+          "racine_decidee": "mṭḫ",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f16-q7-s2-x10\">\n<p class=\"lexical_entry_header\"><strong>مطخ مطخ miṭiḫ ! miṭiḫ</strong> ! mots dont on se sert pour\ndire à qqn qu’il a menti (cf. séq. <strong>mṭ</strong>, « Renvois »)</p>\n</div>",
+          "def_text": "! mots dont on se sert pour dire à qqn qu’il a menti (cf. séq. mṭ , « Renvois »)",
+          "sim": 0.2
+        },
+        {
+          "id": "f24-q16-k1-r1-x2",
+          "racine_decidee": "",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f24-q16-k1-r1-x2\">\n<p class=\"lexical_entry_header\"><strong>مطخ مطخ miṭiḫ miṭiḫ</strong> mots pour dire “Tu as menti !” :\n<em>voir séq.</em> <strong>ṭḫ</strong>, <em>sens</em> 2.</p>\n</div>",
+          "def_text": "mots pour dire “Tu as menti !” : voir séq. ṭḫ , sens 2.",
+          "sim": 0.06
+        }
+      ],
+      "best_sim": 0.2,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f24-q10-k1-e1-x1",
+      "mot": "مار",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f24-q10-k1-e1-x1\">\n<p class=\"lexical_entry_header\"><strong>مار mār </strong>Maître, seigneur : <em>mot\nsyriaque</em>.<em> Chez les chrétiens, précède souvent le nom d’un\nsaint.</em></p>\n</div>",
+      "def_nouveau": "Maître, seigneur : mot syriaque . Chez les chrétiens, précède souvent le nom d’un saint.",
+      "candidats": [
+        {
+          "id": "f24-q10-k1-i1-x2",
+          "racine_decidee": "mry",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f24-q10-k1-i1-x2\">\n<p class=\"lexical_entry_header\"><strong>ماريّة māriyyaẗ </strong>oiseau <em>katha</em> aux plumes\négales – <strong>مارٍ mār<sup>in</sup></strong> chasseur qui fait la chasse aux oiseaux katha</p>\n</div>",
+          "def_text": "oiseau katha aux plumes égales – مارٍ mār chasseur qui fait la chasse aux oiseaux katha",
+          "sim": 0.0
+        }
+      ],
+      "best_sim": 0.0,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f24-q13-k1-e1-x1",
+      "mot": "ماش",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f24-q13-k1-e1-x1\">\n<p class=\"lexical_entry_header\"><strong>ماش māš</strong> <em>sorte</em> de légume noir semblable aux\nlentilles : <em>mot persan</em> (Johnson, Lane)</p>\n</div>",
+      "def_nouveau": "sorte de légume noir semblable aux lentilles : mot persan (Johnson, Lane)",
+      "candidats": [
+        {
+          "id": "f24-q13-k1-i1-x1",
+          "racine_decidee": "mwš",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f24-q13-k1-i1-x1\">\n<p class=\"lexical_entry_header\"><strong>ماش māš</strong> hardes et mobilier d’une maison,\n<em>surtout</em> les effets de peu de valeur et vieux<span class=\"fn-ref\" tabindex=\"0\"><sup>563</sup></span></p>\n</div>",
+          "def_text": "hardes et mobilier d’une maison, surtout les effets de peu de valeur et vieux",
+          "sim": 0.04
+        }
+      ],
+      "best_sim": 0.04,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f24-q16-s3-x3",
+      "mot": "مطخ",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f24-q16-s3-x3\">\n<p class=\"lexical_entry_header\"><strong>مطخ √mṭḫ – ماطخ māṭiḫ</strong> qui court\ndoucement (cheval)</p>\n</div>",
+      "def_nouveau": "qui court doucement (cheval)",
+      "candidats": [
+        {
+          "id": "f16-q7-s2-x10",
+          "racine_decidee": "mṭḫ",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f16-q7-s2-x10\">\n<p class=\"lexical_entry_header\"><strong>مطخ مطخ miṭiḫ ! miṭiḫ</strong> ! mots dont on se sert pour\ndire à qqn qu’il a menti (cf. séq. <strong>mṭ</strong>, « Renvois »)</p>\n</div>",
+          "def_text": "! mots dont on se sert pour dire à qqn qu’il a menti (cf. séq. mṭ , « Renvois »)",
+          "sim": 0.0
+        },
+        {
+          "id": "f24-q16-k1-r1-x2",
+          "racine_decidee": "",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f24-q16-k1-r1-x2\">\n<p class=\"lexical_entry_header\"><strong>مطخ مطخ miṭiḫ miṭiḫ</strong> mots pour dire “Tu as menti !” :\n<em>voir séq.</em> <strong>ṭḫ</strong>, <em>sens</em> 2.</p>\n</div>",
+          "def_text": "mots pour dire “Tu as menti !” : voir séq. ṭḫ , sens 2.",
+          "sim": 0.0
+        }
+      ],
+      "best_sim": 0.0,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f24-q16-s4-x5",
+      "mot": "مطخ",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f24-q16-s4-x5\">\n<p class=\"lexical_entry_header\"><strong>مطخ maṭaḫa </strong>frapper qqn avec qqch ; salir le nom, la\nréputation de qqn, médire de lui</p>\n</div>",
+      "def_nouveau": "frapper qqn avec qqch ; salir le nom, la réputation de qqn, médire de lui",
+      "candidats": [
+        {
+          "id": "f16-q7-s2-x10",
+          "racine_decidee": "mṭḫ",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f16-q7-s2-x10\">\n<p class=\"lexical_entry_header\"><strong>مطخ مطخ miṭiḫ ! miṭiḫ</strong> ! mots dont on se sert pour\ndire à qqn qu’il a menti (cf. séq. <strong>mṭ</strong>, « Renvois »)</p>\n</div>",
+          "def_text": "! mots dont on se sert pour dire à qqn qu’il a menti (cf. séq. mṭ , « Renvois »)",
+          "sim": 0.04
+        },
+        {
+          "id": "f24-q16-k1-r1-x2",
+          "racine_decidee": "",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f24-q16-k1-r1-x2\">\n<p class=\"lexical_entry_header\"><strong>مطخ مطخ miṭiḫ miṭiḫ</strong> mots pour dire “Tu as menti !” :\n<em>voir séq.</em> <strong>ṭḫ</strong>, <em>sens</em> 2.</p>\n</div>",
+          "def_text": "mots pour dire “Tu as menti !” : voir séq. ṭḫ , sens 2.",
+          "sim": 0.0
+        }
+      ],
+      "best_sim": 0.04,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f24-q16-s5-x4",
+      "mot": "مطخ",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f24-q16-s5-x4\">\n<p class=\"lexical_entry_header\"><strong>مطخ maṭaḫa </strong>tirer de l’eau d’un puits – <strong>مطخ\nmaṭḫ </strong>vase, limon (au fond d’une citerne)</p>\n</div>",
+      "def_nouveau": "tirer de l’eau d’un puits – مطخ maṭḫ vase, limon (au fond d’une citerne)",
+      "candidats": [
+        {
+          "id": "f16-q7-s2-x10",
+          "racine_decidee": "mṭḫ",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f16-q7-s2-x10\">\n<p class=\"lexical_entry_header\"><strong>مطخ مطخ miṭiḫ ! miṭiḫ</strong> ! mots dont on se sert pour\ndire à qqn qu’il a menti (cf. séq. <strong>mṭ</strong>, « Renvois »)</p>\n</div>",
+          "def_text": "! mots dont on se sert pour dire à qqn qu’il a menti (cf. séq. mṭ , « Renvois »)",
+          "sim": 0.0
+        },
+        {
+          "id": "f24-q16-k1-r1-x2",
+          "racine_decidee": "",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f24-q16-k1-r1-x2\">\n<p class=\"lexical_entry_header\"><strong>مطخ مطخ miṭiḫ miṭiḫ</strong> mots pour dire “Tu as menti !” :\n<em>voir séq.</em> <strong>ṭḫ</strong>, <em>sens</em> 2.</p>\n</div>",
+          "def_text": "mots pour dire “Tu as menti !” : voir séq. ṭḫ , sens 2.",
+          "sim": 0.0
+        }
+      ],
+      "best_sim": 0.0,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f24-q16-s6-x2",
+      "mot": "مطخ",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f24-q16-s6-x2\">\n<p class=\"lexical_entry_header\"><strong>مطخ maṭaḫa </strong>manger beaucoup ; lécher (le miel, etc.)\n(<em>voir aussi séq.</em> <strong>ṭḫ</strong>)</p>\n</div>",
+      "def_nouveau": "manger beaucoup ; lécher (le miel, etc.) ( voir aussi séq. ṭḫ )",
+      "candidats": [
+        {
+          "id": "f16-q7-s2-x10",
+          "racine_decidee": "mṭḫ",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f16-q7-s2-x10\">\n<p class=\"lexical_entry_header\"><strong>مطخ مطخ miṭiḫ ! miṭiḫ</strong> ! mots dont on se sert pour\ndire à qqn qu’il a menti (cf. séq. <strong>mṭ</strong>, « Renvois »)</p>\n</div>",
+          "def_text": "! mots dont on se sert pour dire à qqn qu’il a menti (cf. séq. mṭ , « Renvois »)",
+          "sim": 0.04
+        },
+        {
+          "id": "f24-q16-k1-r1-x2",
+          "racine_decidee": "",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f24-q16-k1-r1-x2\">\n<p class=\"lexical_entry_header\"><strong>مطخ مطخ miṭiḫ miṭiḫ</strong> mots pour dire “Tu as menti !” :\n<em>voir séq.</em> <strong>ṭḫ</strong>, <em>sens</em> 2.</p>\n</div>",
+          "def_text": "mots pour dire “Tu as menti !” : voir séq. ṭḫ , sens 2.",
+          "sim": 0.17
+        }
+      ],
+      "best_sim": 0.17,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    },
+    {
+      "id_nouveau": "f24-q16-k1-r1-x2",
+      "mot": "مطخ",
+      "html_nouveau": "<div class=\"lexical_entry\" id=\"f24-q16-k1-r1-x2\">\n<p class=\"lexical_entry_header\"><strong>مطخ مطخ miṭiḫ miṭiḫ</strong> mots pour dire “Tu as menti !” :\n<em>voir séq.</em> <strong>ṭḫ</strong>, <em>sens</em> 2.</p>\n</div>",
+      "def_nouveau": "mots pour dire “Tu as menti !” : voir séq. ṭḫ , sens 2.",
+      "candidats": [
+        {
+          "id": "f16-q7-s2-x10",
+          "racine_decidee": "mṭḫ",
+          "type_forme": "",
+          "notes": "",
+          "html": "<div class=\"lexical_entry\" id=\"f16-q7-s2-x10\">\n<p class=\"lexical_entry_header\"><strong>مطخ مطخ miṭiḫ ! miṭiḫ</strong> ! mots dont on se sert pour\ndire à qqn qu’il a menti (cf. séq. <strong>mṭ</strong>, « Renvois »)</p>\n</div>",
+          "def_text": "! mots dont on se sert pour dire à qqn qu’il a menti (cf. séq. mṭ , « Renvois »)",
+          "sim": 0.22
+        }
+      ],
+      "best_sim": 0.22,
+      "suggestion": "ignore",
+      "renvoi_detected": false,
+      "auto": true
+    }
+  ],
+  "orphelins": []
+};
+
+// decisions[id] = { type: 'transfer'|'ignore'|'keep'|'delete', candidat_choisi?: id }
+const decisions = {};
+
+function totalCases() {
+  return DATA.ambigus.length + DATA.orphelins.length;
+}
+
+function updateProgress() {
+  const done  = Object.keys(decisions).length;
+  const total = totalCases();
+  document.getElementById('progress-text').textContent = `${done} / ${total} décisions prises`;
+  document.getElementById('progress-fill').style.width = total ? `${(done/total)*100}%` : '0%';
+  document.getElementById('btn-export').disabled = (done < total);
+}
+
+function setDecision(id, type, candidat_choisi) {
+  decisions[id] = { type };
+  if (candidat_choisi) decisions[id].candidat_choisi = candidat_choisi;
+  const el = document.getElementById('case-' + id);
+  if (!el) { updateProgress(); return; }  // cas sans élément DOM (ex. absorbés)
+  el.className = 'case decided-' + type;
+  const badge = el.querySelector('.decision-badge');
+  const labels = { transfer: '✅ Transférer', ignore: '❌ Ignorer', keep: '📌 Garder', delete: '🗑 Supprimer' };
+  const classes = { transfer: 'badge-transfer', ignore: 'badge-ignore', keep: 'badge-keep', delete: 'badge-delete' };
+  badge.textContent = labels[type];
+  badge.className = 'decision-badge ' + classes[type];
+  updateProgress();
+}
+
+function resetDecision(id) {
+  delete decisions[id];
+  const el = document.getElementById('case-' + id);
+  el.className = 'case';
+  el.querySelector('.decision-badge').textContent = '';
+  el.querySelector('.decision-badge').className = 'decision-badge';
+  updateProgress();
+}
+
+function getSelectedCandidatForCase(id) {
+  const sel = document.getElementById('sel-' + id);
+  return sel ? sel.value : null;
+}
+
+function simClass(sim) {
+  if (sim >= 0.35) return 'sim-high';
+  if (sim >= 0.15) return 'sim-medium';
+  return 'sim-low';
+}
+
+function renderAmbigus() {
+  const sec = document.getElementById('section-ambigus');
+
+  const aRevoir   = DATA.ambigus.filter(c => !c.auto);
+  const autoIgn   = DATA.ambigus.filter(c => c.auto && !c.renvoi_detected);
+  const autoRenvoi= DATA.ambigus.filter(c => c.auto && c.renvoi_detected);
+
+  // Appliquer immédiatement les décisions automatiques
+  DATA.ambigus.filter(c => c.auto).forEach(c => {
+    decisions[c.id_nouveau] = { type: 'ignore' };
+  });
+
+  let html = `<h2>Cas ambigus (${DATA.ambigus.length})</h2>`;
+
+  // Résumé des cas auto-résolus
+  html += `<div style="background:#f0f7f0;border:1px solid #b2dfb2;border-radius:6px;padding:.75rem 1rem;margin-bottom:1rem;font-size:.82rem">
+    <strong>✅ Résolus automatiquement (${autoIgn.length + autoRenvoi.length} cas → ignorés) :</strong><br>
+    <span style="color:#555">• ${autoIgn.length} cas : similarité &lt; ${Math.round(0.35*100)} % → définitions clairement différentes</span><br>
+    <span style="color:#555">• ${autoRenvoi.length} cas : renvoi détecté (« voir séq. », « → », etc.) → entrée secondaire, pas un déplacement</span>
+    ${autoRenvoi.length > 0 ? '<details style="margin-top:.4rem"><summary style="cursor:pointer;color:#2980b9">Voir les renvois détectés</summary><ul style="margin:.4rem 0 0 1rem">' + autoRenvoi.map(c => `<li><strong>${c.mot}</strong> — ${c.id_nouveau} ↔ ${c.candidats.map(x=>x.id).join(', ')} (sim. ${Math.round(c.best_sim*100)} %)</li>`).join('') + '</ul></details>' : ''}
+  </div>`;
+
+  if (aRevoir.length === 0) {
+    html += `<div style="background:#fff;border:1px solid #ddd;border-radius:6px;padding:1rem;color:#555;font-style:italic">
+      Aucun cas ne nécessite votre attention. Tous les cas ambigus ont été résolus automatiquement.
+    </div>`;
+    sec.innerHTML = html;
+    updateProgress();
+    return;
+  }
+
+  html += `<p style="font-size:.82rem;color:#555">${aRevoir.length} cas nécessitent votre attention : similarité élevée sans renvoi détecté. Vérifiez si c'est le même article déplacé.</p>`;
+  sec.innerHTML = html;
+
+  aRevoir.forEach(c => {
+    const id = c.id_nouveau;
+    const multiCandidats = c.candidats.length > 1;
+    const sim = c.best_sim;
+    const sc  = simClass(sim);
+    const pct = Math.round(sim * 100);
+    const sugLabel = c.suggestion === 'transfer'
+      ? '<span class="suggestion-badge sug-transfer">→ suggestion : Transférer</span>'
+      : '<span class="suggestion-badge sug-ignore">→ suggestion : Ignorer</span>';
+
+    const simBlock = `<div class="${sc}" style="margin:.5rem 0">
+      <div style="display:flex;align-items:center;gap:.5rem">
+        <span class="sim-label">Similarité définitions : <strong>${pct} %</strong></span>
+        ${sugLabel}
+      </div>
+      <div class="sim-bar"><div class="sim-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div class="def-compare">
+      <div class="def-box"><div class="def-label">Définition nouvelle entrée</div><div class="def-text">${c.def_nouveau || '<em>vide</em>'}</div></div>
+      <div class="def-box">` +
+      c.candidats.map(cand =>
+        `<div class="def-label">Candidat ${cand.id} (sim. ${Math.round(cand.sim*100)} %)</div>
+         <div class="def-text">${cand.def_text || '<em>vide / absent</em>'}</div>`
+      ).join('') +
+      `</div></div>`;
+
+    let candidatsHtml = '';
+    if (multiCandidats) {
+      candidatsHtml += `<div class="multi-hint">⚠ Plusieurs candidats — choisissez le bon :</div>`;
+      candidatsHtml += `<select class="cand-select" id="sel-${id}">`;
+      c.candidats.forEach(cand => {
+        candidatsHtml += `<option value="${cand.id}">${cand.id} — sim. ${Math.round(cand.sim*100)} % — ${cand.racine_decidee || '(sans racine)'}</option>`;
+      });
+      candidatsHtml += `</select><br><br>`;
+    }
+
+    c.candidats.forEach(cand => {
+      const meta = (cand.racine_decidee || cand.type_forme || cand.notes)
+        ? `<div class="corr-meta">
+            <span><span class="label">√ </span>${cand.racine_decidee || '—'}</span>
+            <span><span class="label">type </span>${cand.type_forme || '—'}</span>
+            ${cand.notes ? `<span><span class="label">notes </span>${cand.notes.substring(0,80)}…</span>` : ''}
+           </div>` : '';
+      candidatsHtml += `<div class="candidat-block">
+        <h4>Candidat <span class="id-label">${cand.id}</span></h4>
+        ${meta}
+        <div class="article-html">${cand.html}</div>
+      </div>`;
+    });
+
+    const block = `<div class="case" id="case-${id}">
+      <div class="case-header">
+        <span class="mot-ar">${c.mot}</span>
+        <div class="ids"><div>Nouvel ID : <strong>${id}</strong></div></div>
+        <span class="decision-badge"></span>
+      </div>
+      ${simBlock}
+      <div class="cols">
+        <div class="col">
+          <h4>Nouvelle entrée <span class="id-label">${id}</span></h4>
+          <div class="article-html">${c.html_nouveau}</div>
+        </div>
+        <div class="col">${candidatsHtml}</div>
+      </div>
+      <div class="actions">
+        <button class="btn-transfer" onclick="setDecision('${id}','transfer',${multiCandidats ? `document.getElementById('sel-${id}').value` : `'${c.candidats[0]?.id}'`})">
+          ✅ Même article → transférer correction
+        </button>
+        <button class="btn-ignore" onclick="setDecision('${id}','ignore',null)">
+          ❌ Articles différents → ignorer
+        </button>
+        <button class="btn-reset" onclick="resetDecision('${id}')">↩ Réinitialiser</button>
+      </div>
+    </div>`;
+    sec.insertAdjacentHTML('beforeend', block);
+
+    // Pré-cocher la suggestion
+    if (c.suggestion === 'transfer') {
+      setDecision(id, 'transfer', c.candidats[0]?.id || '');
+    } else {
+      setDecision(id, 'ignore', null);
+    }
+  });
+  updateProgress();
+}
+
+// ── Helpers orphelins ─────────────────────────────────────────────────────────
+function orphelinCandId(orphelinId) {
+  const sel = document.getElementById('sel-' + orphelinId);
+  if (!sel) return '';
+  const cands = JSON.parse(sel.dataset.cands);
+  return cands[parseInt(sel.value)]?.id || '';
+}
+
+function updateOrphelinPreview(orphelinId, sel) {
+  const cands = JSON.parse(sel.dataset.cands);
+  const cand  = cands[parseInt(sel.value)];
+  if (!cand) return;
+  const preview = document.getElementById('preview-' + orphelinId);
+  if (!preview) return;
+  const pct = Math.round(cand.sim * 100);
+  preview.innerHTML = `<div class="def-compare" style="margin:0">
+    <div class="def-box"><div class="def-label">Entrée orpheline (conservée)</div>
+      <div class="article-html">${preview.dataset.orphelinHtml || ''}</div></div>
+    <div class="def-box"><div class="def-label">Candidat ${cand.id} (sim. ${pct} %)</div>
+      <div class="article-html">${cand.html || '<em>vide</em>'}</div></div>
+  </div>
+  <div class="sim-bar ${simClass(cand.sim)}" style="margin-top:4px">
+    <div class="sim-fill" style="width:${pct}%"></div></div>`;
+}
+
+// ── Rendu des orphelins ──────────────────────────────────────────────────────
+function renderOrphelins() {
+  const sec = document.getElementById('section-orphelins');
+
+  const absorbed  = DATA.orphelins.filter(o => o.auto_absorbed);
+  const toDecide  = DATA.orphelins.filter(o => !o.auto_absorbed);
+
+  sec.innerHTML = '<h2>Orphelins (' + toDecide.length + ' à décider)</h2>'
+    + '<p style="font-size:.82rem;color:#555">Ces entrées étaient dans <code>corrections.csv</code> mais sont absentes du nouveau _04.html comme entrée autonome.</p>';
+
+  // Bandeau des cas absorbés (auto-résolus)
+  if (absorbed.length > 0) {
+    let absHtml = `<div style="background:#f3e5f5;border:1px solid #ce93d8;border-radius:6px;padding:.8rem 1rem;margin-bottom:1.2rem">
+      <strong style="color:#6a1b9a">✔ ${absorbed.length} entrée(s) absorbée(s) automatiquement</strong>
+      <p style="font-size:.8rem;color:#555;margin:.3rem 0 .5rem">Ces mots ont été intégrés comme extension d'une entrée parente dans le nouveau DiSBIAC — la correction est de fait appliquée. Suppression automatique de corrections.csv.</p>
+      <details><summary style="cursor:pointer;font-size:.78rem;color:#6a1b9a">Détail</summary><ul style="font-size:.8rem;margin:.4rem 0 0 1rem">`;
+    absorbed.forEach(o => {
+      absHtml += `<li><strong dir="rtl">${o.mot_ar}</strong> <span style="color:#888">(${o.id})</span> → intégré dans <strong>${o.auto_absorbed}</strong>
+        <div class="article-html" style="margin:.3rem 0 .5rem">${o.html}</div></li>`;
+    });
+    absHtml += `</ul></details></div>`;
+    sec.insertAdjacentHTML('beforeend', absHtml);
+    // Enregistrer auto-delete pour export (sans éléments DOM case-*)
+    absorbed.forEach(o => { decisions[o.id] = { type: 'delete' }; });
+    updateProgress();
+  }
+
+  toDecide.forEach(o => {
+    const id = o.id;
+    const meta = (o.racine_decidee || o.type_forme || o.notes)
+      ? `<div class="corr-meta">
+          <span><span class="label">√ </span>${o.racine_decidee || '—'}</span>
+          <span><span class="label">type </span>${o.type_forme || '—'}</span>
+          ${o.notes ? `<span><span class="label">notes </span>${o.notes.substring(0,120)}…</span>` : ''}
+         </div>` : '';
+
+    let candidatsBlock = '';
+    if (o.candidats && o.candidats.length > 0) {
+      candidatsBlock += `<div style="background:#fff8e1;border:1px solid #ffe082;border-radius:4px;padding:.6rem;margin:.5rem 0;font-size:.8rem">
+        <strong>⚠ ${o.candidats.length} candidat(s) trouvé(s) dans le nouveau HTML</strong>
+        <select class="cand-select" id="sel-${id}" style="display:block;margin:.4rem 0"
+          data-cands='${JSON.stringify(o.candidats.map(c=>({id:c.id,sim:c.sim,html:c.html,def_text:c.def_text,sub_entry:c.sub_entry,merger_with:c.merger_with})))}'
+          onchange="updateOrphelinPreview('${id}', this)">`;
+      o.candidats.forEach((cand, ci) => {
+        const mergerNote = (cand.merger_with && cand.merger_with.length > 0)
+          ? ` ⚠ FUSION avec ${cand.merger_with.join(', ')}`
+          : '';
+        const label = cand.mot_match
+          ? `✓ même mot — ${cand.id} (sim. déf. ${Math.round(cand.sim*100)} %)${mergerNote}`
+          : `~ sim. ${Math.round(cand.sim*100)} % — ${cand.id}${mergerNote}`;
+        candidatsBlock += `<option value="${ci}">${label}</option>`;
+      });
+      candidatsBlock += `</select>`;
+      const first = o.candidats[0];
+      candidatsBlock += `<div id="preview-${id}" data-orphelin-html="${(o.html||'').replace(/"/g,'&quot;')}" style="margin-top:.4rem">`;
+      candidatsBlock += `<div class="def-compare" style="margin:0">
+        <div class="def-box"><div class="def-label">Entrée orpheline (corrections.csv)</div>
+          <div class="article-html">${o.html || (o.lexical_entry ? o.lexical_entry : '<em>vide</em>')}</div></div>
+        <div class="def-box"><div class="def-label">Candidat ${first.id} (sim. ${Math.round(first.sim*100)} %)</div>
+          <div class="article-html">${first.html || '<em>vide</em>'}</div></div>
+      </div>
+      <div class="sim-bar ${simClass(first.sim)}" style="margin-top:4px"><div class="sim-fill" style="width:${Math.round(first.sim*100)}%"></div></div>`;
+      candidatsBlock += `</div></div>`;
+      if (first.merger_with && first.merger_with.length > 0) {
+        candidatsBlock += `<div style="background:#fff3e0;border:1px solid #ffb74d;border-radius:4px;padding:.5rem .7rem;margin:.4rem 0;font-size:.8rem">
+          <strong>⚠ Fusion détectée</strong> : le candidat <code>${first.id}</code> est déjà la cible de 
+          <strong>${first.merger_with.join(', ')}</strong> dans corrections.csv.<br>
+          Cette entrée orpheline et ces anciennes entrées fusionnent en une seule dans le nouveau DiSBIAC.<br>
+          <em>Action suggérée : Transférer (les deux anciennes entrées seront remplacées par ${first.id}).</em>
+        </div>`;
+      }
+    } else {
+      candidatsBlock = `<div style="font-size:.78rem;color:#888;font-style:italic;margin:.3rem 0">Aucun candidat trouvé dans le nouveau HTML → probablement supprimé.</div>`;
+      if (o.auto_delete) setTimeout(() => setDecision(id, 'delete', null), 0);
+    }
+
+    const hasCandidat = o.candidats && o.candidats.length > 0;
+    const absentNote = hasCandidat
+      ? `<em>(absent comme entrée autonome)</em>`
+      : `<em>(absent du HTML)</em>`;
+    const block = `<div class="case" id="case-${id}">
+      <div class="case-header">
+        <span class="mot-ar">${o.mot_ar}</span>
+        <div class="ids"><div>ID : <strong>${id}</strong> ${absentNote}</div></div>
+        <span class="decision-badge"></span>
+      </div>
+      ${meta}
+      ${candidatsBlock}
+      <details style="margin:.4rem 0"><summary style="cursor:pointer;font-size:.78rem;color:#2980b9">Voir l'entrée complète (corrections.csv)</summary>
+        <div class="col" style="margin-top:.4rem"><div class="article-html">${o.html}</div></div>
+      </details>
+      <div class="actions">
+        ${hasCandidat ? `<button class="btn-transfer" onclick="setDecision('${id}','transfer', orphelinCandId('${id}'))">✅ Transférer vers le candidat sélectionné</button>` : ''}
+        <button class="btn-keep"   onclick="setDecision('${id}','keep',null)">📌 Garder comme archive</button>
+        <button class="btn-delete" onclick="setDecision('${id}','delete',null)">🗑 Supprimer définitivement</button>
+        <button class="btn-reset"  onclick="resetDecision('${id}')">↩ Réinitialiser</button>
+      </div>
+    </div>`;
+    sec.insertAdjacentHTML('beforeend', block);
+
+    // Pré-cocher : delete si pas de candidat, sinon laisser à l'utilisateur
+    if (!hasCandidat) {
+      setDecision(id, 'delete', null);
+    }
+  });
+}
+
+// ── Export ───────────────────────────────────────────────────────────────────
+function exportDecisions() {
+  const btn = document.getElementById('btn-export');
+  btn.disabled = true;
+  btn.textContent = '⏳ Envoi en cours…';
+  fetch('/submit_decisions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(decisions)
+  })
+  .then(r => r.json())
+  .then(() => {
+    document.body.innerHTML = `
+      <div style="text-align:center;padding:4rem;font-family:Georgia,serif;background:#f4f1eb;min-height:100vh">
+        <div style="font-size:4rem">✔</div>
+        <h1 style="color:#27ae60;margin:.5rem 0">Décisions enregistrées</h1>
+        <p style="font-size:1.05rem;color:#555">Le pipeline continue automatiquement.</p>
+        <p style="font-size:.9rem;color:#aaa;margin-top:2rem">Vous pouvez fermer cet onglet.</p>
+      </div>`;
+  })
+  .catch(err => {
+    btn.disabled = false;
+    btn.textContent = '✔ Envoyer les décisions';
+    alert('Erreur lors de l\'envoi : ' + err);
+  });
+}
+
+// ── Init ─────────────────────────────────────────────────────────────────────
+renderAmbigus();
+renderOrphelins();
+updateProgress();
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+Les consonnes
+=============
+ءأإؤئ	= ʾ  (hamza DIN 31635 U+02BE)
+ب	= b
+ت	= t
+ث	= ṯ
+ج	= ǧ
+ح	= ḥ
+خ	= ḫ  (après normalisation : ẖ U+1E96 → ḫ U+1E2B)
+د	= d
+ذ	= ḏ
+ر	= r
+ز	= z
+س	= s
+ش	= š
+ص	= ṣ
+ض	= ḍ  (après normalisation : ḑ U+1E11 → ḍ U+1E0D)
+ط	= ṭ
+ظ	= ẓ
+ع	= ʿ  (après normalisation : ‛ U+201B / ʽ U+02BD → ʿ U+02BF)
+غ	= ġ  (après normalisation : ḡ U+1E21 → ġ U+0121)
+ف	= f
+ق	= q
+ك	= k
+ل	= l
+م	= m
+ن	= n
+ه	= h
+و	= w  consonne
+و	= ū  voyelle longue
+ي	= y  consonne
+ي	= ī  voyelle longue
+ة	= ẗ
+ا	= ā  voyelle longue
+اِ	= i  voyelle courte
+اٌ	= u  voyelle courte
+ى	= ā  voyelle longue (identique à ا — aucun caractère distinct)
+
+
+Voyelles brèves (diacritiques)
+==============================
+َ = a  (fatha)
+ِ = i  (kasra)
+ُ = u  (damma)
+
+
+Tanwīn / alif-maqṣūra (toujours en finale)
+===========================================
+ـاً ou ـًا = an
+ـىً = an
+Les autres tanwīn (kasratein, dammatein) sont portés directement par la dernière
+consonne et sont toujours des voyelles courtes.
+
+
+Normalisations à effectuer dans 02_postprocess_html.py
+=======================================================
+Toutes ces substitutions sont implémentées dans la fonction normalize_transliteration().
+
+1. NFC Unicode
+   unicodedata.normalize('NFC', text)
+   → Recompose les diacritiques combinants :
+     m + U+0323 COMBINING DOT BELOW  →  ṃ U+1E43
+     a + U+0304 COMBINING MACRON     →  ā U+0101
+     (etc. pour tout caractère portant U+0304 ou U+0323)
+
+2. Remplacements de caractères
+   Avant			→ Après		Lettre arabe	Motif
+   ḡ U+1E21		→ ġ U+0121		غ		Macron confondu avec point
+   ḑ U+1E11		→ ḍ U+1E0D		ض		Cédille confondue avec point
+   ẖ U+1E96		→ ḫ U+1E2B		خ		Ligne confondue avec brève
+   ‛ U+201B		→ ʿ U+02BF		ع		Guillemet typo → lettre modificatrice
+   ʽ U+02BD		→ ʿ U+02BF		ع		Reversed comma → lettre modificatrice
+   ' U+2018		→ ' U+0027		ءأإؤئ		Guillemet gauche → apostrophe ASCII
+   ' U+2019		→ ' U+0027		ءأإؤئ		Guillemet droit → apostrophe ASCII
+   ʾ U+02BE		→ ' U+0027		ءأإؤئ		Right half ring → apostrophe ASCII
+
+
+Nettoyages à effectuer dans 05_extract_renvois.py (extraction)
+================================================================
+   U+00AD  SOFT HYPHEN (­)	→ supprimer (invisible, casse les comparaisons)
+   U+00A0  NO-BREAK SPACE	→ normaliser en U+0020 SPACE dans les clés textuelles
+
+
+Inventaire des caractères non-arabes du document
+=================================================
+(Source : docs/20260305_DiSBIAC_nav.html — 249 caractères distincts)
+
+Contrôles / espaces (4)
+-----------------------
+Unicode		Caractère	Nom				Usage
+U+000A		LF		LINE FEED			Séparateur de lignes HTML
+U+0020		 		SPACE				Espace ASCII ordinaire
+U+00A0		 		NO-BREAK SPACE			Espace insécable (&nbsp;) — à normaliser à l'extraction
+U+00AD		­		SOFT HYPHEN			Invisible — à supprimer à l'extraction
+
+
+Translittération sémitique — caractères spéciaux
+-------------------------------------------------
+Lettre		Unicode	Caract.	Count		Nom					Statut
+ءأإؤئ		U+0027	'	~40 000		APOSTROPHE (ASCII)			Convention principale (+ apostrophes françaises)
+ءأإؤئ		U+2018	'	11		LEFT SINGLE QUOTATION MARK	→ remplacer par U+0027 ✓
+ءأإؤئ		U+02BE	ʾ	12		MODIFIER LETTER RIGHT HALF RING	→ remplacer par U+0027 ✓
+ا / ى		U+0101	ā	—		LATIN SMALL LETTER A WITH MACRON	—
+ث		U+1E6F	ṯ	—		LATIN SMALL LETTER T WITH LINE BELOW	—
+ج		U+01E7	ǧ	8 013		LATIN SMALL LETTER G WITH CARON	—
+ح		U+1E25	ḥ	—		LATIN SMALL LETTER H WITH DOT BELOW	—
+خ (avant)	U+1E96	ẖ	2 838		LATIN SMALL LETTER H WITH LINE BELOW	→ remplacer par ḫ U+1E2B ✓
+خ (après)	U+1E2B	ḫ	—		LATIN SMALL LETTER H WITH BREVE BELOW	Cible
+ذ		U+1E0F	ḏ	—		LATIN SMALL LETTER D WITH LINE BELOW	—
+ش		U+0161	š	8 097		LATIN SMALL LETTER S WITH CARON	(inclut 1 Š dans AŠGAB, mot sumérien — pas une translit. arabe)
+ص		U+1E63	ṣ	—		LATIN SMALL LETTER S WITH DOT BELOW	—
+ض (avant)	U+1E11	ḑ	—		LATIN SMALL LETTER D WITH CEDILLA	→ remplacer par ḍ U+1E0D ✓
+ض (après)	U+1E0D	ḍ	—		LATIN SMALL LETTER D WITH DOT BELOW	Cible
+ط		U+1E6D	ṭ	—		LATIN SMALL LETTER T WITH DOT BELOW	—
+ظ		U+1E93	ẓ	—		LATIN SMALL LETTER Z WITH DOT BELOW	—
+ع (avant)	U+201B	‛	15 953		SINGLE HIGH-REVERSED-9 QUOTATION MARK	→ remplacer par ʿ U+02BF ✓
+ع (avant)	U+02BD	ʽ	114		MODIFIER LETTER REVERSED COMMA	→ remplacer par ʿ U+02BF ✓
+ع (après)	U+02BF	ʿ	10		MODIFIER LETTER LEFT HALF RING		Cible (académique)
+غ (avant)	U+1E21	ḡ	1		LATIN SMALL LETTER G WITH MACRON	→ remplacer par ġ U+0121 ✓
+غ (après)	U+0121	ġ	4 623		LATIN SMALL LETTER G WITH DOT ABOVE	Cible
+ة		U+1E97	ẗ	14 016		LATIN SMALL LETTER T WITH DIAERESIS	Uniquement précomposé — aucune variante décomposée
+و		U+016B	ū	—		LATIN SMALL LETTER U WITH MACRON	—
+ي		U+012B	ī	—		LATIN SMALL LETTER I WITH MACRON	—
+
+Traités par NFC (recombinaison)
+U+0304  COMBINING MACRON
+U+0323  COMBINING DOT BELOW
+Note : ṃ U+1E43 absent du fichier — présent sous forme décomposée (m + U+0323)
+       dans le mot tokharien tmāṃ (entrée تومان) → réglé par NFC.
+
+
+Translittération latine simple (ASCII — count sans signification)
+-----------------------------------------------------------------
+Lettre	Unicode	Caract.	Nom
+ب	U+0062	b	LATIN SMALL LETTER B
+ت	U+0074	t	LATIN SMALL LETTER T
+د	U+0064	d	LATIN SMALL LETTER D
+ر	U+0072	r	LATIN SMALL LETTER R
+ز	U+007A	z	LATIN SMALL LETTER Z
+س	U+0073	s	LATIN SMALL LETTER S
+ف	U+0066	f	LATIN SMALL LETTER F
+ق	U+0071	q	LATIN SMALL LETTER Q
+ك	U+006B	k	LATIN SMALL LETTER K
+ل	U+006C	l	LATIN SMALL LETTER L
+م	U+006D	m	LATIN SMALL LETTER M
+ن	U+006E	n	LATIN SMALL LETTER N
+ه	U+0068	h	LATIN SMALL LETTER H
+و	U+0077	w	LATIN SMALL LETTER W (consonne)
+ي	U+0079	y	LATIN SMALL LETTER Y (consonne)
+
+
+Caractères hors translittération arabe (pas d'action)
+======================================================
+Dans les footnotes
+  U+1E24  Ḥ  LATIN CAPITAL LETTER H WITH DOT BELOW
+  U+1E6C  Ṭ  LATIN CAPITAL LETTER T WITH DOT BELOW
+  U+1E92  Ẓ  LATIN CAPITAL LETTER Z WITH DOT BELOW
+
+Dans le texte courant
+  U+1E62  Ṣ  LATIN CAPITAL LETTER S WITH DOT BELOW — "en courant entre Ṣafā et Marwaẗ"
+  U+0160  Š  LATIN CAPITAL LETTER S WITH CARON — dans AŠGAB "artisan du cuir" (sumérien)
+
+Dans les étymologies (sanskrit / pali)
+  U+1E45  ṅ  LATIN SMALL LETTER N WITH DOT ABOVE — 1 occurrence : nāraṅga (étymologie de "orange")
+  U+1E47  ṇ  LATIN SMALL LETTER N WITH DOT BELOW — 3 occurrences : phāṇita, phāṇta, máṇḍala (sanskrit)
+  Ces caractères n'apparaissent PAS dans les translittérations arabes — aucune action.
+
+Grec (42 caractères) — alphabet grec complet avec diacritiques (citations académiques)
+Hébreu (6) — א ג כ נ ס פ ר (comparaisons sémitiques)
+Cyrillique (1) — U+04D7 ӗ
+
+Avec caron mais hors arabe (41 occurrences dans le texte)
+  U+010D  č  (41 occ.) — mots tchèques/slaves
+  U+017E  ž  (2 occ.)  — mots tchèques/slaves
+
+Divers — √ U+221A (racine), – — tirets, guillemets typographiques «»""'', …, •
+Pas d'action à prévoir.
+
+
+Les lettres TOUJOURS radicales:
+  ب	= b
+  ث	= ṯ
+  ج	= ǧ
+  ح	= ḥ
+  خ	= ḫ
+  د	= d
+  ذ	= ḏ
+  ر	= r
+  ز	= z
+  ش	= š
+  ص	= ṣ (peut remplacer s dans une assimilation)
+  ض	= ḍ
+  ط	= ṭ (peut remplacer t dans une assimilation)
+  ظ	= ẓ
+  ع	= ʿ
+  غ	= ġ
+  ف	= f
+  ق	= q
+  ك	= k
+  ل	= l
+  ه	= h
+  و = w (peut utiliser le ا comme remplacement en R2 ou R3)
+  ى	= ā  consonne quand elle vaut و ou ي
+
+Les lettres TOUJOURS de construction:
+  ا	= ā hamza faible (première lettre des formes dérivées de F5 à F15)
+
+Les lettres qui peuvent être radicales ou de construction:
+  ءأإؤئ	= ʾ
+  ت	= t
+  س	= s
+  ص	= ṣ
+  ط	= ṭ
+  ن	= n
+  و	= w  consonne
+  ي	= y  consonne
+  ا	= ā  consonne qui vaut soit و soit ي

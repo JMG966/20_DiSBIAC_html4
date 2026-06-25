@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Récapitulatif : Aider + DeepSeek (CLI)</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #1a1a2e;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #0d6efd;
+            border-bottom: 3px solid #0d6efd;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2d3748;
+            margin-top: 30px;
+            border-left: 5px solid #0d6efd;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #2d3748;
+            margin-top: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 4px solid #0d6efd;
+        }
+        .card.warning {
+            border-left-color: #ffc107;
+        }
+        .card.success {
+            border-left-color: #198754;
+        }
+        ul, ol {
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        code {
+            background: #e9ecef;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Menlo', 'Monaco', monospace;
+            font-size: 0.9em;
+            color: #d63384;
+        }
+        pre {
+            background: #1a1a2e;
+            color: #e2e8f0;
+            padding: 15px 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Menlo', 'Monaco', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        .command-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        .command-table th {
+            background: #0d6efd;
+            color: white;
+            padding: 10px 15px;
+            text-align: left;
+        }
+        .command-table td {
+            padding: 10px 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .command-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .command-table tr:hover {
+            background: #e9ecef;
+        }
+        .badge {
+            display: inline-block;
+            background: #0d6efd;
+            color: white;
+            font-size: 0.7em;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .badge.green { background: #198754; }
+        .badge.orange { background: #ffc107; color: #1a1a2e; }
+        .badge.red { background: #dc3545; }
+        hr {
+            border: none;
+            border-top: 2px dashed #dee2e6;
+            margin: 30px 0;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+            font-size: 0.9em;
+            color: #6c757d;
+            text-align: center;
+        }
+        @media (max-width: 600px) {
+            body { padding: 15px; }
+            .card { padding: 15px; }
+            .command-table { font-size: 0.8em; }
+            .command-table th, .command-table td { padding: 8px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>📋 Récapitulatif : Aider + DeepSeek</h1>
+<p><em>Synthèse de notre échange — Aider s'utilise dans le terminal, pas dans VS Code</em></p>
+
+<!-- ======================== SECTION 1 ======================== -->
+<h2>1. Votre situation initiale</h2>
+
+<div class="card">
+    <p><strong>Vous utilisez actuellement :</strong></p>
+    <ul>
+        <li>✅ <strong>Continue</strong> dans VS Code (sur macOS Tahoe, Mac mini M4 Pro)</li>
+        <li>✅ <strong>DeepSeek</strong> comme fournisseur API (facturation claire et tarifs intéressants)</li>
+    </ul>
+</div>
+
+<div class="card warning">
+    <p><strong>Les problèmes rencontrés avec Continue :</strong></p>
+    <ul>
+        <li>🔴 L'<strong>interface est "particulièrement rétive"</strong> : bugs d'affichage, icône "C" sans menu en barre latérale droite</li>
+        <li>🔴 <strong>"Grey screen"</strong> pour les longues conversations → nécessite un redémarrage de VS Code</li>
+        <li>🔴 L'extension envoie <strong>tout l'historique des messages</strong> à chaque requête → goulot d'étranglement</li>
+        <li>🔴 Les <strong>commandes longues</strong> (builds, traitements lourds) ne sont pas détectées → blocage</li>
+        <li>🔴 Le mode <strong>"Agent"</strong> consomme des tokens de façon <strong>anormale</strong> en envoyant des informations inutiles</li>
+        <li>🔴 Le mode <strong>"Chat"</strong> est décevant : réponses à côté de la question</li>
+    </ul>
+</div>
+
+<div class="card">
+    <p><strong>Vos projets :</strong></p>
+    <ul>
+        <li><strong>Graphes géopolitiques</strong> : recherche et regroupement d'informations, analyse par graphes</li>
+        <li><strong>Recherche historique</strong> : Gantt, graphe et carte géoréférencée pour décrire l'histoire d'une région</li>
+        <li><strong>Dictionnaire lexicographique arabe</strong> : racines bilitères, comparaisons structurelles, graphes des familles sémantiques</li>
+        <li><strong>OCR patrimonial</strong> : reconnaissance de caractères arabes du XIXe siècle sur PDF scanné</li>
+    </ul>
+    <p><em>Vous ne codez pas vous-même — vous <strong>concevez</strong>, <strong>contrôlez</strong> et <strong>vérifiez</strong>. L'IA génère et refactorise le code.</em></p>
+</div>
+
+<!-- ======================== SECTION 2 ======================== -->
+<h2>2. La solution proposée : Aider</h2>
+
+<div class="card success">
+    <p><strong>Aider</strong> est un assistant IA en <strong>ligne de commande</strong> (CLI) qui résout vos problèmes :</p>
+    <ul>
+        <li>✅ <strong>Pas d'interface graphique</strong> → plus de bugs d'affichage, de "grey screen" ou de plantages</li>
+        <li>✅ <strong>Mode "Ask"</strong> → l'IA répond sans modifier le code (consultation, conseil, vérification)</li>
+        <li>✅ <strong>Mode "Architecte"</strong> → l'IA planifie la structure avant d'exécuter</li>
+        <li>✅ <strong>Vous contrôlez le contexte</strong> avec <code>/add</code>, <code>/drop</code>, <code>/tokens</code></li>
+        <li>✅ <strong>Repo map</strong> → vue d'ensemble intelligente du projet sans tout charger</li>
+        <li>✅ <strong>Cache de prompts</strong> DeepSeek → les sessions longues sont moins coûteuses</li>
+        <li>✅ <strong>Git intégré</strong> → chaque modification est commitée, annulation possible avec <code>/undo</code></li>
+        <li>✅ <strong>DeepSeek supporté</strong> → vous gardez votre facturation claire et vos tarifs</li>
+    </ul>
+</div>
+
+<div class="card">
+    <p><strong>Comment Aider résout vos problèmes concrets :</strong></p>
+    <ul>
+        <li><strong>Les IA génèrent du code "pas beau"</strong> → l'Architecte planifie, le Codeur exécute. Vous demandez un refactoring non-complaisant</li>
+        <li><strong>Vous changez souvent de direction</strong> → vous commencez par un plan, l'exécutez, puis revenez en mode Ask pour discuter</li>
+        <li><strong>Conversations longues</strong> → pas d'interface graphique à planter, vous gérez le contexte</li>
+        <li><strong>Vous voulez contrôler les coûts</strong> → <code>/tokens</code> en temps réel, cache DeepSeek, repo map</li>
+        <li><strong>Vous voulez tester les modifications</strong> → <code>--test-cmd</code> et <code>--lint-cmd</code> pour automatiser les vérifications</li>
+    </ul>
+</div>
+
+<!-- ======================== SECTION 3 ======================== -->
+<h2>3. Facturation et maîtrise des coûts</h2>
+
+<div class="card success">
+    <p><strong>Aider est gratuit.</strong> Vous ne payez que les tokens consommés par l'API DeepSeek — exactement comme aujourd'hui.</p>
+    <ul>
+        <li>💰 <strong>Tarifs DeepSeek V4</strong> (par million de tokens) : entrée $0,14 – $0,435 / sortie $0,28 – $0,87</li>
+        <li>🧠 <strong>Cache de prompts</strong> : les tokens répétés (prompt système, fichiers ajoutés, repo map) ne sont facturés qu'une seule fois</li>
+        <li>📊 <strong>Commande <code>/tokens</code></strong> : visualisation en temps réel de la consommation</li>
+        <li>📁 <strong>Repo map</strong> : une vue compacte du projet (< 15k tokens pour 100k lignes de code)</li>
+        <li>🚫 <strong>.aiderignore</strong> : exclure les dossiers inutiles (tests, docs, dépendances) pour réduire la repo map</li>
+    </ul>
+</div>
+
+<!-- ======================== SECTION 4 ======================== -->
+<h2>4. Commandes principales d'Aider</h2>
+
+<div class="card">
+    <p><strong>Commandes de lancement et configuration :</strong></p>
+    <table class="command-table">
+        <thead>
+            <tr><th>Commande</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><code>pip install aider-chat</code></td><td>Installation (une seule fois)</td></tr>
+            <tr><td><code>export DEEPSEEK_API_KEY="votre-clé"</code></td><td>Configurer la clé API DeepSeek</td></tr>
+            <tr><td><code>aider --model deepseek-v4-pro</code></td><td>Lancer Aider avec DeepSeek V4 Pro</td></tr>
+            <tr><td><code>aider --model deepseek-v4-flash</code></td><td>Lancer Aider avec DeepSeek V4 Flash (plus rapide/moins cher)</td></tr>
+            <tr><td><code>aider --architect --model deepseek-v4-pro</code></td><td>Mode Architecte directement au lancement</td></tr>
+            <tr><td><code>aider --test-cmd "python -m pytest tests/"</code></td><td>Exécuter automatiquement les tests après chaque modification</td></tr>
+            <tr><td><code>aider --lint-cmd "flake8"</code></td><td>Exécuter un linter après chaque modification</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <p><strong>Commandes en session Aider :</strong></p>
+    <table class="command-table">
+        <thead>
+            <tr><th>Commande</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><code>/add fichier.py</code></td><td>Ajouter un fichier au contexte (pour modification)</td></tr>
+            <tr><td><code>/read fichier.py</code></td><td>Ajouter un fichier en lecture seule (pour consultation)</td></tr>
+            <tr><td><code>/drop fichier.py</code></td><td>Retirer un fichier du contexte</td></tr>
+            <tr><td><code>/tokens</code></td><td>Afficher la consommation de tokens en cours</td></tr>
+            <tr><td><code>/clear</code></td><td>Vider l'historique de la conversation (réinitialiser le contexte)</td></tr>
+            <tr><td><code>/mode ask</code></td><td>Mode consultation : l'IA répond sans modifier le code</td></tr>
+            <tr><td><code>/mode architect</code></td><td>Mode Architecte : l'IA planifie la structure</td></tr>
+            <tr><td><code>/mode code</code></td><td>Mode Code : l'IA modifie les fichiers</td></tr>
+            <tr><td><code>/undo</code></td><td>Annuler la dernière modification (via Git)</td></tr>
+            <tr><td><code>/diff</code></td><td>Afficher les modifications en attente</td></tr>
+            <tr><td><code>/commit</code></td><td>Commit explicite (les commits sont automatiques par défaut)</td></tr>
+            <tr><td><code>/help</code></td><td>Afficher l'aide des commandes</td></tr>
+            <tr><td><code>/exit</code></td><td>Quitter Aider</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <p><strong>Fichier de configuration <code>.aiderignore</code> :</strong></p>
+    <p>Créez un fichier <code>.aiderignore</code> à la racine de votre projet pour exclure les dossiers inutiles de la repo map :</p>
+    <pre>
+venv/
+__pycache__/
+*.pyc
+.env
+node_modules/
+tests/
+docs/
+    </pre>
+</div>
+
+<!-- ======================== SECTION 5 ======================== -->
+<h2>5. Exemple de workflow pour votre projet</h2>
+
+<div class="card">
+    <p><strong>Exemple pour le dictionnaire lexicographique :</strong></p>
+    <ol>
+        <li><strong>Lancer Aider</strong> : <code>aider --model deepseek-v4-pro</code></li>
+        <li><strong>Vérifier la repo map</strong> : elle se construit automatiquement. Ajustez avec <code>.aiderignore</code></li>
+        <li><strong>Ajouter les scripts concernés</strong> : <code>/add scripts/analyse_racines.py</code></li>
+        <li><strong>Passer en mode Ask</strong> : <code>/mode ask</code> puis poser vos questions (vérification, conseils)</li>
+        <li><strong>Passer en mode Architecte</strong> : <code>/mode architect</code> puis décrire le refactoring souhaité</li>
+        <li><strong>Passer en mode Code</strong> : <code>/mode code</code> puis valider l'exécution du plan</li>
+        <li><strong>Vérifier la consommation</strong> : <code>/tokens</code> régulièrement</li>
+        <li><strong>Annuler si nécessaire</strong> : <code>/undo</code></li>
+    </ol>
+</div>
+
+<!-- ======================== SECTION 6 ======================== -->
+<h2>6. Configuration matérielle</h2>
+
+<div class="card">
+    <ul>
+        <li><strong>Mac mini 2024</strong> - M4 Pro</li>
+        <li><strong>Mémoire unifiée</strong> : 24 Go</li>
+        <li><strong>Stockage</strong> : 512 Go</li>
+        <li><strong>macOS</strong> : Tahoe</li>
+    </ul>
+    <p><em>Cette configuration est amplement suffisante pour faire tourner Aider en ligne de commande. Vous pouvez aussi, si besoin, exécuter des modèles locaux via Ollama (pour les analyses privées), mais ce n'est pas nécessaire pour l'usage principal d'Aider avec DeepSeek.</em></p>
+</div>
+
+<!-- ======================== SECTION 7 ======================== -->
+<h2>7. Ce qui est résolu par rapport à Continue</h2>
+
+<div class="card success">
+    <table class="command-table">
+        <thead>
+            <tr><th>Problème Continue</th><th>Solution Aider</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Bugs d'interface / "grey screen"</td><td>Ligne de commande → pas d'interface graphique</td></tr>
+            <tr><td>Envoi de tout l'historique à chaque requête</td><td>Vous gérez le contexte avec <code>/add</code> et <code>/drop</code></td></tr>
+            <tr><td>Agent qui consomme des tokens inutilement</td><td>Repo map + fichiers ajoutés sur mesure</td></tr>
+            <tr><td>Commandes longues qui bloquent l'extension</td><td>Le terminal gère les commandes nativement</td></tr>
+            <tr><td>Réponses à côté de la question en mode chat</td><td>Mode Ask + Architecte → meilleure structuration</td></tr>
+            <tr><td>Facturation opaque</td><td><code>/tokens</code> + cache DeepSeek → transparence totale</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ======================== SECTION 8 ======================== -->
+<h2>8. Réflexion finale</h2>
+
+<div class="card">
+    <p><strong>Votre rôle :</strong> vous êtes un <strong>concepteur</strong> et un <strong>contrôleur</strong>, pas un codeur. L'IA est votre assistant, pas votre remplaçant. Aider respecte ce flux de travail :</p>
+    <ul>
+        <li>Vous <strong>concevez</strong> (mode Architecte)</li>
+        <li>Vous <strong>conseillez</strong> (mode Ask)</li>
+        <li>Vous <strong>vérifiez</strong> (mode Ask + <code>/tokens</code>)</li>
+        <li>L'IA <strong>exécute</strong> (mode Code)</li>
+    </ul>
+    <p><strong>La facturation :</strong> 100% transparente, basée sur DeepSeek, avec des outils pour maîtriser les coûts (<code>/tokens</code>, repo map, cache, <code>.aiderignore</code>).</p>
+    <p><strong>Les bugs :</strong> terminés. Pas d'interface graphique → pas de bugs d'interface.</p>
+</div>
+
+<hr>
+
+<div class="footer">
+    <p>Récapitulatif réalisé le 26 juin 2026 — Synthèse de notre échange</p>
+    <p>Questions ? Lancez Aider et utilisez <code>/help</code> pour la documentation complète.</p>
+</div>
+
+</body>
+</html>

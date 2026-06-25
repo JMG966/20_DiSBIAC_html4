@@ -1,0 +1,65 @@
+document
+  ├── introduction
+  └── (f) fascicule
+        ├── NB, note, remarque
+        └── (q) sequence
+              ├── NB, note, remarque
+              ├── (s) sens
+              │     ├── (ss) sub_sens
+              │     │     ├── (sss) sub_sub_sens
+              │     │     │     └── (x) lexical_entry
+              │     │     └── (x) lexical_entry
+              │     ├── NB, note, remarque
+              │     └── (x) lexical_entry
+              ├── (m) semantisme
+              │     ├── (s) sens
+              │     └── (x) lexical_entry
+              ├── remarque / NB / note
+              └── (k) autres_items
+                    ├── (n) noms_bases, (e) emprunts, (g) term_gram, (j) interjections, (o) form_onomatop, (t) mot_isole, (c) mots_composes, (p) inexpliques
+                    │     └── (x) lexical_entry
+                    ├── (i) termes_scitech
+                    │     ├── (l) le_cas, (d) diverses, (z) bota_zoo, (h) habil, (a) autres_termes
+                    │     │     └── (x) lexical_entry
+                    │     └── (x) lexical_entry
+                    └── (r) renvois
+                          ├── (u) autres_renvois, (v) renvoi_vers, (y) renvoi_seqinv
+                          │     └── (x) lexical_entry
+                          └── (x) lexical_entry
+
+Règle de numérotation :
+- Lettre seule quand le conteneur n'apparaît qu'une seule fois dans son parent direct
+- Lettre + numéro d'ordre quand plusieurs occurrences sont possibles
+- Cas particuliers :
+  * (s) sens : lettre seule si unique dans la séquence, s1/s2/… si plusieurs
+  * (ss) sub_sens et (sss) sub_sub_sens : toujours numérotés
+  * (u) autres_renvois, (v) renvoi_vers et (y) renvoi_seqinv : numérotés car peuvent coexister sous (r)
+  * (k) autres_items, (r) renvois, (m) semantisme, (i) termes_scitech :
+    un seul par parent → lettre seule
+  * (n)(e)(g)(j)(o)(t)(c)(p)(l)(d)(z)(h)(a) :
+    un seul par parent → lettre seule
+
+Les combinaisons de coordonnées possibles:
+f, q, s, x
+f, q, s, ss, x
+f, q, s, ss, sss, x
+f, q, m, x
+f, q, m, s, x
+f, q, k, n, x
+f, q, k, e, x
+f, q, k, g, x
+f, q, k, j, x
+f, q, k, o, x
+f, q, k, t, x
+f, q, k, c, x
+f, q, k, p, x
+f, q, k, i, x
+f, q, k, i, l, x
+f, q, k, i, d, x
+f, q, k, i, z, x
+f, q, k, i, h, x
+f, q, k, i, a, x
+f, q, k, r, x
+f, q, k, r, u, x
+f, q, k, r, v, x
+f, q, k, r, y, x

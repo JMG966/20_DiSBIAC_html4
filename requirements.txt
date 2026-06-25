@@ -1,0 +1,8 @@
+# Python packages
+beautifulsoup4==4.14.3
+PyYAML>=6.0
+nltk>=3.8
+lxml>=6.1.1
+
+# Outils externes requis (à installer via Homebrew) :
+# - pandoc : brew install pandoc

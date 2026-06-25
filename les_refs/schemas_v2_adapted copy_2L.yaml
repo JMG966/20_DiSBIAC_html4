@@ -1,0 +1,3166 @@
+"title": "Liste exhaustive des schèmes de la langue arabe - VERSION RÉORGANISÉE PAR FORME"
+"schemas":
+  "formes_verbales_triliteres":
+    "description": "Formes verbales trilitères F1-F15 : chaque forme regroupe verbes, participes et masadir"
+    "F1":
+      "description": "Forme de base trilitère"
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "فَعَلَ"
+            "R2":
+            - "a"
+            "exemples":
+            - "ذَهَبَ"
+            - "سَأَلَ"
+            - "قَرَأَ"
+            "inaccompli":
+            - "pattern": "يَفْعَلُ"
+              "R2":
+              - "a"
+              "exemples":
+              - "يَذْهَبُ"
+              - "يَسْأَلُ"
+              - "يَقْرَأُ"
+          - "pattern": "فَعَلَ"
+            "R2":
+            - "a"
+            "exemples":
+            - "ضَرَبَ"
+            - "جَلَسَ"
+            - "حَسَبَ"
+            "inaccompli":
+            - "pattern": "يَفْعِلُ"
+              "R2":
+              - "i"
+              "exemples":
+              - "يَضْرِبُ"
+              - "يَجْلِسُ"
+              - "يَحْسِبُ"
+          - "pattern": "فَعَلَ"
+            "R2":
+            - "a"
+            "exemples":
+            - "كَتَبَ"
+            - "دَخَلَ"
+            - "خَرَجَ"
+            "inaccompli":
+            - "pattern": "يَفْعُلُ"
+              "R2":
+              - "u"
+              "exemples":
+              - "يَكْتُبُ"
+              - "يَدْخُلُ"
+              - "يَخْرُجُ"
+          - "pattern": "فَعِلَ"
+            "R2":
+            - "i"
+            "exemples":
+            - "شَرِبَ"
+            - "عَلِمَ"
+            - "فَهِمَ"
+            "inaccompli":
+            - "pattern": "يَفْعَلُ"
+              "R2":
+              - "a"
+              "exemples":
+              - "يَشْرَبُ"
+              - "يَعْلَمُ"
+              - "يَفْهَمُ"
+          - "pattern": "فَعُلَ"
+            "R2":
+            - "u"
+            "exemples":
+            - "كَبُرَ"
+            - "حَسُنَ"
+            - "سَحُنَ"
+            "inaccompli":
+            - "pattern": "يَفْعُلُ"
+              "R2":
+              - "u"
+              "exemples":
+              - "يَكْبُرُ"
+              - "يَحْسُنُ"
+              - "يَسْحُنُ"
+        "passif":
+          "accompli":
+          - "pattern": "فُعِلَ"
+            "exemples":
+            - "كُتِبَ"
+            - "ضُرِبَ"
+            - "شُرِبَ"
+          "inaccompli":
+          - "pattern": "يُفْعَلُ"
+            "exemples":
+            - "يُكْتَبُ"
+            - "يُضْرَبُ"
+            - "يُشْرَبُ"
+      "participes":
+        "actif":
+          "masculin":
+          - "singulier":
+            "pattern": "فَاعِل"
+            "exemples":
+            - "كَاتِب"
+            - "قَارِئ"
+            - "ضَارِب"
+          - "pluriel_nominatif":
+            "pattern": "فَاعِلُونَ"
+            "exemples":
+            - "كَاتِبُونَ"
+            - "قَارِئُونَ"
+            - "ضَارِبُونَ"
+          - "pluriel_genetif":
+            "pattern": "فَاعِلِينَ"
+            "exemples":
+            - "كَاتِبِينَ"
+            - "قَارِئِينَ"
+            - "ضَارِبِينَ"
+          "feminin":
+          - "singulier":
+            "pattern": "فَاعِلَة"
+            "exemples":
+            - "كَاتِبَة"
+            - "قَارِئَة"
+            - "ضَارِبَة"
+          - "pluriel":
+            "pattern": "فَاعِلَات"
+            "exemples":
+            - "كَاتِبَات"
+            - "قَارِئَات"
+            - "ضَارِبَات"
+        "passif":
+          "masculin":
+          - "singulier":
+            "pattern": "مَفْعُول"
+            "exemples":
+            - "مَكْتُوب"
+            - "مَقْرُوء"
+            - "مَضْرُوب"
+          - "pluriel_nominatif":
+            "pattern": "مَفْعُولُونَ"
+            "exemples":
+            - "مَكْتُوبُونَ"
+            - "مَقْرُوؤُونَ"
+            - "مَضْرُوبُونَ"
+          - "pluriel_genetif":
+            "pattern": "مَفْعُولِينَ"
+            "exemples":
+            - "مَكْتُوبِينَ"
+            - "مَقْرُوئِينَ"
+            - "مَضْرُوبِينَ"
+          "feminin":
+          - "singulier":
+            "pattern": "مَفْعُولَة"
+            "exemples":
+            - "مَكْتُوبَة"
+            - "مَقْرُوءَة"
+            - "مَضْرُوبَة"
+          - "pluriel":
+            "pattern": "مَفْعُولَات"
+            "exemples":
+            - "مَكْتُوبَات"
+            - "مَقْرُوءَات"
+            - "مَضْرُوبَات"
+      "masadir":
+        "description": "متنوعة"
+        "faal":
+          "masculin":
+          - "singulier":
+            "pattern": "فَعْل"
+            "exemples":
+            - "ضَرْب"
+            - "قَتْل"
+            - "أَكْل"
+          - "pluriel":
+            "pattern": "فُعُول"
+            "exemples":
+            - "ضُرُوب"
+            - "قُتُول"
+            - "أُكُول"
+        "fuul":
+          "masculin":
+          - "singulier":
+            "pattern": "فُعْل"
+            "exemples":
+            - "شُرْب"
+            - "رُكْن"
+            - "حُكْم"
+          - "pluriel":
+            "pattern": "فُعُول"
+            "exemples":
+            - "شُرُوب"
+            - "أَرْكَان"
+            - "أَحْكَام"
+        "fail":
+          "masculin":
+          - "singulier":
+            "pattern": "فِعْل"
+            "exemples":
+            - "عِلْم"
+            - "ذِكْر"
+            - "فِقْه"
+          - "pluriel":
+            "pattern": "فُعُول"
+            "exemples":
+            - "عُلُوم"
+            - "أَذْكَار"
+            - "فُقُوه"
+        "faal_maftuh":
+          "masculin":
+          - "singulier":
+            "pattern": "فَعَل"
+            "exemples":
+            - "طَلَب"
+            - "عَمَل"
+            - "جَمَع"
+          - "pluriel":
+            "pattern": "فُعُول"
+            "exemples":
+            - "طُلُوب"
+            - "أَعْمَال"
+            - "جُمُوع"
+        "fuuul":
+          "masculin":
+          - "singulier":
+            "pattern": "فُعُول"
+            "exemples":
+            - "دُخُول"
+            - "خُرُوج"
+            - "قُعُود"
+          - "pluriel":
+            "pattern": "فُعُولَات"
+            "exemples":
+            - "دُخُولَات"
+            - "خُرُوجَات"
+            - "قُعُودَات"
+        "fiaal":
+          "masculin":
+          - "singulier":
+            "pattern": "فِعَال"
+            "exemples":
+            - "قِتَال"
+            - "جِهَاد"
+            - "سِبَاح"
+          - "pluriel":
+            "pattern": "فِعَالَات"
+            "exemples":
+            - "قِتَالَات"
+            - "جِهَادَات"
+            - "سِبَاحَات"
+        "faalah":
+          "feminin":
+          - "singulier":
+            "pattern": "فَعَالَة"
+            "exemples":
+            - "كِتَابَة"
+            - "قِرَاءَة"
+            - "تِجَارَة"
+          - "pluriel":
+            "pattern": "فَعَالَات"
+            "exemples":
+            - "كِتَابَات"
+            - "قِرَاءَات"
+            - "تِجَارَات"
+        "mafal":
+          "masculin":
+          - "singulier":
+            "pattern": "مَفْعَل"
+            "exemples":
+            - "مَشْرَب"
+            - "مَلْعَب"
+            - "مَسْجِد"
+          - "pluriel":
+            "pattern": "مَفَاعِل"
+            "exemples":
+            - "مَشَارِب"
+            - "مَلَاعِب"
+            - "مَسَاجِد"
+    "F2":
+      "description": "Causatif : faire faire l'action - Intensif : action répétée ou intensive - Dénominatif : créer un verbe à partir d'un nom"
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "فَعَّلَ"
+            "exemples":
+            - "كَتَّبَ"
+            - "دَرَّسَ"
+            - "عَلَّمَ"
+          "inaccompli":
+          - "pattern": "يُفَعِّلُ"
+            "exemples":
+            - "يُكَتِّبُ"
+            - "يُدَرِّسُ"
+            - "يُعَلِّمُ"
+        "passif":
+          "accompli":
+          - "pattern": "فُعِّلَ"
+            "exemples":
+            - "كُتِّبَ"
+            - "دُرِّسَ"
+            - "عُلِّمَ"
+          "inaccompli":
+          - "pattern": "يُفَعَّلُ"
+            "exemples":
+            - "يُكَتَّبُ"
+            - "يُدَرَّسُ"
+            - "يُعَلَّمُ"
+      "participes":
+        "actif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفَعِّل"
+              "exemples":
+              - "مُدَرِّس"
+              - "مُعَلِّم"
+              - "مُكَتِّب"
+            "pluriel_nominatif":
+            - "pattern": "مُفَعِّلُونَ"
+              "exemples":
+              - "مُدَرِّسُونَ"
+              - "مُعَلِّمُونَ"
+              - "مُكَتِّبُونَ"
+            "pluriel_genetif":
+            - "pattern": "مُفَعِّلِينَ"
+              "exemples":
+              - "مُدَرِّسِينَ"
+              - "مُعَلِّمِينَ"
+              - "مُكَتِّبِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُفَعِّلَة"
+              "exemples":
+              - "مُدَرِّسَة"
+              - "مُعَلِّمَة"
+              - "مُكَتِّبَة"
+            "pluriel":
+            - "pattern": "مُفَعِّلَات"
+              "exemples":
+              - "مُدَرِّسَات"
+              - "مُعَلِّمَات"
+              - "مُكَتِّبَات"
+        "passif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفَعَّل"
+              "exemples":
+              - "مُدَرَّس"
+              - "مُعَلَّم"
+              - "مُكَتَّب"
+            "pluriel":
+              "pluriel_nominatif":
+              - "pattern": "مُفَعَّلُونَ"
+                "exemples":
+                - "مُدَرَّسُونَ"
+                - "مُعَلَّمُونَ"
+              "pluriel_genetif":
+              - "pattern": "مُفَعَّلِينَ"
+                "exemples":
+                - "مُدَرَّسِينَ"
+                - "مُعَلَّمِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُفَعَّلَة"
+              "exemples":
+              - "مُدَرَّسَة"
+              - "مُعَلَّمَة"
+              - "مُكَتَّبَة"
+            "pluriel":
+            - "pattern": "مُفَعَّلَات"
+              "exemples":
+              - "مُدَرَّسَات"
+              - "مُعَلَّمَات"
+              - "مُكَتَّبَات"
+      "masadir":
+        "tafil":
+          "masculin":
+            "singulier":
+            - "pattern": "تَفْعِيل"
+              "exemples":
+              - "تَدْرِيس"
+              - "تَعْلِيم"
+              - "تَكْرِيم"
+            "pluriel":
+            - "pattern": "تَفَاعِيل"
+              "note": "pluriel brisé (lexicalisé)"
+              "exemples":
+              - "تَدَارِيس"
+              - "تَعَالِيم"
+              - "تَكَارِيم"
+        "tafilah":
+          "feminin":
+            "singulier":
+            - "pattern": "تَفْعِلَة"
+              "exemples":
+              - "تَذْكِرَة"
+              - "تَسْلِيَة"
+              - "تَعْزِيَة"
+            "pluriel":
+            - "pattern": "تَفْعِلَات"
+              "exemples":
+              - "تَذْكِرَات"
+              - "تَسْلِيَات"
+              - "تَعْزِيَات"
+    "F3":
+      "description": "Réciproque : action mutuelle entre deux parties - Effort/tentative : essayer de faire l'action - Action dirigée vers quelqu'un"
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "فَاعَلَ"
+            "exemples":
+            - "كَاتَبَ"
+            - "قَاتَلَ"
+            - "سَافَرَ"
+          "inaccompli":
+          - "pattern": "يُفَاعِلُ"
+            "exemples":
+            - "يُكَاتِبُ"
+            - "يُقَاتِلُ"
+            - "يُسَافِرُ"
+        "passif":
+          "accompli":
+          - "pattern": "فُوعِلَ"
+            "exemples":
+            - "كُوتِبَ"
+            - "قُوتِلَ"
+            - "سُوفِرَ"
+          "inaccompli":
+          - "pattern": "يُفَاعَلُ"
+            "exemples":
+            - "يُكَاتَبُ"
+            - "يُقَاتَلُ"
+            - "يُسَافَرُ"
+      "participes":
+        "actif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفَاعِل"
+              "exemples":
+              - "مُكَاتِب"
+              - "مُقَاتِل"
+              - "مُسَافِر"
+            "pluriel":
+              "pluriel_nominatif":
+              - "pattern": "مُفَاعِلُونَ"
+                "exemples":
+                - "مُكَاتِبُونَ"
+                - "مُقَاتِلُونَ"
+              "pluriel_genetif":
+              - "pattern": "مُفَاعِلِينَ"
+                "exemples":
+                - "مُكَاتِبِينَ"
+                - "مُقَاتِلِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُفَاعِلَة"
+              "exemples":
+              - "مُكَاتِبَة"
+              - "مُقَاتِلَة"
+              - "مُسَافِرَة"
+            "pluriel":
+            - "pattern": "مُفَاعِلَات"
+              "exemples":
+              - "مُكَاتِبَات"
+              - "مُقَاتِلَات"
+              - "مُسَافِرَات"
+        "passif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفَاعَل"
+              "exemples":
+              - "مُكَاتَب"
+              - "مُقَاتَل"
+              - "مُسَافَر"
+            "pluriel":
+              "pluriel_nominatif":
+              - "pattern": "مُفَاعَلُونَ"
+                "exemples":
+                - "مُكَاتَبُونَ"
+                - "مُقَاتَلُونَ"
+              "pluriel_genetif":
+              - "pattern": "مُفَاعَلِينَ"
+                "exemples":
+                - "مُكَاتَبِينَ"
+                - "مُقَاتَلِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُفَاعَلَة"
+              "exemples":
+              - "مُكَاتَبَة"
+              - "مُقَاتَلَة"
+              - "مُسَافَرَة"
+            "pluriel":
+            - "pattern": "مُفَاعَلَات"
+              "exemples":
+              - "مُكَاتَبَات"
+              - "مُقَاتَلَات"
+              - "مُسَافَرَات"
+      "masadir":
+        "mufaalah":
+          "feminin":
+            "singulier":
+            - "pattern": "مُفَاعَلَة"
+              "exemples":
+              - "مُكَاتَبَة"
+              - "مُقَاتَلَة"
+              - "مُسَافَرَة"
+            "pluriel":
+            - "pattern": "مُفَاعَلَات"
+              "exemples":
+              - "مُكَاتَبَات"
+              - "مُقَاتَلَات"
+              - "مُسَافَرَات"
+        "fiaal":
+          "masculin":
+            "singulier":
+            - "pattern": "فِعَال"
+              "exemples":
+              - "جِهَاد"
+              - "قِتَال"
+              - "سِبَاق"
+            "pluriel":
+            - "pattern": "فِعَالَات"
+              "exemples":
+              - "جِهَادَات"
+              - "قِتَالَات"
+              - "سِبَاقَات"
+    "F4":
+      "description": "Causatif : faire faire, rendre - Transitif : rendre transitif un verbe intransitif - Déclaratif : déclarer, trouver"
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "أَفْعَلَ"
+            "exemples":
+            - "أَكْتَبَ"
+            - "أَخْرَجَ"
+            - "أَدْخَلَ"
+          "inaccompli":
+          - "pattern": "يُفْعِلُ"
+            "exemples":
+            - "يُكْتِبُ"
+            - "يُخْرِجُ"
+            - "يُدْخِلُ"
+        "passif":
+          "accompli":
+          - "pattern": "أُفْعِلَ"
+            "exemples":
+            - "أُكْتِبَ"
+            - "أُخْرِجَ"
+            - "أُدْخِلَ"
+          "inaccompli":
+          - "pattern": "يُفْعَلُ"
+            "exemples":
+            - "يُكْتَبُ"
+            - "يُخْرَجُ"
+            - "يُدْخَلُ"
+      "participes":
+        "actif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفْعِل"
+              "exemples":
+              - "مُخْرِج"
+              - "مُدْخِل"
+              - "مُكْرِم"
+            "pluriel":
+              "pluriel_nominatif":
+              - "pattern": "مُفْعِلُونَ"
+                "exemples":
+                - "مُخْرِجُونَ"
+                - "مُدْخِلُونَ"
+              "pluriel_genetif":
+              - "pattern": "مُفْعِلِينَ"
+                "exemples":
+                - "مُخْرِجِينَ"
+                - "مُدْخِلِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُفْعِلَة"
+              "exemples":
+              - "مُخْرِجَة"
+              - "مُدْخِلَة"
+              - "مُكْرِمَة"
+            "pluriel":
+            - "pattern": "مُفْعِلَات"
+              "exemples":
+              - "مُخْرِجَات"
+              - "مُدْخِلَات"
+              - "مُكْرِمَات"
+        "passif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفْعَل"
+              "exemples":
+              - "مُخْرَج"
+              - "مُدْخَل"
+              - "مُكْرَم"
+            "pluriel":
+              "pluriel_nominatif":
+              - "pattern": "مُفْعَلُونَ"
+                "exemples":
+                - "مُخْرَجُونَ"
+                - "مُدْخَلُونَ"
+              "pluriel_genetif":
+              - "pattern": "مُفْعَلِينَ"
+                "exemples":
+                - "مُخْرَجِينَ"
+                - "مُدْخَلِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُفْعَلَة"
+              "exemples":
+              - "مُخْرَجَة"
+              - "مُدْخَلَة"
+              - "مُكْرَمَة"
+            "pluriel":
+            - "pattern": "مُفْعَلَات"
+              "exemples":
+              - "مُخْرَجَات"
+              - "مُدْخَلَات"
+              - "مُكْرَمَات"
+      "masadir":
+        "ifaal":
+          "masculin":
+            "singulier":
+            - "pattern": "إِفْعَال"
+              "exemples":
+              - "إِخْرَاج"
+              - "إِدْخَال"
+              - "إِكْرَام"
+            "pluriel_nominatif":
+            - "pattern": "إِفْعَالَُون"
+              "exemples":
+              - "إِخْرَاجَات"
+              - "إِدْخَالَات"
+              - "إِكْرَامَات"
+            "pluriel_genetif":
+            - "pattern": "إِفْعَالِينَ"
+              "exemples":
+              - "إِخْرَاجِينَ"
+              - "إِدْخَالِينَ"
+              - "إِكْرَامِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "إِفْعَالة"
+              "exemples":
+              - "إِخْرَاجة"
+              - "إِدْخَالة"
+              - "إِكْرَامة"
+            "pluriel":
+            - "pattern": "إِفْعَالَات"
+              "exemples":
+              - "إِخْرَاجَات"
+              - "إِدْخَالَات"
+              - "إِكْرَامَات"
+    "F5":
+      "description": "Réflexif de la forme II : se faire faire - Progressif : devenir graduellement - Prétention : faire semblant"
+      "assimilations":
+        "rules":
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "تَفَعَّلَ"
+            "exemples":
+            - "تَكَتَّبَ"
+            - "تَعَلَّمَ"
+            - "تَكَلَّمَ"
+          "inaccompli":
+          - "pattern": "يَتَفَعَّلُ"
+            "exemples":
+            - "يَتَكَتَّبُ"
+            - "يَتَعَلَّمُ"
+            - "يَتَكَلَّمُ"
+        "passif":
+          "accompli":
+          - "pattern": "تُفُعِّلَ"
+            "exemples":
+            - "تُكُتِّبَ"
+            - "تُعُلِّمَ"
+            - "تُكُلِّمَ"
+          "inaccompli":
+          - "pattern": "يُتَفَعَّلُ"
+            "exemples":
+            - "يُتَكَتَّبُ"
+            - "يُتَعَلَّمُ"
+            - "يُتَكَلَّمُ"
+      "participes":
+        "actif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُتَفَعِّل"
+              "exemples":
+              - "مُتَعَلِّم"
+              - "مُتَكَلِّم"
+              - "مُتَدَرِّب"
+            "pluriel":
+              "pluriel_nominatif":
+              - "pattern": "مُتَفَعِّلُونَ"
+                "exemples":
+                - "مُتَعَلِّمُونَ"
+                - "مُتَكَلِّمُونَ"
+              "pluriel_genetif":
+              - "pattern": "مُتَفَعِّلِينَ"
+                "exemples":
+                - "مُتَعَلِّمِينَ"
+                - "مُتَكَلِّمِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُتَفَعِّلَة"
+              "exemples":
+              - "مُتَعَلِّمَة"
+              - "مُتَكَلِّمَة"
+              - "مُتَدَرِّبَة"
+            "pluriel":
+            - "pattern": "مُتَفَعِّلَات"
+              "exemples":
+              - "مُتَعَلِّمَات"
+              - "مُتَكَلِّمَات"
+              - "مُتَدَرِّبَات"
+        "passif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُتَفَعَّل"
+              "exemples":
+              - "مُتَعَلَّم"
+              - "مُتَكَلَّم"
+              - "مُتَدَرَّب"
+            "pluriel":
+              "pluriel_nominatif":
+              - "pattern": "مُتَفَعَّلُونَ"
+                "exemples":
+                - "مُتَعَلَّمُونَ"
+                - "مُتَكَلَّمُونَ"
+              "pluriel_genetif":
+              - "pattern": "مُتَفَعَّلِينَ"
+                "exemples":
+                - "مُتَعَلَّمِينَ"
+                - "مُتَكَلَّمِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُتَفَعَّلَة"
+              "exemples":
+              - "مُتَعَلَّمَة"
+              - "مُتَكَلَّمَة"
+              - "مُتَدَرَّبَة"
+            "pluriel":
+            - "pattern": "مُتَفَعَّلَات"
+              "exemples":
+              - "مُتَعَلَّمَات"
+              - "مُتَكَلَّمَات"
+              - "مُتَدَرَّبَات"
+      "masadir":
+        "tafaul":
+          "masculin":
+            "singulier":
+            - "pattern": "تَفَعُّل"
+              "exemples":
+              - "تَعَلُّم"
+              - "تَكَلُّم"
+              - "تَدَرُّب"
+            "pluriel":
+            - "pattern": "تَفَعُّلَات"
+              "exemples":
+              - "تَعَلُّمَات"
+              - "تَكَلُّمَات"
+              - "تَدَرُّبَات"
+    "F6":
+      "description": "Réflexif de la forme III : action mutuelle réciproque - Simulation : faire semblant - Progressif : devenir graduellement"
+      "assimilations":
+        "rules":
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "تَفَاعَلَ"
+            "exemples":
+            - "تَكَاتَبَ"
+            - "تَقَاتَلَ"
+            - "تَعَاوَنَ"
+          "inaccompli":
+          - "pattern": "يَتَفَاعَلُ"
+            "exemples":
+            - "يَتَكَاتَبُ"
+            - "يَتَقَاتَلُ"
+            - "يَتَعَاوَنُ"
+        "passif":
+          "accompli":
+          - "pattern": "تُفُوعِلَ"
+            "exemples":
+            - "تُكُوتِبَ"
+            - "تُقُوتِلَ"
+            - "تُعُووِنَ"
+          "inaccompli":
+          - "pattern": "يُتَفَاعَلُ"
+            "exemples":
+            - "يُتَكَاتَبُ"
+            - "يُتَقَاتَلُ"
+            - "يُتَعَاوَنُ"
+      "participes":
+        "actif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُتَفَاعِل"
+              "exemples":
+              - "مُتَكَاتِب"
+              - "مُتَقَاتِل"
+              - "مُتَعَاوِن"
+            "pluriel":
+              "pluriel_nominatif":
+              - "pattern": "مُتَفَاعِلُونَ"
+                "exemples":
+                - "مُتَكَاتِبُونَ"
+                - "مُتَقَاتِلُونَ"
+              "pluriel_genetif":
+              - "pattern": "مُتَفَاعِلِينَ"
+                "exemples":
+                - "مُتَكَاتِبِينَ"
+                - "مُتَقَاتِلِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُتَفَاعِلَة"
+              "exemples":
+              - "مُتَكَاتِبَة"
+              - "مُتَقَاتِلَة"
+              - "مُتَعَاوِنَة"
+            "pluriel":
+            - "pattern": "مُتَفَاعِلَات"
+              "exemples":
+              - "مُتَكَاتِبَات"
+              - "مُتَقَاتِلَات"
+              - "مُتَعَاوِنَات"
+        "passif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُتَفَاعَل"
+              "exemples":
+              - "مُتَكَاتَب"
+              - "مُتَقَاتَل"
+              - "مُتَعَاوَن"
+            "pluriel":
+              "pluriel_nominatif":
+              - "pattern": "مُتَفَاعَلُونَ"
+                "exemples":
+                - "مُتَكَاتَبُونَ"
+                - "مُتَقَاتَلُونَ"
+              "pluriel_genetif":
+              - "pattern": "مُتَفَاعَلِينَ"
+                "exemples":
+                - "مُتَكَاتَبِينَ"
+                - "مُتَقَاتَلِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُتَفَاعَلَة"
+              "exemples":
+              - "مُتَكَاتَبَة"
+              - "مُتَقَاتَلَة"
+              - "مُتَعَاوَنَة"
+            "pluriel":
+            - "pattern": "مُتَفَاعَلَات"
+              "exemples":
+              - "مُتَكَاتَبَات"
+              - "مُتَقَاتَلَات"
+              - "مُتَعَاوَنَات"
+      "masadir":
+        "tafaaul":
+          "masculin":
+            "singulier":
+            - "pattern": "تَفَاعُل"
+              "exemples":
+              - "تَكَاتُب"
+              - "تَقَاتُل"
+              - "تَعَاوُن"
+            "pluriel":
+            - "pattern": "تَفَاعُلَات"
+              "exemples":
+              - "تَكَاتُبَات"
+              - "تَقَاتُلَات"
+              - "تَعَاوُنَات"
+    "F7":
+      "description": "Passif/réflexif de la forme I : subir l'action - Spontané : action qui se produit d'elle-même"
+      "assimilations":
+        "rules":
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "اِنْفَعَلَ"
+            "exemples":
+            - "اِنْكَتَبَ"
+            - "اِنْكَسَرَ"
+            - "اِنْفَتَحَ"
+          "inaccompli":
+          - "pattern": "يَنْفَعِلُ"
+            "exemples":
+            - "يَنْكَتِبُ"
+            - "يَنْكَسِرُ"
+            - "يَنْفَتِحُ"
+        "passif":
+          "accompli":
+          - "pattern": "اُنْفُعِلَ"
+            "exemples":
+            - "اِنْكُتِبَ"
+            - "اِنْكُسِرَ"
+            - "اِنْفُتِحَ"
+          "inaccompli":
+          - "pattern": "يُنْفَعَلُ"
+            "exemples":
+            - "يُنْكَتَبُ"
+            - "يُنْكَسَرُ"
+            - "يُنْفَتَحُ"
+      "participes":
+        "actif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُنْفَعِل"
+              "exemples":
+              - "مُنْكَسِر"
+              - "مُنْفَتِح"
+              - "مُنْدَفِع"
+            "pluriel":
+              "pluriel_nominatif":
+              - "pattern": "مُنْفَعِلُونَ"
+                "exemples":
+                - "مُنْكَسِرُونَ"
+                - "مُنْفَتِحُونَ"
+              "pluriel_genetif":
+              - "pattern": "مُنْفَعِلِينَ"
+                "exemples":
+                - "مُنْكَسِرِينَ"
+                - "مُنْفَتِحِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُنْفَعِلَة"
+              "exemples":
+              - "مُنْكَسِرَة"
+              - "مُنْفَتِحَة"
+              - "مُنْدَفِعَة"
+            "pluriel":
+            - "pattern": "مُنْفَعِلَات"
+              "exemples":
+              - "مُنْكَسِرَات"
+              - "مُنْفَتِحَات"
+              - "مُنْدَفِعَات"
+        "passif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُنْفَعَل"
+              "exemples":
+              - "مُنْكَسَر"
+              - "مُنْفَتَح"
+              - "مُنْدَفَع"
+            "pluriel":
+              "pluriel_nominatif":
+              - "pattern": "مُنْفَعَلُونَ"
+                "exemples":
+                - "مُنْكَسَرُونَ"
+                - "مُنْفَتَحُونَ"
+              "pluriel_genetif":
+              - "pattern": "مُنْفَعَلِينَ"
+                "exemples":
+                - "مُنْكَسَرِينَ"
+                - "مُنْفَتَحِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُنْفَعَلَة"
+              "exemples":
+              - "مُنْكَسَرَة"
+              - "مُنْفَتَحَة"
+              - "مُنْدَفَعَة"
+            "pluriel":
+            - "pattern": "مُنْفَعَلَات"
+              "exemples":
+              - "مُنْكَسَرَات"
+              - "مُنْفَتَحَات"
+              - "مُنْدَفَعَات"
+      "masadir":
+        "infiaal":
+          "masculin":
+            "singulier":
+            - "pattern": "اِنْفِعَال"
+              "exemples":
+              - "اِنْكِسَار"
+              - "اِنْفِتَاح"
+              - "اِنْدِفَاع"
+            "pluriel":
+            - "pattern": "اِنْفِعَالَات"
+              "exemples":
+              - "اِنْكِسَارَات"
+              - "اِنْفِتَاحَات"
+              - "اِنْدِفَاعَات"
+    "F8":
+      "description": "Réflexif : faire l'action pour soi-même - Intensif : action énergique - Acquisitif : acquérir, obtenir"
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "اِفْتَعَلَ"
+            "exemples":
+            - "اِكْتَتَبَ"
+            - "اِجْتَمَعَ"
+            - "اِشْتَرَكَ"
+          "inaccompli":
+          - "pattern": "يَفْتَعِلُ"
+            "exemples":
+            - "يَكْتَتِبُ"
+            - "يَجْتَمِعُ"
+            - "يَشْتَرِكُ"
+        "passif":
+          "accompli":
+          - "pattern": "اُفْتُعِلَ"
+            "exemples":
+            - "اِكْتُتِبَ"
+            - "اِجْتُمِعَ"
+            - "اِشْتُرِكَ"
+          "inaccompli":
+          - "pattern": "يُفْتَعَلُ"
+            "exemples":
+            - "يُكْتَتَبُ"
+            - "يُجْتَمَعُ"
+            - "يُشْتَرَكُ"
+      "participes":
+        "actif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفْتَعِل"
+              "exemples":
+              - "مُجْتَمِع"
+              - "مُشْتَرِك"
+              - "مُكْتَتِب"
+            "pluriel":
+              "pluriel_nominatif":
+              - "pattern": "مُفْتَعِلُونَ"
+                "exemples":
+                - "مُجْتَمِعُونَ"
+                - "مُشْتَرِكُونَ"
+              "pluriel_genetif":
+              - "pattern": "مُفْتَعِلِينَ"
+                "exemples":
+                - "مُجْتَمِعِينَ"
+                - "مُشْتَرِكِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُفْتَعِلَة"
+              "exemples":
+              - "مُجْتَمِعَة"
+              - "مُشْتَرِكَة"
+              - "مُكْتَتِبَة"
+            "pluriel":
+            - "pattern": "مُفْتَعِلَات"
+              "exemples":
+              - "مُجْتَمِعَات"
+              - "مُشْتَرِكَات"
+              - "مُكْتَتِبَات"
+        "passif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفْتَعَل"
+              "exemples":
+              - "مُجْتَمَع"
+              - "مُشْتَرَك"
+              - "مُكْتَتَب"
+            "pluriel":
+              "pluriel_nominatif":
+              - "pattern": "مُفْتَعَلُونَ"
+                "exemples":
+                - "مُجْتَمَعُونَ"
+                - "مُشْتَرَكُونَ"
+              "pluriel_genetif":
+              - "pattern": "مُفْتَعَلِينَ"
+                "exemples":
+                - "مُجْتَمَعِينَ"
+                - "مُشْتَرَكِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُفْتَعَلَة"
+              "exemples":
+              - "مُجْتَمَعَة"
+              - "مُشْتَرَكَة"
+              - "مُكْتَتَبَة"
+            "pluriel":
+            - "pattern": "مُفْتَعَلَات"
+              "exemples":
+              - "مُجْتَمَعَات"
+              - "مُشْتَرَكَات"
+              - "مُكْتَتَبَات"
+      "masadir":
+        "iftiaal":
+          "masculin":
+            "singulier":
+            - "pattern": "اِفْتِعَال"
+              "exemples":
+              - "اِجْتِمَاع"
+              - "اِشْتِرَاك"
+              - "اِكْتِتَاب"
+            "pluriel":
+            - "pattern": "اِفْتِعَالَات"
+              "exemples":
+              - "اِجْتِمَاعَات"
+              - "اِشْتِرَاكَات"
+              - "اِكْتِتَابَات"
+    "F9":
+      "description": "Couleurs : devenir d'une couleur - Défauts physiques : acquérir un défaut"
+      "assimilations":
+        "rules":
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "اِفْعَلَّ"
+            "exemples":
+            - "اِخْضَرَّ"
+            - "اِحْمَرَّ"
+            - "اِصْفَرَّ"
+          "inaccompli":
+          - "pattern": "يَفْعَلُّ"
+            "exemples":
+            - "يَخْضَرُّ"
+            - "يَحْمَرُّ"
+            - "يَصْفَرُّ"
+      "participes":
+        "actif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفْعَلّ"
+              "exemples":
+              - "مُحْمَرّ"
+              - "مُصْفَرّ"
+              - "مُخْضَرّ"
+            "pluriel_nominatif":
+            - "pattern": "مُفْعَلُّونَ"
+              "exemples":
+              - "مُحْمَرُّونَ"
+              - "مُصْفَرُّونَ"
+              - "مُخْضَرُّونَ"
+            "pluriel_genetif":
+            - "pattern": "مُفْعَلِّينَ"
+              "exemples":
+              - "مُحْمَرِّينَ"
+              - "مُصْفَرِّينَ"
+              - "مُخْضَرِّينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُفْعَلَّة"
+              "exemples":
+              - "مُحْمَرَّة"
+              - "مُصْفَرَّة"
+              - "مُخْضَرَّة"
+            "pluriel":
+            - "pattern": "مُفْعَلَّات"
+              "exemples":
+              - "مُحْمَرَّات"
+              - "مُصْفَرَّات"
+              - "مُخْضَرَّات"
+        "passif":
+          "description": "Forme IX n'a généralement pas de participe passif"
+          "note": "Les verbes de couleur F9 sont généralement intransitifs"
+      "masadir":
+        "ifilaal":
+          "masculin":
+            "singulier":
+            - "pattern": "اِفْعِلَال"
+              "exemples":
+              - "اِحْمِرَار"
+              - "اِصْفِرَار"
+              - "اِخْضِرَار"
+            "pluriel":
+            - "pattern": "اِفْعِلَالَات"
+              "exemples":
+              - "اِحْمِرَارَات"
+              - "اِصْفِرَارَات"
+              - "اِخْضِرَارَات"
+    "F10":
+      "description": "Demande/recherche : demander, chercher à obtenir - Considération : considérer comme, trouver - Transformation : devenir"
+      "assimilations":
+        "rules":
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "اِسْتَفْعَلَ"
+            "exemples":
+            - "اِسْتَكْتَبَ"
+            - "اِسْتَخْرَجَ"
+            - "اِسْتَعْمَلَ"
+          "inaccompli":
+          - "pattern": "يَسْتَفْعِلُ"
+            "exemples":
+            - "يَسْتَكْتِبُ"
+            - "يَسْتَخْرِجُ"
+            - "يَسْتَعْمِلُ"
+        "passif":
+          "accompli":
+          - "pattern": "اُسْتُفْعِلَ"
+            "exemples":
+            - "اِسْتُكْتِبَ"
+            - "اِسْتُخْرِجَ"
+            - "اِسْتُعْمِلَ"
+          "inaccompli":
+          - "pattern": "يُسْتَفْعَلُ"
+            "exemples":
+            - "يُسْتَكْتَبُ"
+            - "يُسْتَخْرَجُ"
+            - "يُسْتَعْمَلُ"
+      "participes":
+        "actif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُسْتَفْعِل"
+              "exemples":
+              - "مُسْتَخْرِج"
+              - "مُسْتَعْمِل"
+              - "مُسْتَقْبِل"
+              - "مُسْتَكْتِب"
+            "pluriel":
+            - "pattern": "مُسْتَفْعِلُونَ"
+              "exemples":
+              - "مُسْتَخْرِجُونَ"
+              - "مُسْتَكْتِبُونَ"
+              - "مُسْتَقْتِلُونَ"
+            "pluriel_genetif":
+            - "pattern": "مُسْتَفْعِلِينَ"
+              "exemples":
+              - "مُسْتَخْرِجِينَ"
+              - "مُسْتَكْتِبِينَ"
+              - "مُسْتَقْتِلِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُسْتَفْعِلَة"
+              "exemples":
+              - "مُسْتَخْرِجَة"
+              - "مُسْتَعْمِلَة"
+              - "مُسْتَقْبِلَة"
+              - "مُسْتَكْتِبَة"
+            "pluriel":
+            - "pattern": "مُسْتَفْعِلَات"
+              "exemples":
+              - "مُسْتَخْرِجَات"
+              - "مُسْتَعْمِلَات"
+              - "مُسْتَقْبِلَات"
+              - "مُسْتَكْتِبَات"
+        "passif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُسْتَفْعَل"
+              "exemples":
+              - "مُسْتَخْرَج"
+              - "مُسْتَعْمَل"
+              - "مُسْتَقْبَل"
+              - "مُسْتَكْتَب"
+            "pluriel":
+            - "pattern": "مُسْتَفْعَلُونَ"
+              "exemples":
+              - "مُسْتَخْرَجُونَ"
+              - "مُسْتَكْتَبُونَ"
+              - "مُسْتَقْتَلُونَ"
+            "pluriel_genetif":
+            - "pattern": "مُسْتَفْعَلِينَ"
+              "exemples":
+              - "مُسْتَخْرَجِينَ"
+              - "مُسْتَكْتَبِينَ"
+              - "مُسْتَقْتَلِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُسْتَفْعَلَة"
+              "exemples":
+              - "مُسْتَخْرَجَة"
+              - "مُسْتَعْمَلَة"
+              - "مُسْتَقْبَلَة"
+              - "مُسْتَكْتَبَة"
+            "pluriel":
+            - "pattern": "مُسْتَفْعَلَات"
+              "exemples":
+              - "مُسْتَخْرَجَات"
+              - "مُسْتَعْمَلَات"
+              - "مُسْتَقْبَلَات"
+              - "مُسْتَكْتَبَات"
+      "masadir":
+        "istifaal":
+          "masculin":
+            "singulier":
+            - "pattern": "اِسْتِفْعَال"
+              "exemples":
+              - "اِسْتِخْرَاج"
+              - "اِسْتِعْمَال"
+              - "اِسْتِقْبَال"
+              - "اِسْتِكْتَاب"
+            "pluriel":
+            - "pattern": "اِسْتِفْعَالَات"
+              "exemples":
+              - "اِسْتِخْرَاجَات"
+              - "اِسْتِعْمَالَات"
+              - "اِسْتِقْبَالَات"
+              - "اِسْتِكْتَابَات"
+          "feminin":
+            "singulier":
+            - "pattern": "اِسْتِفْعَالَة"
+              "exemples":
+              - "اِسْتِخْرَاجَة"
+              - "اِسْتِعْمَالَة"
+              - "اِسْتِقْبَالَة"
+              - "اِسْتِكْتَابَة"
+            "pluriel":
+            - "pattern": "اِسْتِفْعَالَات"
+              "exemples":
+              - "اِسْتِخْرَاجَات"
+              - "اِسْتِعْمَالَات"
+              - "اِسْتِقْبَالَات"
+              - "اِسْتِكْتَابَات"
+    "F11":
+      "description": "intensification extrême (surtout couleurs et états physiques 'accidentels')"
+      "assimilations":
+        "rules":
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "اِفْعَالَّ"
+            "exemples":
+            - "اِخْتَارَّ"
+            - "اِشْهَابَّ"
+            - "اِحْمَارَّ"
+          "inaccompli":
+          - "pattern": "يَفْعَالُّ"
+            "exemples":
+            - "يَخْتَارُّ"
+            - "يَشْهَابُّ"
+            - "يَحْمَارُّ"
+      "participes":
+        "actif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفْعَالّ"
+              "exemples":
+              - "مُخْتَارّ"
+              - "مُشْهَابّ"
+              - "مُحْمَارّ"
+      "masadir":
+        "ifilaal":
+          "masculin":
+            "singulier":
+            - "pattern": "اِفْعِلَال"
+              "exemples":
+              - "اِخْتِرَار"
+              - "اِشْهِبَاب"
+              - "اِحْمِرَار"
+    "F12":
+      "description": "Redoublement expressif - mouvement ondulatoire, agitation"
+      "assimilations":
+        "rules":
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "اِفْعَوْعَلَ"
+            "exemples":
+            - "اِخْضَوْضَرَ"
+            - "اِعْلَوْلَى"
+            - "اِسْوَدَّ"
+          "inaccompli":
+          - "pattern": "يَفْعَوْعِلُ"
+            "exemples":
+            - "يَخْضَوْضِرُ"
+            - "يَعْلَوْلِي"
+            - "يَسْوَدُّ"
+      "participes":
+        "actif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفْعَوْعِل"
+              "exemples":
+              - "مُخْضَوْضِر"
+              - "مُعْلَوْلِي"
+              - "مُسْوَدّ"
+      "masadir":
+        "ifawaal":
+          "masculin":
+            "singulier":
+            - "pattern": "اِفْعِوَال"
+              "exemples":
+              - "اِخْضِوَاض"
+              - "اِعْلِوَال"
+              - "اِسْوِدَاد"
+    "F13":
+      "description": "Forme avec infixe نْ - couleurs intenses, nuances"
+      "assimilations":
+        "rules":
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "اِفْعَنْلَلَ"
+            "exemples":
+            - "اِجْحَنْفَلَ"
+            - "اِقْعَنْسَسَ"
+            - "اِشْمَنْخَرَ"
+          "inaccompli":
+          - "pattern": "يَفْعَنْلِلُ"
+            "exemples":
+            - "يَجْحَنْفِلُ"
+            - "يَقْعَنْسِسُ"
+            - "يَشْمَنْخِرُ"
+      "participes":
+        "actif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفْعَنْلِل"
+              "exemples":
+              - "مُجْحَنْفِل"
+              - "مُقْعَنْسِس"
+              - "مُشْمَنْخِر"
+            "pluriel":
+              "pluriel_nominatif":
+              - "pattern": "مُفْعَنْلِلُونَ"
+                "exemples":
+                - "مُجْحَنْفِلُونَ"
+                - "مُقْعَنْسِسُونَ"
+              "pluriel_genetif":
+              - "pattern": "مُفْعَنْلِلِينَ"
+                "exemples":
+                - "مُجْحَنْفِلِينَ"
+                - "مُقْعَنْسِسِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُفْعَنْلِلَة"
+              "exemples":
+              - "مُجْحَنْفِلَة"
+              - "مُقْعَنْسِسَة"
+              - "مُشْمَنْخِرَة"
+            "pluriel":
+            - "pattern": "مُفْعَنْلِلَات"
+              "exemples":
+              - "مُجْحَنْفِلَات"
+              - "مُقْعَنْسِسَات"
+      "masadir":
+        "ifanlal":
+          "masculin":
+            "singulier":
+            - "pattern": "اِفْعَنْلَال"
+              "exemples":
+              - "اِجْحَنْفَال"
+              - "اِقْعَنْسَاس"
+              - "اِشْمَنْخَار"
+    "F14":
+      "description": "Forme avec infixe نْ et alif maqsura final - mouvement, agitation"
+      "assimilations":
+        "rules":
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "اِفْعَنْلَى"
+            "exemples":
+            - "اِحْرَنْجَمَ"
+            - "اِسْلَنْقَى"
+            - "اِقْشَنْعَرَّ"
+          "inaccompli":
+          - "pattern": "يَفْعَنْلِي"
+            "exemples":
+            - "يَحْرَنْجِمُ"
+            - "يَسْلَنْقِي"
+            - "يَقْشَنْعِرُّ"
+      "participes":
+        "actif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفْعَنْلٍ"
+              "exemples":
+              - "مُحْرَنْجِمٌ"
+              - "مُسْلَنْقٍ"
+              - "مُقْشَنْعِرٌّ"
+            "pluriel":
+              "pluriel_nominatif":
+              - "pattern": "مُفْعَنْلُونَ"
+                "exemples":
+                - "مُحْرَنْجِمُونَ"
+                - "مُسْلَنْقُونَ"
+              "pluriel_genetif":
+              - "pattern": "مُفْعَنْلِينَ"
+                "exemples":
+                - "مُحْرَنْجِمِينَ"
+                - "مُسْلَنْقِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُفْعَنْلِيَة"
+              "exemples":
+              - "مُحْرَنْجِمَة"
+              - "مُسْلَنْقِيَة"
+              - "مُقْشَنْعِرَّة"
+            "pluriel":
+            - "pattern": "مُفْعَنْلِيَات"
+              "exemples":
+              - "مُحْرَنْجِمَات"
+              - "مُسْلَنْقِيَات"
+      "masadir":
+        "ifanlay":
+          "masculin":
+            "singulier":
+            - "pattern": "اِفْعِنْلَاء"
+              "exemples":
+              - "اِحْرِنْجَام"
+              - "اِسْلِنْقَاء"
+              - "اِقْشِنْعَار"
+    "F15":
+      "description": "Forme intensive avec واو مشددة - couleurs, états physiques"
+      "assimilations":
+        "rules":
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "اِفْعَوَّلَ"
+            "exemples":
+            - "اِجْلَوَّذَ"
+            - "اِعْشَوَّشَبَ"
+            - "اِقْلَوَّلَ"
+          "inaccompli":
+          - "pattern": "يَفْعَوِّلُ"
+            "exemples":
+            - "يَجْلَوِّذُ"
+            - "يَعْشَوِّشَبُ"
+            - "يَقْلَوِّلُ"
+      "participes":
+        "actif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفْعَوِّل"
+              "exemples":
+              - "مُجْلَوِّذ"
+              - "مُعْشَوِّشَب"
+              - "مُقْلَوِّل"
+            "pluriel":
+              "pluriel_nominatif":
+              - "pattern": "مُفْعَوِّلُونَ"
+                "exemples":
+                - "مُجْلَوِّذُونَ"
+                - "مُعْشَوِّشَبُونَ"
+              "pluriel_genetif":
+              - "pattern": "مُفْعَوِّلِينَ"
+                "exemples":
+                - "مُجْلَوِّذِينَ"
+                - "مُعْشَوِّشَبِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُفْعَوِّلَة"
+              "exemples":
+              - "مُجْلَوِّذَة"
+              - "مُعْشَوِّشَبَة"
+              - "مُقْلَوِّلَة"
+            "pluriel":
+            - "pattern": "مُفْعَوِّلَات"
+              "exemples":
+              - "مُجْلَوِّذَات"
+              - "مُعْشَوِّشَبَات"
+        "passif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفْعَوَّل"
+              "exemples":
+              - "مُجْلَوَّذ"
+              - "مُعْشَوَّشَب"
+              - "مُقْلَوَّل"
+            "pluriel":
+              "pluriel_nominatif":
+              - "pattern": "مُفْعَوَّلُونَ"
+                "exemples":
+                - "مُجْلَوَّذُونَ"
+                - "مُعْشَوَّشَبُونَ"
+              "pluriel_genetif":
+              - "pattern": "مُفْعَوَّلِينَ"
+                "exemples":
+                - "مُجْلَوَّذِينَ"
+                - "مُعْشَوَّشَبِينَ"
+          "feminin":
+            "singulier":
+            - "pattern": "مُفْعَوَّلَة"
+              "exemples":
+              - "مُجْلَوَّذَة"
+              - "مُعْشَوَّشَبَة"
+              - "مُقْلَوَّلَة"
+            "pluriel":
+            - "pattern": "مُفْعَوَّلَات"
+              "exemples":
+              - "مُجْلَوَّذَات"
+              - "مُعْشَوَّشَبَات"
+      "masadir":
+        "ifawwal":
+          "masculin":
+            "singulier":
+            - "pattern": "اِفْعِوَّال"
+              "exemples":
+              - "اِجْلِوَّاذ"
+              - "اِعْشِوَّاشَب"
+              - "اِقْلِوَّال"
+  "schemas_nominaux":
+    "noms_particuliers":
+      "ifaal":
+        "masculin":
+          "singulier":
+          - "pattern": "اِفْعَال"
+            "exemples":
+            - "إِبْهَام"
+          "pluriel":
+          - "pattern": "أَفَاعِل"
+            "exemples":
+            - "أَبَاهِم"
+          - "pattern": "أَفَاعِيل"
+            "exemples":
+            - "أَبَاهِيم"
+    "noms_instruments":
+      "mifal":
+        "masculin":
+          "singulier":
+          - "pattern": "مِفْعَل"
+            "exemples":
+            - "مِبْرَد"
+            - "مِقَصّ"
+            - "مِفْتَاح"
+          "pluriel":
+          - "pattern": "مَفَاعِل"
+            "exemples":
+            - "مَبَارِد"
+            - "مَقَاصّ"
+            - "مَفَاتِيح"
+        "feminin":
+          "singulier":
+          - "pattern": "مِفْعَلَة"
+            "exemples":
+            - "مِبْرَدَة"
+            - "مِقَصَّة"
+            - "مِفْتَاحَة"
+          "pluriel":
+          - "pattern": "مَفَاعِل"
+            "exemples":
+            - "مَبَارِد"
+            - "مَقَاصّ"
+            - "مَفَاتِيح"
+      "mifaal":
+        "masculin":
+          "singulier":
+          - "pattern": "مِفْعَال"
+            "exemples":
+            - "مِفْتَاح"
+            - "مِنْشَار"
+            - "مِقْرَاض"
+          "pluriel":
+          - "pattern": "مَفَاعِيل"
+            "exemples":
+            - "مَفَاتِيح"
+            - "مَنَاشِير"
+            - "مَقَارِيض"
+        "feminin":
+          "singulier":
+          - "pattern": "مِفْعَالَة"
+            "exemples":
+            - "مِفْتَاحَة"
+            - "مِنْشَارَة"
+            - "مِقْرَاضَة"
+          "pluriel":
+          - "pattern": "مَفَاعِيل"
+            "exemples":
+            - "مَفَاتِيح"
+            - "مَنَاشِير"
+            - "مَقَارِيض"
+      "mifalah":
+        "feminin":
+          "singulier":
+          - "pattern": "مِفْعَلَة"
+            "exemples":
+            - "مِكْنَسَة"
+            - "مِلْعَقَة"
+            - "مِبْخَرَة"
+          "pluriel":
+          - "pattern": "مِفْعَلَات"
+            "exemples":
+            - "مِكْنَسَات"
+            - "مِلْعَقَات"
+            - "مِبْخَرَات"
+      "faalah":
+        "feminin":
+          "singulier":
+          - "pattern": "فَعَّالَة"
+            "exemples":
+            - "غَسَّالَة"
+            - "خَلَّاطَة"
+            - "طَبَّاخَة"
+          "pluriel":
+          - "pattern": "فَعَّالَات"
+            "exemples":
+            - "غَسَّالَات"
+            - "خَلَّاطَات"
+            - "طَبَّاخَات"
+    "noms_lieu_temps":
+      "mafal":
+        "masculin":
+          "singulier":
+          - "pattern": "مَفْعَل"
+            "exemples":
+            - "مَكْتَب"
+            - "مَلْعَب"
+            - "مَطْبَخ"
+          "pluriel":
+          - "pattern": "مَفَاعِل"
+            "exemples":
+            - "مَكَاتِب"
+            - "مَلَاعِب"
+            - "مَطَابِخ"
+        "feminin":
+          "singulier":
+          - "pattern": "مَفْعَلَة"
+            "exemples":
+            - "مَكْتَبَة"
+            - "مَدْرَسَة"
+            - "مَطْبَعَة"
+          "pluriel":
+          - "pattern": "مَفَاعِل"
+            "exemples":
+            - "مَكَاتِب"
+            - "مَدَارِس"
+            - "مَطَابِع"
+      "mafil":
+        "masculin":
+          "singulier":
+          - "pattern": "مَفْعِل"
+            "exemples":
+            - "مَجْلِس"
+            - "مَسْكَن"
+            - "مَطْعَم"
+          "pluriel":
+          - "pattern": "مَفَاعِل"
+            "exemples":
+            - "مَجَالِس"
+            - "مَسَاكِن"
+            - "مَطَاعِم"
+        "feminin":
+          "singulier":
+          - "pattern": "مَفْعِلَة"
+            "exemples":
+            - "مَجْلِسَة"
+            - "مَسْكِنَة"
+            - "مَطْعِمَة"
+          "pluriel":
+          - "pattern": "مَفَاعِل"
+            "exemples":
+            - "مَجَالِس"
+            - "مَسَاكِن"
+            - "مَطَاعِم"
+      "maful":
+        "masculin":
+          "singulier":
+          - "pattern": "مَفْعُل"
+            "exemples":
+            - "مَسْجُد"
+            - "مَخْزُن"
+            - "مَرْعُى"
+          "pluriel":
+          - "pattern": "مَفَاعِل"
+            "exemples":
+            - "مَسَاجِد"
+            - "مَخَازِن"
+            - "مَرَاعِي"
+        "feminin":
+          "singulier":
+          - "pattern": "مَفْعُلَة"
+            "exemples":
+            - "مَسْجُدَة"
+            - "مَخْزُنَة"
+            - "مَرْعُلَة"
+          "pluriel":
+          - "pattern": "مَفَاعِل"
+            "exemples":
+            - "مَسَاجِد"
+            - "مَخَازِن"
+            - "مَرَاعِي"
+      "muftal":
+        "masculin":
+          "singulier":
+          - "pattern": "مُفْتَعَل"
+            "exemples":
+            - "مُجْتَمَع"
+            - "مُلْتَقَى"
+            - "مُنْتَدَى"
+          "pluriel":
+          - "pattern": "مُفْتَعَلَات"
+            "exemples":
+            - "مُجْتَمَعَات"
+            - "مُلْتَقَيَات"
+            - "مُنْتَدَيَات"
+        "feminin":
+          "singulier":
+          - "pattern": "مُفْتَعَلَة"
+            "exemples":
+            - "مُجْتَمَعَة"
+            - "مُلْتَقَاة"
+            - "مُنْتَدَاة"
+          "pluriel":
+          - "pattern": "مُفْتَعَلَات"
+            "exemples":
+            - "مُجْتَمَعَات"
+            - "مُلْتَقَيَات"
+            - "مُنْتَدَيَات"
+    "noms_couleur_defaut_elatif":
+      "afal":
+        "masculin":
+          "singulier":
+          - "pattern": "أَفْعَل"
+            "exemples":
+            - "أَحْمَر"
+            - "أَخْضَر"
+            - "أَعْرَج"
+          "pluriel":
+          - "pattern": "فُعْل"
+            "exemples":
+            - "حُمْر"
+            - "خُضْر"
+            - "عُرْج"
+        "feminin":
+          "singulier":
+          - "pattern": "فَعْلَاء"
+            "exemples":
+            - "حَمْرَاء"
+            - "خَضْرَاء"
+            - "عَرْجَاء"
+          "pluriel":
+          - "pattern": "فُعْل"
+            "exemples":
+            - "حُمْر"
+            - "خُضْر"
+            - "عُرْج"
+      "fulaa":
+        "feminin":
+          "singulier":
+          - "pattern": "فُعْلَى"
+            "exemples":
+            - "كُبْرَى"
+            - "صُغْرَى"
+            - "عُلْيَا"
+          "pluriel":
+          - "pattern": "فُعْلَيَات"
+            "exemples":
+            - "كُبْرَيَات"
+            - "صُغْرَيَات"
+            - "عُلْيَات"
+    "noms_abondance_profession":
+      "faal":
+        "masculin":
+          "singulier":
+          - "pattern": "فَعَّال"
+            "exemples":
+            - "قَتَّال"
+            - "كَذَّاب"
+            - "غَفَّار"
+          "pluriel":
+          - "pattern": "فَعَّالُون"
+            "exemples":
+            - "قَتَّالُون"
+            - "كَذَّابُون"
+            - "غَفَّارُون"
+        "feminin":
+          "singulier":
+          - "pattern": "فَعَّالَة"
+            "exemples":
+            - "قَتَّالَة"
+            - "كَذَّابَة"
+            - "غَفَّارَة"
+          "pluriel":
+          - "pattern": "فَعَّالَات"
+            "exemples":
+            - "قَتَّالَات"
+            - "كَذَّابَات"
+            - "غَفَّارَات"
+      "mifaal":
+        "masculin":
+          "singulier":
+          - "pattern": "مِفْعَال"
+            "exemples":
+            - "مِقْدَام"
+            - "مِعْطَاء"
+            - "مِفْضَال"
+          "pluriel":
+          - "pattern": "مَفَاعِيل"
+            "exemples":
+            - "مَقَادِيم"
+            - "مَعَاطِيء"
+            - "مَفَاضِيل"
+      "faoul":
+        "masculin":
+          "singulier":
+          - "pattern": "فَعُول"
+            "exemples":
+            - "صَبُور"
+            - "شَكُور"
+            - "غَفُور"
+          "pluriel":
+          - "pattern": "فُعُل"
+            "exemples":
+            - "صُبُر"
+            - "شُكُر"
+            - "غُفُر"
+        "feminin":
+          "singulier":
+          - "pattern": "فَعُول"
+            "exemples":
+            - "صَبُور"
+            - "شَكُور"
+            - "غَفُور"
+          "pluriel":
+          - "pattern": "فُعُل"
+            "exemples":
+            - "صُبُر"
+            - "شُكُر"
+            - "غُفُر"
+      "fail":
+        "masculin":
+          "singulier":
+          - "pattern": "فَعِيل"
+            "exemples":
+            - "رَحِيم"
+            - "كَرِيم"
+            - "حَلِيم"
+          "pluriel":
+          - "pattern": "فُعَلَاء"
+            "exemples":
+            - "رُحَمَاء"
+            - "كُرَمَاء"
+            - "حُلَمَاء"
+        "feminin":
+          "singulier":
+          - "pattern": "فَعِيلَة"
+            "exemples":
+            - "رَحِيمَة"
+            - "كَرِيمَة"
+            - "حَلِيمَة"
+          "pluriel":
+          - "pattern": "فَعِيلَات"
+            "exemples":
+            - "رَحِيمَات"
+            - "كَرِيمَات"
+            - "حَلِيمَات"
+    "noms_unis_simples":
+      "faal":
+        "masculin":
+          "singulier":
+          - "pattern": "فَعْل"
+            "exemples":
+            - "بَيْت"
+            - "كَلْب"
+            - "قَلْم"
+          "pluriel":
+          - "pattern": "فُعُول"
+            "exemples":
+            - "بُيُوت"
+            - "كِلَاب"
+            - "أَقْلَام"
+        "feminin":
+          "singulier":
+          - "pattern": "فَعْلَة"
+            "exemples":
+            - "بَيْتَة"
+            - "كَلْبَة"
+            - "قَلْمَة"
+          "pluriel":
+          - "pattern": "فَعْلَات"
+            "exemples":
+            - "بَيْتَات"
+            - "كَلْبَات"
+            - "قَلْمَات"
+      "fail":
+        "masculin":
+          "singulier":
+          - "pattern": "فَعِل"
+            "exemples":
+            - "كَتِف"
+            - "فَخِذ"
+            - "كَبِد"
+          "pluriel":
+          - "pattern": "أَفْعَال"
+            "exemples":
+            - "أَكْتَاف"
+            - "أَفْخَاذ"
+            - "أَكْبَاد"
+        "feminin":
+          "singulier":
+          - "pattern": "فَعِلَة"
+            "exemples":
+            - "كَتِفَة"
+            - "فَخِذَة"
+            - "كَبِدَة"
+          "pluriel":
+          - "pattern": "فَعِلَات"
+            "exemples":
+            - "كَتِفَات"
+            - "فَخِذَات"
+            - "كَبِدَات"
+      "fuul":
+        "masculin":
+          "singulier":
+          - "pattern": "فُعْل"
+            "exemples":
+            - "كُتْب"
+            - "حُكْم"
+            - "شُغْل"
+          "pluriel":
+          - "pattern": "فُعُول"
+            "exemples":
+            - "كُتُب"
+            - "أَحْكَام"
+            - "أَشْغَال"
+        "feminin":
+          "singulier":
+          - "pattern": "فُعْلَة"
+            "exemples":
+            - "كُتْبَة"
+            - "حُكْمَة"
+            - "شُغْلَة"
+          "pluriel":
+          - "pattern": "فُعْلَات"
+            "exemples":
+            - "كُتْبَات"
+            - "حُكْمَات"
+            - "شُغْلَات"
+    "diminutifs":
+      "fuail":
+        "masculin":
+          "singulier":
+          - "pattern": "فُعَيْل"
+            "exemples":
+            - "كُتَيْب"
+            - "بُيَيْت"
+            - "رُجَيْل"
+          "pluriel":
+          - "pattern": "فُعَيْلُون"
+            "exemples":
+            - "كُتَيْبُون"
+            - "بُيَيْتُون"
+            - "رُجَيْلُون"
+        "feminin":
+          "singulier":
+          - "pattern": "فُعَيْلَة"
+            "exemples":
+            - "كُتَيْبَة"
+            - "بُيَيْتَة"
+            - "رُجَيْلَة"
+          "pluriel":
+          - "pattern": "فُعَيْلَات"
+            "exemples":
+            - "كُتَيْبَات"
+            - "بُيَيْتَات"
+            - "رُجَيْلَات"
+      "fuaiil":
+        "masculin":
+          "singulier":
+          - "pattern": "فُعَيْعِل"
+            "exemples":
+            - "دُرَيْهِم"
+            - "عُصَيْفِر"
+            - "قُنَيْدِيل"
+          "pluriel":
+          - "pattern": "فُعَيْعِلُون"
+            "exemples":
+            - "دُرَيْهِمُون"
+            - "عُصَيْفِرُون"
+            - "قُنَيْدِيلُون"
+    "noms_relatifs":
+      "falii":
+        "masculin":
+          "singulier":
+          - "pattern": "فَعَلِيّ"
+            "exemples":
+            - "عَرَبِيّ"
+            - "مِصْرِيّ"
+            - "شَامِيّ"
+          "pluriel":
+          - "pattern": "فَعَلِيُّون"
+            "exemples":
+            - "عَرَبِيُّون"
+            - "مِصْرِيُّون"
+            - "شَامِيُّون"
+        "feminin":
+          "singulier":
+          - "pattern": "فَعَلِيَّة"
+            "exemples":
+            - "عَرَبِيَّة"
+            - "مِصْرِيَّة"
+            - "شَامِيَّة"
+          "pluriel":
+          - "pattern": "فَعَلِيَّات"
+            "exemples":
+            - "عَرَبِيَّات"
+            - "مِصْرِيَّات"
+            - "شَامِيَّات"
+      "falanii":
+        "masculin":
+          "singulier":
+          - "pattern": "فَعَلَانِيّ"
+            "exemples":
+            - "رُوحَانِيّ"
+            - "جِسْمَانِيّ"
+          "pluriel":
+          - "pattern": "فَعَلَانِيُّون"
+            "exemples":
+            - "رُوحَانِيُّون"
+            - "جِسْمَانِيُّون"
+        "feminin":
+          "singulier":
+          - "pattern": "فَعَلَانِيَّة"
+            "exemples":
+            - "رُوحَانِيَّة"
+            - "جِسْمَانِيَّة"
+          "pluriel":
+          - "pattern": "فَعَلَانِيَّات"
+            "exemples":
+            - "رُوحَانِيَّات"
+            - "جِسْمَانِيَّات"
+  "schemas_avec_augmentations":
+    "description": "Schémas nominaux avec augmentations vocaliques (alif, waw, ya)"
+    "avec_alif":
+      "faaail":
+        "masculin":
+          "singulier":
+          - "pattern": "فَاعِل"
+            "exemples":
+            - "كَاتِب"
+            - "عَالِم"
+            - "تَاجِر"
+          "pluriel":
+          - "pattern": "فَاعِلُون"
+            "exemples":
+            - "كَاتِبُون"
+            - "عَالِمُون"
+            - "تَاجِرُون"
+        "feminin":
+          "singulier":
+          - "pattern": "فَاعِلَة"
+            "exemples":
+            - "كَاتِبَة"
+            - "عَالِمَة"
+            - "تَاجِرَة"
+          "pluriel":
+          - "pattern": "فَاعِلَات"
+            "exemples":
+            - "كَاتِبَات"
+            - "عَالِمَات"
+            - "تَاجِرَات"
+      "faauul":
+        "masculin":
+          "singulier":
+          - "pattern": "فَاعُول"
+            "exemples":
+            - "فَاروق"
+            - "خَاتون"
+            - "طَاغوت"
+          "pluriel":
+          - "pattern": "فَوَاعِيل"
+            "exemples":
+            - "فَوَارِيق"
+            - "خَوَاتِين"
+            - "طَوَاغِيت"
+        "feminin":
+          "singulier":
+          - "pattern": "فَاعُولَة"
+            "exemples":
+            - "فَارُوقَة"
+            - "خَاتُونَة"
+            - "طَاغُوتَة"
+          "pluriel":
+          - "pattern": "فَاعُولَات"
+            "exemples":
+            - "فَارُوقَات"
+            - "خَاتُونَات"
+            - "طَاغُوتَات"
+      "faiaal":
+        "masculin":
+          "singulier":
+          - "pattern": "فَيْعَل"
+            "exemples":
+            - "صَيْرَف"
+            - "كَيْهَل"
+            - "شَيْطَان"
+          "pluriel":
+          - "pattern": "فَيَاعِل"
+            "exemples":
+            - "صَيَارِف"
+            - "كَيَاهِل"
+            - "شَيَاطِين"
+        "feminin":
+          "singulier":
+          - "pattern": "فَيْعَلَة"
+            "exemples":
+            - "صَيْرَفَة"
+            - "كَيْهَلَة"
+            - "شَيْطَانَة"
+          "pluriel":
+          - "pattern": "فَيْعَلَات"
+            "exemples":
+            - "صَيْرَفَات"
+            - "كَيْهَلَات"
+            - "شَيْطَانَات"
+    "avec_ya":
+      "faaiil":
+        "masculin":
+          "singulier":
+          - "pattern": "فَعِيل"
+            "exemples":
+            - "كَرِيم"
+            - "رَحِيم"
+            - "جَمِيل"
+          "pluriel":
+          - "pattern": "فُعَلَاء"
+            "exemples":
+            - "كُرَمَاء"
+            - "رُحَمَاء"
+            - "جُمَلَاء"
+        "feminin":
+          "singulier":
+          - "pattern": "فَعِيلَة"
+            "exemples":
+            - "كَرِيمَة"
+            - "رَحِيمَة"
+            - "جَمِيلَة"
+          "pluriel":
+          - "pattern": "فَعِيلَات"
+            "exemples":
+            - "كَرِيمَات"
+            - "رَحِيمَات"
+            - "جَمِيلَات"
+      "fuaiil":
+        "masculin":
+          "singulier":
+          - "pattern": "فُعَيْل"
+            "exemples":
+            - "كُمَيْت"
+            - "زُهَيْر"
+            - "عُمَيْر"
+          "pluriel":
+          - "pattern": "فُعَيْلُون"
+            "exemples":
+            - "كُمَيْتُون"
+            - "زُهَيْرُون"
+            - "عُمَيْرُون"
+        "feminin":
+          "singulier":
+          - "pattern": "فُعَيْلَة"
+            "exemples":
+            - "كُمَيْتَة"
+            - "زُهَيْرَة"
+            - "عُمَيْرَة"
+          "pluriel":
+          - "pattern": "فُعَيْلَات"
+            "exemples":
+            - "كُمَيْتَات"
+            - "زُهَيْرَات"
+            - "عُمَيْرَات"
+    "avec_waw":
+      "faauul":
+        "masculin":
+          "singulier":
+          - "pattern": "فَعُول"
+            "exemples":
+            - "صَبُور"
+            - "شَكُور"
+            - "قَدُوس"
+          "pluriel":
+          - "pattern": "فُعُل"
+            "exemples":
+            - "صُبُر"
+            - "شُكُر"
+            - "قُدُس"
+        "feminin":
+          "singulier":
+          - "pattern": "فَعُول"
+            "exemples":
+            - "صَبُور"
+            - "شَكُور"
+            - "قَدُوس"
+          "pluriel":
+          - "pattern": "فُعُل"
+            "exemples":
+            - "صُبُر"
+            - "شُكُر"
+            - "قُدُس"
+      "fawal":
+        "masculin":
+          "singulier":
+          - "pattern": "فَوْعَل"
+            "exemples":
+            - "كَوْثَر"
+            - "حَوْقَل"
+          "pluriel":
+          - "pattern": "فَوَاعِل"
+            "exemples":
+            - "كَوَاثِر"
+            - "حَوَاقِل"
+        "feminin":
+          "singulier":
+          - "pattern": "فَوْعَلَة"
+            "exemples":
+            - "كَوْثَرَة"
+            - "حَوْقَلَة"
+          "pluriel":
+          - "pattern": "فَوْعَلَات"
+            "exemples":
+            - "كَوْثَرَات"
+            - "حَوْقَلَات"
+  "pluriels":
+    "desription": "Pluriels sains et brisés"
+    "pluriel_sain":
+      "masculin":
+        "faaloun":
+        - "pattern": "فَاعِلُون"
+          "cas_nominatif": "فَاعِلُونَ"
+          "cas_accusatif_genitif": "فَاعِلِينَ"
+          "exemples":
+          - "كَاتِبُونَ"
+          - "كَاتِبِينَ"
+          - "طَالِبُونَ"
+          - "طَالِبِينَ"
+          - "لَاعِبُونَ"
+          - "لَاعِبِينَ"
+        "mufilloun":
+        - "pattern": "مُفْعِلُون"
+          "cas_nominatif": "مُفْعِلُونَ"
+          "cas_accusatif_genitif": "مُفْعِلِينَ"
+          "exemples":
+          - "مُدَرِّسُونَ"
+          - "مُدَرِّسِينَ"
+          - "مُسْتَعْمِلُونَ"
+          - "مُسْتَعْمِلِينَ"
+          - "مُشَارِكُونَ"
+          - "مُشَارِكِينَ"
+      "feminin":
+        "faailaat":
+        - "pattern": "فَاعِلَات"
+          "exemples":
+          - "كَاتِبَات"
+          - "طَالِبَات"
+          - "لَاعِبَات"
+        "mufillaat":
+        - "pattern": "مُفْعِلَات"
+          "exemples":
+          - "مُدَرِّسَات"
+          - "مُسْتَعْمِلَات"
+          - "مُشَارِكَات"
+        "istifaalaat":
+        - "pattern": "اِسْتِفْعَالَات"
+          "exemples":
+          - "اِسْتِكْتَابَات"
+          - "اِسْتِعْمَالَات"
+          - "اِسْتِقْبَالَات"
+    "pluriels_brises":
+      "afaal":
+        "masculin":
+          "singulier":
+          - "pattern": "أَفْعَال"
+            "exemples":
+            - "أَقْلَام"
+            - "أَفْكَار"
+            - "أَعْمَال"
+        "feminin":
+          "singulier":
+          - "pattern": "أَفْعَال"
+            "exemples":
+            - "أَقْلَام"
+            - "أَفْكَار"
+            - "أَعْمَال"
+      "fuoul":
+        "masculin":
+          "singulier":
+          - "pattern": "فُعُول"
+            "exemples":
+            - "كُتُب"
+            - "بُيُوت"
+            - "عُقُول"
+        "feminin":
+          "singulier":
+          - "pattern": "فُعُول"
+            "exemples":
+            - "كُتُب"
+            - "بُيُوت"
+            - "عُقُول"
+      "fiaal":
+        "masculin":
+          "singulier":
+          - "pattern": "فِعَال"
+            "exemples":
+            - "رِجَال"
+            - "جِبَال"
+            - "كِلَاب"
+        "feminin":
+          "singulier":
+          - "pattern": "فِعَال"
+            "exemples":
+            - "رِجَال"
+            - "جِبَال"
+            - "كِلَاب"
+      "fuul":
+        "masculin":
+          "singulier":
+          - "pattern": "فُعُل"
+            "exemples":
+            - "كُتُب"
+            - "مُدُن"
+            - "سُرُر"
+        "feminin":
+          "singulier":
+          - "pattern": "فُعُل"
+            "exemples":
+            - "كُتُب"
+            - "مُدُن"
+            - "سُرُر"
+      "aful":
+        "masculin":
+          "singulier":
+          - "pattern": "أَفْعُل"
+            "exemples":
+            - "أَنْهُر"
+            - "أَشْهُر"
+            - "أَكْبُر"
+        "feminin":
+          "singulier":
+          - "pattern": "أَفْعُل"
+            "exemples":
+            - "أَنْهُر"
+            - "أَشْهُر"
+            - "أَكْبُر"
+      "fawaail":
+        "masculin":
+          "singulier":
+          - "pattern": "فَوَاعِل"
+            "exemples":
+            - "كَوَاتِب"
+            - "فَوَاصِل"
+            - "شَوَارِع"
+        "feminin":
+          "singulier":
+          - "pattern": "فَوَاعِل"
+            "exemples":
+            - "كَوَاتِب"
+            - "فَوَاصِل"
+            - "شَوَارِع"
+      "mafaail":
+        "masculin":
+          "singulier":
+          - "pattern": "مَفَاعِل"
+            "exemples":
+            - "مَكَاتِب"
+            - "مَصَانِع"
+            - "مَدَارِس"
+        "feminin":
+          "singulier":
+          - "pattern": "مَفَاعِل"
+            "exemples":
+            - "مَكَاتِب"
+            - "مَصَانِع"
+            - "مَدَارِس"
+      "faaiil":
+        "masculin":
+          "singulier":
+          - "pattern": "فَعَائِل"
+            "exemples":
+            - "رَسَائِل"
+            - "وَسَائِل"
+            - "فَضَائِل"
+        "feminin":
+          "singulier":
+          - "pattern": "فَعَائِل"
+            "exemples":
+            - "رَسَائِل"
+            - "وَسَائِل"
+            - "فَضَائِل"
+  "formes_verbales_quadriliteres":
+    "description": "Formes verbales quadrilitères complètes"
+    "F1_quad":
+      "description": "Forme de base quadrilitère"
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "فَعْلَلَ"
+            "exemples":
+            - "دَحْرَجَ"
+            - "بَعْثَرَ"
+            - "تَرْجَمَ"
+          "inaccompli":
+          - "pattern": "يُفَعْلِلُ"
+            "exemples":
+            - "يُدَحْرِجُ"
+            - "يُبَعْثِرُ"
+            - "يُتَرْجِمُ"
+        "passif":
+          "accompli":
+          - "pattern": "فُعْلِلَ"
+            "exemples":
+            - "دُحْرِجَ"
+            - "بُعْثِرَ"
+            - "تُرْجِمَ"
+          "inaccompli":
+          - "pattern": "يُفَعْلَلُ"
+            "exemples":
+            - "يُدَحْرَجُ"
+            - "يُبَعْثَرُ"
+            - "يُتَرْجَمُ"
+      "participes":
+        "actif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفَعْلِل"
+              "exemples":
+              - "مُدَحْرِج"
+              - "مُبَعْثِر"
+              - "مُتَرْجِم"
+        "passif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفَعْلَل"
+              "exemples":
+              - "مُدَحْرَج"
+              - "مُبَعْثَر"
+              - "مُتَرْجَم"
+      "masadir":
+        "falalah":
+          "feminin":
+            "singulier":
+            - "pattern": "فَعْلَلَة"
+              "exemples":
+              - "دَحْرَجَة"
+              - "بَعْثَرَة"
+              - "تَرْجَمَة"
+    "F2_quad":
+      "description": "Forme réfléchie"
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "تَفَعْلَلَ"
+            "exemples":
+            - "تَدَحْرَجَ"
+            - "تَبَعْثَرَ"
+            - "تَزَلْزَلَ"
+          "inaccompli":
+          - "pattern": "يَتَفَعْلَلُ"
+            "exemples":
+            - "يَتَدَحْرَجُ"
+            - "يَتَبَعْثَرُ"
+            - "يَتَزَلْزَلُ"
+        "passif":
+          "accompli":
+          - "pattern": "تُفُعْلِلَ"
+            "exemples":
+            - "تُدُحْرِجَ"
+            - "تُبُعْثِرَ"
+            - "تُزُلْزِلَ"
+          "inaccompli":
+          - "pattern": "يُتَفَعْلَلُ"
+            "exemples":
+            - "يُتَدَحْرَجُ"
+            - "يُتَبَعْثَرُ"
+            - "يُتَزَلْزَلُ"
+      "participes":
+        "actifs":
+          "mufaalil":
+            "masculin":
+              "singulier":
+              - "pattern": "مُفَعْلِل"
+                "exemples":
+                - "مُدَحْرِج"
+                - "مُبَعْثِر"
+                - "مُتَرْجِم"
+              "pluriel":
+              - "pattern": "مُفَعْلِلُون"
+                "exemples":
+                - "مُدَحْرِجُون"
+                - "مُبَعْثِرُون"
+                - "مُتَرْجِمُون"
+            "feminin":
+              "singulier":
+              - "pattern": "مُفَعْلِلَة"
+                "exemples":
+                - "مُدَحْرِجَة"
+                - "مُبَعْثِرَة"
+                - "مُتَرْجِمَة"
+              "pluriel":
+              - "pattern": "مُفَعْلِلَات"
+                "exemples":
+                - "مُدَحْرِجَات"
+                - "مُبَعْثِرَات"
+                - "مُتَرْجِمَات"
+        "passifs":
+          "mutafaalal":
+            "masculin":
+              "singulier":
+              - "pattern": "مُتَفَعْلَل"
+                "exemples":
+                - "مُتَدَحْرَج"
+                - "مُتَبَعْثَر"
+                - "مُتَزَلْزَل"
+              "pluriel":
+              - "pattern": "مُتَفَعْلَلُون"
+                "exemples":
+                - "مُتَدَحْرَجُون"
+                - "مُتَبَعْثَرُون"
+                - "مُتَزَلْزَلُون"
+            "feminin":
+              "singulier":
+              - "pattern": "مُتَفَعْلَلَة"
+                "exemples":
+                - "مُتَدَحْرَجَة"
+                - "مُتَبَعْثِرَة"
+                - "مُتَزَلْزَلَة"
+              "pluriel":
+              - "pattern": "مُتَفَعْلَلَات"
+                "exemples":
+                - "مُتَدَحْرَجَات"
+                - "مُتَبَعْثَرَات"
+                - "مُتَزَلْزَلَات"
+      "masadir":
+        "tafaalul":
+          "masculin":
+            "singulier":
+            - "pattern": "تَفَعْلُل"
+              "exemples":
+              - "تَدَحْرُج"
+              - "تَبَعْثُر"
+              - "تَزَلْزُل"
+            "pluriel":
+            - "pattern": "تَفَعْلُلَات"
+              "exemples":
+              - "تَدَحْرُجَات"
+              - "تَبَعْثُرَات"
+              - "تَزَلْزُلَات"
+          "feminin":
+            "singulier":
+            - "pattern": "تَفَعْلُلَة"
+              "exemples":
+              - "تَدَحْرُجَة"
+              - "تَبَعْثُرَة"
+              - "تَزَلْزُلَة"
+            "pluriel":
+            - "pattern": "تَفَعْلُلَات"
+              "exemples":
+              - "تَدَحْرُجَات"
+              - "تَبَعْثُرَات"
+              - "تَزَلْزُلَات"
+    "F3_quad":
+      "description": "Forme intensive"
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "اِفْعَنْلَلَ"
+            "exemples":
+            - "اطْمَأَنَّ"
+            - "إقْشَعَرَّ"
+            - "إحْرَنْجَمَ"
+          "inaccompli":
+          - "pattern": "يَفْعَنْلِلُ"
+            "exemples":
+            - "يَطْمَئِنُّ"
+            - "يَقْشَعِرُّ"
+            - "يَحْرَنْجِمُ"
+      "participes":
+        "actif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفْعَنْلِل"
+              "exemples":
+              - "مُطْمَئِنّ"
+              - "مُقْشَعِرّ"
+              - "مُحْرَنْجِم"
+            "pluriel":
+            - "pattern": "مُفْعَنْلِلُون"
+              "exemples":
+              - "مُطْمَئِنُّون"
+              - "مُقْشَعِرُّون"
+              - "مُحْرَنْجِمُون"
+          "feminin":
+            "singulier":
+            - "pattern": "مُفْعَنْلِلَة"
+              "exemples":
+              - "مُطْمَئِنَّة"
+              - "مُقْشَعِرَّة"
+              - "مُحْرَنْجِمَة"
+            "pluriel":
+            - "pattern": "مُفْعَنْلِلَات"
+              "exemples":
+              - "مُطْمَئِنَّات"
+              - "مُقْشَعِرَّات"
+              - "مُحْرَنْجِمَات"
+      "masadir":
+        "ifilaal":
+          "masculin":
+            "singulier":
+            - "pattern": "اِفْعِلَال"
+              "exemples":
+              - "اطْمِئْنَان"
+              - "اشْمِئْزَاز"
+              - "اقْشِعْرَار"
+            "pluriel":
+            - "pattern": "اِفْعِلَالَات"
+              "exemples":
+              - "اطْمِئْنَانَات"
+              - "اشْمِئْزَازَات"
+              - "اقْشِعْرَارَات"
+          "feminin":
+            "singulier":
+            - "pattern": "اِفْعِلَالَة"
+              "exemples":
+              - "اطْمِئْنَانَة"
+              - "اشْمِئْزَازَة"
+              - "اقْشِعْرَارَة"
+            "pluriel":
+            - "pattern": "اِفْعِلَالَات"
+              "exemples":
+              - "اطْمِئْنَانَات"
+              - "اشْمِئْزَازَات"
+              - "اقْشِعْرَارَات"
+    "F4_quad":
+      "description": "Forme causative"
+      "verbes":
+        "actif":
+          "accompli":
+          - "pattern": "افْعَلَلَّ"
+            "exemples":
+            - "اطْمَأَنَّ"
+            - "إشْمَأَزَّ"
+            - "إقْشَعَرَّ"
+          "inaccompli":
+          - "pattern": "يَفْعَلِلُّ"
+            "exemples":
+            - "يَطْمَئِنُّ"
+            - "يَشْمَئِزُّ"
+            - "يَقْشَعِرُّ"
+      "participes":
+        "actif":
+          "masculin":
+            "singulier":
+            - "pattern": "مُفْعَلِلّ"
+              "exemples":
+              - "مُطْمَئِنّ"
+              - "مُشْمَئِزّ"
+              - "مُقْشَعِرّ"
+            "pluriel":
+            - "pattern": "مُفْعَلِلُّون"
+              "exemples":
+              - "مُطْمَئِنُّون"
+              - "مُشْمَئِزُّون"
+              - "مُقْشَعِرُّون"
+          "feminin":
+            "singulier":
+            - "pattern": "مُفْعَلِلَّة"
+              "exemples":
+              - "مُطْمَئِنَّة"
+              - "مُشْمَئِزَّة"
+              - "مُقْشَعِرَّة"
+            "pluriel":
+            - "pattern": "مُفْعَلِلَّات"
+              "exemples":
+              - "مُطْمَئِنَّات"
+              - "مُشْمَئِزَّات"
+              - "مُقْشَعِرَّات"
+      "masadir":
+        "ifinlaal":
+          "masculin":
+            "singulier":
+            - "pattern": "افْعِنْلَال"
+              "exemples":
+              - "اطْمِئْنَان"
+              - "اقْشِعْرَار"
+              - "احْرِنْجَام"
+            "pluriel":
+            - "pattern": "افْعِنْلَالَات"
+              "exemples":
+              - "اطْمِئْنَانَات"
+              - "اقْشِعْرَارَات"
+              - "احْرِنْجَامَات"
+          "feminin":
+            "singulier":
+            - "pattern": "افْعِنْلَالَة"
+              "exemples":
+              - "اطْمِئْنَانَة"
+              - "اقْشِعْرَارَة"
+              - "احْرِنْجَامَة"
+            "pluriel":
+            - "pattern": "افْعِنْلَالَات"
+              "exemples":
+              - "اطْمِئْنَانَات"
+              - "اقْشِعْرَارَات"
+              - "احْرِنْجَامَات"
+    "noms_quadrilitteres":
+      "falal":
+        "masculin":
+          "singulier":
+          - "pattern": "فَعْلَل"
+            "exemples":
+            - "جَعْفَر"
+            - "قَرْدَح"
+            - "بَرْهَن"
+          "pluriel":
+          - "pattern": "فَعَالِل"
+            "exemples":
+            - "جَعَافِر"
+            - "قَرَادِح"
+            - "بَرَاهِن"
+        "feminin":
+          "singulier":
+          - "pattern": "فَعْلَلَة"
+            "exemples":
+            - "جَعْفَرَة"
+            - "قَرْدَحَة"
+            - "بَرْهَنَة"
+          "pluriel":
+          - "pattern": "فَعْلَلَات"
+            "exemples":
+            - "جَعْفَرَات"
+            - "قَرْدَحَات"
+            - "بَرْهَنَات"
+      "filil":
+        "masculin":
+          "singulier":
+          - "pattern": "فِعْلِل"
+            "exemples":
+            - "زِلْزِل"
+            - "قِرْطِم"
+            - "خِنْدِق"
+          "pluriel":
+          - "pattern": "فَعَالِل"
+            "exemples":
+            - "زَلَازِل"
+            - "قَرَاطِم"
+            - "خَنَادِق"
+        "feminin":
+          "singulier":
+          - "pattern": "فِعْلِلَة"
+            "exemples":
+            - "زِلْزِلَة"
+            - "قِرْطِمَة"
+            - "خِنْدِقَة"
+          "pluriel":
+          - "pattern": "فِعْلِلَات"
+            "exemples":
+            - "زِلْزِلَات"
+            - "قِرْطِمَات"
+            - "خِنْدِقَات"
+      "fulul":
+        "masculin":
+          "singulier":
+          - "pattern": "فُعْلُل"
+            "exemples":
+            - "بُرْعُم"
+            - "قُرْقُم"
+            - "سُلْسُل"
+          "pluriel":
+          - "pattern": "فَعَالِل"
+            "exemples":
+            - "بَرَاعِم"
+            - "قَرَاقِم"
+            - "سَلَاسِل"
+        "feminin":
+          "singulier":
+          - "pattern": "فُعْلُلَة"
+            "exemples":
+            - "بُرْعُمَة"
+            - "قُرْقُمَة"
+            - "سُلْسُلَة"
+          "pluriel":
+          - "pattern": "فُعْلُلَات"
+            "exemples":
+            - "بُرْعُمَات"
+            - "قُرْقُمَات"
+            - "سُلْسُلَات"
+"rules":
+  "assimilation_rules":
+  - "id": "A-001"
+    "code": "A-001"
+    "title": "Dans le masdar F4, le و radical (avec sukun) devient un ي au contact du kasra du hamza précédent"
+    "condition":
+      "masdar_scheme": "إِفْعَال"
+      "radical_position": "C1"
+      "radical_type": "و"
+    "categories":
+    - "masdar"
+    "transformation": "Le و+sukun radical dans le masdar devient un ي au contact du kasra: إِوْC2C3 → إِيC2C3"
+    "exemples":
+    - "input": "وَصَلَ"
+      "output": "إِيصَال"
+      "note": "(et non إِوْصَال)"
+    "apply_stage": "pre"
+    "target": "transliteration"
+  - "id": "A-002"
+    "code": "A-002"
+    "title": "Assimilation totale du ت de construction par les emphatiques"
+    "note": "cas du ط"
+    "condition":
+      "prefix_has_t": true
+      "radical_position": "C1"
+      "radical_type": "emphatique"
+    "categories":
+    - "verbe"
+    - "masdar"
+    "transformation": "C1 emphatique ط + t de construction → assimilation (fusion avec l'emphatique de C1)"
+    "exemples":
+    - "input": "طلعَ"
+      "output": "اِطَّلَعَ"
+      "note": "assimilation emphatique (ط)"
+    - "input": "طلعَ"
+      "output": "اِطِّلَاع"
+      "note": "exemple masdar"
+    "apply_stage": "pre"
+    "target": "transliteration"
+  - "id": "A-003"
+    "code": "A-003"
+    "title": "Assimilation partielle du ت de construction par les emphatiques (cas du ص et ض)"
+    "condition":
+      "prefix_has_t": true
+      "radical_position": "C1"
+      "radical_type": "emphatique"
+    "categories":
+    - "verbe"
+    - "masdar"
+    "transformation": "C1 emphatique ص|ض + t de construction → assimilation (transformation du ت en ط)"
+    "exemples":
+    - "input": "صدمَ"
+      "output": "اِصْطَدَمَ"
+    - "input": "ضدمَ"
+      "output": "اِضْطَدَمَ"
+    "apply_stage": "pre"
+    "target": "transliteration"
+  - "id": "A-004"
+    "code": "A-004"
+    "title": "Assimilation totale du ت de construction par les dentales sonores (cas du د)"
+    "condition":
+      "prefix_has_t": true
+      "radical_position": "C1"
+      "radical_type": "د"
+    "categories":
+    - "verbe"
+    - "masdar"
+    "transformation": "Le ت de construction → assimilation (fusion avec la dentale sonore de R1)"
+    "exemples":
+    - "input": "دعمَ"
+      "output": "اِدَّعَمَ"
+    "apply_stage": "pre"
+    "target": "transliteration"
+  - "id": "A-005"
+    "code": "A-005"
+    "title": "Sonorisation du ت de construction par les dentales sonores (cas du ز)"
+    "condition":
+      "prefix_has_t": true
+      "radical_position": "C1"
+      "radical_type": "ز"
+    "categories":
+    - "verbe"
+    - "masdar"
+    "transformation": "Le ت de construction → sonorisation (ت devient د)"
+    "exemples":
+    - "input": "زهرَ"
+      "output": "اِزْدَهَرَ"
+    "apply_stage": "pre"
+    "target": "transliteration"
+  - "id": "A-006"
+    "code": "A-006"
+    "title": "Assimilation flottante du ت de construction par les dentales sonores (cas du ذ)"
+    "condition":
+      "prefix_has_t": true
+      "radical_position": "C1"
+      "radical_type": "ذ"
+    "categories":
+    - "verbe"
+    - "masdar"
+    "transformation": "Le ت du préfixe devient en général د (mais peut devenir ذ) avec shadda sur la radicale suivante. Nous utiliserons la première règle."
+    "exemples":
+    - "input": "ذَخَرَ"
+      "output": "اِدَّخَرَ"
+    - "input": "ذخرَ"
+      "output": "اِذَّخَرَ"
+      "note": "rare"
+    "apply_stage": "pre"
+    "target": "transliteration"
+  - "id": "A-007"
+    "code": "A-007"
+    "title": "Assimilation totale du ت de construction par le ت de C1"
+    "condition":
+      "prefix_has_t": true
+      "radical_position": "C1"
+      "radical_type": "ت"
+    "categories":
+    - "verbe"
+    - "masdar"
+    "transformation": "Le ت de construction fusionne avec le ت radical (créant un shadda sur le ت)"
+    "exemples":
+    - "input": "تبعَ"
+      "output": "اِتَّبَعَ"
+    "apply_stage": "pre"
+    "target": "transliteration"
+  - "id": "A-008"
+    "code": "A-008"
+    "title": "Assimilation totale du و de C1 par le ت de construction"
+    "condition":
+      "prefix_has_t": true
+      "radical_position": "C1"
+      "radical_type": "و"
+    "categories":
+    - "verbe"
+    - "masdar"
+    "transformation": "Le ت de construction assimile la voyelle longue radicale qui le précède (créant un shadda sur le ت)"
+    "exemples":
+    - "input": "وصلَ"
+      "output": "اِتَّصَلَ"
+    "apply_stage": "pre"
+    "target": "transliteration"
+  - "id": "A-009"
+    "code": "A-009"
+    "title": "Assimilation totale du ء de C1 par le ت de construction"
+    "condition":
+      "prefix_has_t": true
+      "radical_position": "C1"
+      "radical_type": "ء"
+    "categories":
+    - "verbe"
+    - "masdar"
+    "transformation": "Le ت de construction assimile la hamza radicale qui le précède (créant un shadda sur le ت)"
+    "exemples":
+    - "input": "أخذَ"
+      "output": "اِتَّخَذَ"
+    "apply_stage": "pre"
+    "target": "transliteration"
+  - "id": "A-010"
+    "code": "A-010"
+    "title": "Assimilation du ن de construction par les lettres solaires"
+    "condition":
+      "prefix_has_n": true
+      "radical_position": "C1"
+      "radical_type": "sun_letter"
+    "categories":
+    - "verbe"
+    - "masdar"
+    "transformation": "Le ن du préfixe s'assimile à la lettre solaire (ex. : in- + t → it- avec shadda)."
+    "exemples":
+    - "input": "اندرج"
+      "output": "ادّرج"
+      "note": "Assimilation du ن à د (solaire), shadda sur د"
+    "apply_stage": "pre"
+    "target": "transliteration"
+  "core_normalisation_rules":
+  - "id": "CN-001"
+    "code": "N-001"
+    "title": "Retirer taʾ marbûṭa finale"
+    "note": "Retirer U+0629 (ة) en fin de mot et enregistrer suffixe : n'altère pas l'orthographe arabe"
+    "condition":
+      "radical_position": "suffix"
+      "final_char": "ة"
+    "apply_stage": "pre"
+    "reversible": true
+    "transformation": "In transliteration: if final_char == 'ة' -> remove and record suffix='ta_marbuta'"
+    "exemples":
+    - "input_arabic": "مدرسة"
+      "input_translit": "madrasaẗ"
+      "output_translit": "madras"
+    "target": "transliteration"
+  - "id": "CN-002"
+    "code": "N-002"
+    "title": "Supprimer suffixes -ون / -ين"
+    "note": "Retirer terminaisons de pluriel/cas quand détectées — n'altère PAS la forme arabe; la suppression s'applique à la translittération et l'information de suffixe est enregistrée."
+    "condition":
+      "final_seq":
+      - "ون"
+      - "ين"
+    "apply_stage": "pre"
+    "reversible": true
+    "target": "transliteration"
+    "transformation": "In transliteration: remove final_seq (e.g. -ūna/-īna) and record suffix."
+    "exemples":
+    - "input_arabic": "مُدَرِّسُونَ"
+      "output_translit": "mudarris"
+  - "id": "CN-003"
+    "code": "N-003"
+    "title": "Supprimer marque de féminin pluriel -ات"
+    "note": "Retirer terminaisons de pluriel/cas quand détectées — n'altère PAS la forme arabe; la suppression s'applique à la translittération et l'information de suffixe est enregistrée"
+    "condition":
+      "suffix_regex": "(?:ات)$"
+    "apply_stage": "pre"
+    "reversible": true
+    "target": "transliteration"
+    "transformation": "In transliteration: strip adjective suffix (e.g. -āẗ) and record."
+    "exemples":
+    - "input_arabic": "كاتبتن"
+      "output_translit": "kātib"
+  - "id": "CN-004"
+    "code": "N-004"
+    "title": "Supprimer marque adjectivale -يّ / -يّة"
+    "note": "Gérer formes adjectivales en -يّ / -يّة — opération sur la translittération uniquement; ne pas altérer l'arabe."
+    "condition":
+      "suffix_regex": "(?:يّ|يَّة)$"
+    "apply_stage": "pre"
+    "reversible": true
+    "target": "transliteration"
+    "transformation": "In transliteration: strip adjective suffix (e.g. -ī/ -iyya) and record."
+    "exemples":
+    - "input_arabic": "عَرَبِيّ"
+      "output_translit": "ʿarab"
+  - "id": "CN-005"
+    "code": "N-005"
+    "title": "Supprimer tanween finaux ـٍ / ـاً — opération sur la translittération uniquement; ne pas altérer l'arabe."
+    "condition":
+      "suffix_regex": "(?:ـٍ|ـاً)$"
+    "apply_stage": "pre"
+    "reversible": true
+    "target": "transliteration"
+    "transformation": "In transliteration: erase final tanween (e.g. -in/ -an) and record."
+    "exemples":
+    - "input_arabic": "كِتَاباً"
+      "output_translit": "kitāb"
+  "additional_normalisation_rules":
+  - "id": "AN-001"
+    "code": "N-001"
+    "title": "Traiter shadda"
+    "note": "Traitement du shadda : n'altère pas l'orthographe arabe; duplication effectuée dans la translittération"
+    "condition": {}
+    "apply_stage": "pre"
+    "reversible": true
+    "target": "transliteration"
+    "transformation": "In transliteration: duplicate the consonant corresponding to the shadda (shadda → consonant doubled)."
+    "exemples":
+    - "input_arabic": "كَتَّبَ"
+      "output_translit": "kattaba"
+  - "id": "AN-002"
+    "code": "N-002"
+    "title": "Traiter madda / alif longue"
+    "note": "Traitement de la madda : n'altère pas l'arabe ; la transformation concerne uniquement la translittération (madda → hamza+alif, rendu ’ā)."
+    "condition": {}
+    "apply_stage": "pre"
+    "reversible": false
+    "target": "transliteration"
+    "transformation": "In transliteration: represent madda (U+0653 / 'آ') as hamza+alif sequence, rendered 'ā."
+    "exemples":
+    - "input_arabic": "آبَ"
+      "output_translit": "'āba"
+  - "id": "AN-003"
+    "code": "N-003"
+    "title": "Alif maqṣūra (ى) — variantes"
+    "note": "Ne doit affecter QUE la translittération. Produire variantes translitérables (y / w) et marquer l'ambiguïté. Prévoir UI pour choix manuel (w vs y)."
+    "condition":
+      "final_char": "ى"
+    "apply_stage": "pre"
+    "reversible": true
+    "target": "transliteration"
+    "transformation": "In transliteration: if final_char == 'ى' -> produce transliteration variants (..y, ..w). Record ambiguity flag for manual review/UI."
+    "ui_suggestion": "present_choice(w|y)"
+    "exemples":
+    - "input_arabic": "مَفْعَى"
+      "output_translit":
+      - "maf'aya (..y)"
+      - "maf'awa (..w)"
+  - "id": "AN-004"
+    "code": "N-004"
+    "title": "Extraire squelette consonantique"
+    "note": "Supprimer voyelles courtes (harakat) et signes tashkil pour obtenir squelette — opération sur la translittération uniquement"
+    "condition": {}
+    "apply_stage": "pre"
+    "reversible": false
+    "target": "transliteration"
+    "transformation": "In transliteration: strip short vowels (fatha/damma/kasra) and tashkil (sukoon, etc.) to derive the consonant skeleton; PRESERVE strong hamza."
+    "exemples":
+    - "input_arabic": "أَبَن"
+      "output_translit": "'bn"
+  - "id": "AN-005"
+    "code": "N-005"
+    "title": "Normalisation des variantes de la hamza"
+    "condition":
+      "word_contains_hamza_variants": true
+    "apply_stage": "pre"
+    "reversible": false
+    "target": "transliteration"
+    "transformation": "Remplacer toutes variantes de la hamza (أ إ آ ؤ ئ) par ʾ."
+    "exemples":
+    - "input_arabic": "أب"
+      "output_translit": "ʾb"
+    - "input_arabic": "إنسان"
+      "output_translit": "ʾinsān"
+    - "input_arabic": "آدم"
+      "output_translit": "ʾādam"

@@ -1,0 +1,22 @@
+# Fichiers Aider
+.aider*
+
+# Fichiers système
+.DS_Store
+
+# Extensions VS Code
+.claude/
+.continue/
+.vscode/
+
+# Fichiers d'environnement
+.envrc
+
+# Fichiers générés
+docs/[0-9]*
+pictures/
+*.odt
+
+# Fichiers Python
+__pycache__/
+*.pyc

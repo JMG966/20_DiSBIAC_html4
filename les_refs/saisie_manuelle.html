@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Saisie manuelle — DiSBIAC pipeline (04_02d_residuel)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Segoe UI',Arial,sans-serif;font-size:16px;background:#f4f4f8;color:#222}
+
+/* ── Topbar ── */
+#topbar{background:#3a4a8a;color:#fff;padding:8px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#topbar h1{font-size:1.1em;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+#topbar-file{font-size:.88em;color:#b0c0ff;font-style:italic}
+#btn-open-csv{
+  padding:5px 16px;border:1.5px solid #8898ff;border-radius:5px;
+  background:transparent;color:#e0e8ff;font-size:.92em;font-family:inherit;
+  font-weight:600;cursor:pointer;white-space:nowrap;transition:background .12s
+}
+#btn-open-csv:hover{background:#2a3a6a}
+#btn-save-file{
+  padding:5px 16px;border:1.5px solid #4aaa6a;border-radius:5px;
+  background:transparent;color:#b0ffcc;font-size:.92em;font-family:inherit;
+  font-weight:600;cursor:pointer;white-space:nowrap;transition:background .12s
+}
+#btn-save-file:hover{background:#1a4a2a}
+#btn-save-file:disabled{opacity:.45;cursor:default}
+#open-error{font-size:.82em;color:#ffaaaa}
+#progress-wrap{display:flex;align-items:center;gap:10px;margin-left:auto}
+#progress-bar{width:240px;height:12px;background:#ffffff30;border-radius:6px;overflow:hidden}
+#progress-fill{height:100%;background:#6aff8a;border-radius:6px;transition:width .3s}
+#progress-label{font-size:.92em;white-space:nowrap}
+
+/* ── App layout ── */
+#app{display:grid;grid-template-rows:auto 1fr;height:100vh}
+#main{display:grid;grid-template-columns:540px 1fr;overflow:hidden}
+
+/* ── Left panel ── */
+#panel-list{overflow-y:auto;border-right:2px solid #c8cce8;background:#fff}
+#filter-bar{position:sticky;top:0;background:#eef0fa;padding:8px 10px;border-bottom:1px solid #d0d4ee;display:flex;gap:8px;flex-wrap:wrap;z-index:10}
+#filter-bar select,#filter-bar input{padding:6px 9px;border:1px solid #b8c0e0;border-radius:4px;font-size:.9em;font-family:inherit;background:#fff}
+#filter-bar input{flex:1;min-width:120px}
+#list-table{width:100%;border-collapse:collapse}
+#list-table th{position:sticky;top:50px;background:#e4e8f8;padding:7px 11px;font-size:.85em;text-align:left;border-bottom:1px solid #c8cce8;z-index:9}
+#list-table td{padding:7px 11px;border-bottom:1px solid #eef0fa;vertical-align:middle;cursor:pointer}
+#list-table tr:hover td{background:#f0f2fc}
+#list-table tr.selected td{background:#dce4fc;border-left:4px solid #4060cc}
+#list-table tr.done td{opacity:.6}
+#list-table tr.group-checked td{background:#fffbe6}
+#list-table tr.group-checked.selected td{background:#dce4fc}
+.td-check{width:28px;text-align:center;padding:3px 4px !important;cursor:default}
+.td-check input[type=checkbox]{cursor:pointer;width:15px;height:15px;accent-color:#4060cc;vertical-align:middle}
+.btn-grp-clear{background:#fff;color:#888;border:1px solid #ccc;padding:4px 12px;border-radius:4px;cursor:pointer;font-size:.9em;font-family:inherit}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;flex-shrink:0;vertical-align:middle}
+.dot-todo{background:#ccc}.dot-wip{background:#f5a623}.dot-done{background:#27ae60}
+.ar{font-family:'Traditional Arabic','Scheherazade New',serif;font-size:1.5em;direction:rtl}
+.type-badge{font-size:.75em;padding:2px 8px;border-radius:10px;white-space:nowrap;vertical-align:middle}
+.b1{background:#ffe0e0;color:#800020}.b2{background:#fde8c8;color:#a05000}
+.b3{background:#d0eaff;color:#0040a0}.b4{background:#e8d8f8;color:#500080}
+.b5{background:#d8f0e8;color:#005030}.b6{background:#f0e8d8;color:#604010}
+.conf-certain{color:#1a7a1a;font-weight:600}.conf-probable{color:#c07020}.conf-incertain{color:#cc2020}
+#list-empty{padding:40px;text-align:center;color:#aaa;font-size:.95em}
+
+/* ── Right panel ── */
+#panel-form{overflow-y:auto;padding:20px 28px;background:#fafafa}
+#form-empty{color:#888;font-size:1.05em;text-align:center;margin-top:100px}
+#form-body{display:none}
+#panel-form>*{max-width:800px}
+#mot-header{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;padding-bottom:14px;border-bottom:2px solid #d0d4ee}
+#mot-ar-big{font-family:'Traditional Arabic','Scheherazade New',serif;font-size:3.6em;direction:rtl;color:#1a1a6c}
+#mot-translit{font-size:1.45em;color:#444;font-style:italic}
+#mot-id{font-size:.88em;color:#888;margin-left:auto}
+#meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.meta-chip{padding:4px 14px;border-radius:14px;font-size:.85em;border:1px solid #ccd}
+#chip-type{background:#fde8c8;border-color:#e0a060}.chip-class{background:#eef0ff;border-color:#b0b8ee}
+#lex-box{background:#fff;border:1px solid #d4d6e8;border-radius:6px;padding:14px 18px;margin-bottom:18px;font-size:.95em;line-height:1.85;max-height:210px;overflow-y:auto;color:#333}
+#prop-box{background:#f0f8f0;border:1px solid #b0d8b0;border-radius:6px;padding:11px 16px;margin-bottom:18px;display:flex;flex-direction:column;gap:6px}
+#prop-box label{font-size:.82em;color:#555;text-transform:uppercase;letter-spacing:.05em}
+#prop-value{font-size:1.25em;font-weight:600;font-family:'Courier New',monospace}
+#prop-hint{font-size:.88em}
+.field-group{margin-bottom:16px}
+.field-group label{display:block;font-size:.84em;color:#555;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.field-group input[type=text]{width:100%;padding:10px 13px;border:2px solid #c8cce8;border-radius:5px;font-size:1.1em;font-family:'Courier New',monospace;background:#fff;transition:border-color .15s}
+.field-group input[type=text]:focus{outline:none;border-color:#6878cc}
+.field-group select{width:100%;padding:10px 11px;border:2px solid #c8cce8;border-radius:5px;font-size:.98em;font-family:inherit;background:#fff}
+.field-group textarea{width:100%;padding:10px 13px;border:2px solid #c8cce8;border-radius:5px;font-size:.95em;font-family:inherit;resize:vertical;min-height:68px}
+#vkbd-section{margin-bottom:18px}
+#vkbd-section label{display:block;font-size:.84em;color:#555;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+#vkbd{display:flex;flex-wrap:wrap;gap:6px}
+.vk{padding:7px 13px;border:1px solid #b8c0e0;border-radius:5px;background:#fff;cursor:pointer;font-size:1em;font-family:'Courier New',monospace;min-width:42px;text-align:center;transition:background .1s;line-height:1}
+.vk:hover{background:#e0e4fc;border-color:#7080cc}.vk:active{background:#c8d0f8}
+.vk-sep{width:100%;height:0;border-top:1px solid #e0e4ee;margin:4px 0}
+#action-row{display:flex;gap:11px;margin-top:6px;flex-wrap:wrap}
+.btn{padding:10px 24px;border:none;border-radius:5px;cursor:pointer;font-size:1em;font-family:inherit;font-weight:600;transition:background .15s}
+.btn-valid{background:#27ae60;color:#fff}.btn-valid:hover{background:#1e8a4a}
+#export-bar{position:sticky;bottom:0;background:#eef0fa;border-top:1px solid #c8cce8;padding:11px 20px;display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+#export-status{font-size:.9em;color:#555}
+</style>
+</head>
+<body>
+<div id="app">
+
+<div id="topbar">
+  <h1>🔬 Saisie manuelle DiSBIAC</h1>
+  <button id="btn-open-csv" onclick="openFilePicker()">📂 Ouvrir CSV…</button>
+  <button id="btn-load-html" onclick="openHtmlPicker()" title="Charger 20260325_DiSBIAC_04.html pour afficher les entrées lexicales">📄 Charger HTML source…</button>
+  <button id="btn-save-file" onclick="saveToFile()" disabled title="Ctrl+S">✅ Valider &amp; enregistrer</button>
+  <span id="topbar-file"></span>
+  <span id="open-error"></span>
+  <div id="progress-wrap">
+    <div id="progress-bar"><div id="progress-fill" style="width:0%"></div></div>
+    <span id="progress-label"></span>
+  </div>
+</div>
+
+<div id="main">
+  <div id="panel-list">
+    <div id="filter-bar">
+      <select id="filter-type" onchange="applyFilter()"><option value="">Tous types</option></select>
+      <select id="filter-status" onchange="applyFilter()">
+        <option value="">Tous statuts</option>
+        <option value="todo">À faire</option>
+        <option value="done">Validés</option>
+      </select>
+      <input id="filter-search" type="text" placeholder="Rechercher…" oninput="applyFilter()"/>
+    </div>
+    <div id="list-empty">← Ouvrir un fichier CSV pour commencer</div>
+    <table id="list-table" style="display:none">
+      <thead><tr>
+        <th class="td-check"></th><th></th><th>Mot arabe</th><th>Translit.</th><th>Proposition</th><th>Classification</th>
+      </tr></thead>
+      <tbody id="list-body"></tbody>
+    </table>
+  </div>
+
+  <div id="panel-form">
+    <div id="form-empty">← Cliquez sur une ligne</div>
+    <div id="form-body">
+      <div id="mot-header">
+        <span id="mot-ar-big"></span>
+        <span id="mot-translit"></span>
+        <span id="mot-id"></span>
+      </div>
+      <div id="meta-row">
+        <span class="meta-chip" id="chip-type"></span>
+        <span class="meta-chip chip-class" id="chip-class"></span>
+        <span class="meta-chip" id="chip-tanween" style="background:#fff0d8;border-color:#d0a060;display:none"></span>
+      </div>
+      <div id="lex-box"></div>
+      <div id="prop-box">
+        <label>Proposition automatique</label>
+        <span id="prop-value"></span>
+        <span id="prop-hint"></span>
+      </div>
+      <div class="field-group">
+        <label>Racine décidée <span id="alif-pos-info" style="font-family:monospace;font-weight:600;color:#b06000"></span></label>
+        <input type="text" id="inp-racine" placeholder="saisir ou cliquer clavier…" autocomplete="off" spellcheck="false"/>
+      </div>
+      <div class="field-group">
+        <label>Type de forme</label>
+        <select id="inp-type">
+          <option value="">— choisir —</option>
+          <option value="bilitere">Bilitère</option>
+          <option value="trilitere">Trilitère</option>
+          <option value="quadrilitere">Quadrilitère</option>
+          <option value="quinquilitere">Quinquilitère</option>
+          <option value="emprunt">Emprunt</option>
+          <option value="onomatopee">Onomatopée</option>
+          <option value="a_ignorer">A ignorer (traitement ultérieur)</option>
+        </select>
+      </div>
+      <div id="vkbd-section">
+        <label>Clavier translittération (ordre abjad arabe)</label>
+        <div id="vkbd"></div>
+      </div>
+      <div class="field-group">
+        <label>Notes</label>
+        <textarea id="inp-notes" placeholder="Observations, doutes, renvois…"></textarea>
+      </div>
+      <div id="action-row">
+        <button id="btn-valid-single" class="btn btn-valid" onclick="saveAndNext()">✓ Valider &amp; suivant</button>
+        <button id="btn-valid-group"  class="btn btn-valid" onclick="saveGroup()" style="display:none">✓ Valider le groupe (<span id="group-count">0</span>)</button>
+        <button id="btn-clear-group"  class="btn-grp-clear" onclick="clearChecked()" style="display:none">✕ Décocher tout</button>
+      </div>
+    </div><!-- /form-body -->
+    <div id="export-bar">
+      <span id="export-status"></span>
+    </div>
+  </div><!-- /panel-form -->
+</div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+// ── Clavier virtuel ─────────────────────────────────────────────
+const VKEYS = [
+  ['ʾ','b','t','ṯ','ǧ','ḥ','ḫ','d','ḏ','r','z','s','š','ṣ','ḍ','ṭ','ẓ','ʿ','ġ','f','q','k','l','m','n','h','w','y'],
+  ['ẗ','ā','ī','ū'],
+];
+function buildVKbd() {
+  const el = document.getElementById('vkbd'); el.innerHTML='';
+  VKEYS.forEach((row,ri) => {
+    if(ri>0){const s=document.createElement('div');s.className='vk-sep';el.appendChild(s);}
+    row.forEach(ch => {
+      const b=document.createElement('button'); b.className='vk'; b.textContent=ch; b.title=ch;
+      b.addEventListener('mousedown',e=>{e.preventDefault();vkInsert(ch);}); el.appendChild(b);
+    });
+  });
+}
+function vkInsert(ch) {
+  const inp=document.getElementById('inp-racine'); inp.focus();
+  const s=inp.selectionStart,e=inp.selectionEnd,v=inp.value;
+  inp.value=v.slice(0,s)+ch+v.slice(e); inp.selectionStart=inp.selectionEnd=s+ch.length;
+}
+
+// ── File picker ──────────────────────────────────────────────────
+let sourceHandle = null;  // handle en écriture sur le fichier source (flag_*/sans_*)
+
+async function openFilePicker() {
+  const errEl = document.getElementById('open-error');
+  errEl.textContent = '';
+  try {
+    const [handle] = await window.showOpenFilePicker({
+      types: [{ description: 'CSV', accept: { 'text/csv': ['.csv'] } }],
+      multiple: false,
+    });
+    const file = await handle.getFile();
+    const ok = file.name.startsWith('sans_') || file.name.startsWith('flag_')
+             || file.name.includes('residuel') || file.name.startsWith('corrections_');
+    if (!ok) {
+      errEl.textContent = '⚠ Fichier ignoré : nom attendu contenant « residuel », ou commençant par « sans_ », « flag_ » ou « corrections_ » (reçu : ' + file.name + ')';
+      return;
+    }
+    sourceHandle = handle;
+    loadCSVText(await file.text(), file.name);
+  } catch(e) {
+    if (e.name !== 'AbortError') errEl.textContent = 'Erreur : ' + e.message;
+  }
+}
+
+// ── Chargement HTML source (_04.html) ───────────────────────────
+function openHtmlPicker() {
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='.html';
+  inp.onchange=async ev=>{
+    const file=ev.target.files[0]; if(!file) return;
+    try {
+      const text=await file.text();
+      _htmlDoc=new DOMParser().parseFromString(text,'text/html');
+      const btn=document.getElementById('btn-load-html');
+      btn.textContent='📄 '+file.name; btn.style.color='#1a7a1a';
+      if(currentId) selectRow(currentId); // rafraîchir
+    } catch(e) { alert('Erreur chargement HTML : '+e.message); }
+  };
+  inp.click();
+}
+
+// ── Parsing CSV ──────────────────────────────────────────────────
+function parseCSV(text) {
+  const lines=text.replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n');
+  const headers=parseRow(lines[0]); const rows=[];
+  for(let i=1;i<lines.length;i++){
+    if(!lines[i].trim()) continue;
+    const v=parseRow(lines[i]); const o={};
+    headers.forEach((h,j)=>o[h]=v[j]??''); rows.push(o);
+  }
+  return {headers,rows};
+}
+function parseRow(line) {
+  const out=[];let cur='',inQ=false;
+  for(let i=0;i<line.length;i++){
+    const c=line[i];
+    if(c==='"'){if(inQ&&line[i+1]==='"'){cur+='"';i++;}else inQ=!inQ;}
+    else if(c===','&&!inQ){out.push(cur);cur='';}
+    else cur+=c;
+  }
+  out.push(cur); return out;
+}
+
+// ── Proposition auto ─────────────────────────────────────────────
+function propose(r) {
+  const typ=r['type_forme']||'', tr=r['translit_norm']||'', t=r['translit']||'';
+  if(!typ) return {prop:'',hint:'',conf:''};
+  if(typ==='bilitere') return {prop:tr,hint:'bilitere',conf:'certain'};
+  if(t.includes('yy')) return {prop:tr+'y',hint:'trilitere',conf:'certain'};
+  if(t.endsWith('ẗ')) return {prop:tr+'w',hint:'trilitere',conf:'probable'};
+  if(typ==='a_ignorer') return {prop:tr+'?',hint:'a_ignorer',conf:'incertain'};
+  return {prop:tr,hint:'',conf:''};
+}
+
+// ── État ─────────────────────────────────────────────────────────
+let DATA=[],HEADERS=[],currentFile='',LS_KEY='',STATE={},currentId=null,filteredIds=[],checkedIds=[],_htmlDoc=null;
+const COL_AR=['mot_ar'], COL_TR=['translit_norm','translit'], COL_ENTRY=['lexical_entry'], COL_CLASS=['classification','type_forme','type'];
+function findCol(r,cs){for(const c of cs)if(c in r)return r[c]||'';return '';}
+function getS(id){return STATE[id]||{racine_decidee:'',type_forme:'',notes:'',status:'todo'};}
+function saveToLS(){try{localStorage.setItem(LS_KEY,JSON.stringify(STATE));}catch(e){}}
+
+function badgeClass(r) {
+  const t=r['type_forme']||'';
+  if(t==='a_ignorer')return'b2'; if(t==='bilitere')return'b3';
+  if(currentFile.includes('len1'))return'b1'; if(currentFile.includes('len4'))return'b4';
+  if(currentFile.includes('len5'))return'b5'; if(currentFile.includes('len6'))return'b6';
+  if(currentFile.includes('residuel'))return'b4';
+  return 'b4';
+}
+
+// ── Chargement CSV ───────────────────────────────────────────────
+function loadCSVText(text, filename) {
+  const {headers,rows}=parseCSV(text);
+  if(!rows.length) throw new Error('Fichier vide ou non reconnu');
+  DATA=rows.map((r,i)=>({...r,_id:r['id']||String(i)}));
+  HEADERS=headers; currentFile=filename;
+  LS_KEY='disbiac-saisie-'+filename;
+  try{STATE=JSON.parse(localStorage.getItem(LS_KEY)||'{}');}catch(e){STATE={};}
+  currentId=null; filteredIds=DATA.map(r=>r._id); checkedIds=[];
+
+  // Auto-traiter les onomatopées (type_forme=onomatopee) — aucune saisie requise
+  DATA.forEach(r=>{
+    if(r['type_forme']==='onomatopee'){
+      const base=r['translit_norm']||'';
+      if(!STATE[r._id] || STATE[r._id].status!=='done'){
+        STATE[r._id]={racine_decidee:base+base,type_forme:'onomatopee',notes:'[auto]',status:'done'};
+      }
+    }
+  });
+  saveToLS();
+
+  document.getElementById('topbar-file').textContent=filename+' ('+DATA.length+' entrées)';
+  document.getElementById('btn-save-file').disabled=false;
+  saveHandle=null; // réinitialise le handle corrections pour le nouveau fichier
+
+  const typeCol=headers.includes('type_forme')?'type_forme':headers.includes('type')?'type':'';
+  const ft=document.getElementById('filter-type');
+  ft.innerHTML='<option value="">Tous types</option>';
+  if(typeCol){
+    [...new Set(DATA.map(r=>r[typeCol]).filter(Boolean))].sort().forEach(t=>{
+      const o=document.createElement('option');o.value=t;o.textContent=t;ft.appendChild(o);
+    });
+  }
+  document.getElementById('list-empty').style.display='none';
+  document.getElementById('list-table').style.display='';
+  document.getElementById('form-empty').style.display='block';
+  document.getElementById('form-body').style.display='none';
+  renderList();
+}
+
+// ── Rendu liste ──────────────────────────────────────────────────
+function renderList() {
+  const tbody=document.getElementById('list-body'); tbody.innerHTML='';
+  filteredIds.forEach(id=>{
+    const r=DATA.find(x=>x._id===id); if(!r) return;
+    const s=getS(id); const isDone=s.status==='done';
+    const tr=document.createElement('tr');
+    if(id===currentId) tr.classList.add('selected');
+    if(isDone) tr.classList.add('done');
+    if(checkedIds.includes(id)) tr.classList.add('group-checked');
+    const dot=isDone?'dot-done':s.racine_decidee?'dot-wip':'dot-todo';
+    const typVal=r['type_forme']||'—';
+    const typShort=typVal.slice(0,6);
+    const {prop,conf}=propose(r);
+    const disp=s.racine_decidee||prop||r['racine_decidee']||'';
+    const confCls=conf==='certain'?'conf-certain':conf==='probable'?'conf-probable':'conf-incertain';
+    const cls=findCol(r,COL_CLASS);
+    tr.innerHTML=`
+      <td class="td-check"><input type="checkbox" class="row-check" ${checkedIds.includes(id)?'checked':''}></td>
+      <td><span class="dot ${dot}"></span><span class="type-badge ${badgeClass(r)}">${typShort}</span></td>
+      <td class="ar">${findCol(r,COL_AR)}</td>
+      <td style="font-family:monospace;font-size:.92em">${findCol(r,COL_TR)}</td>
+      <td style="font-family:monospace;font-size:.92em" class="${confCls}">${disp}</td>
+      <td style="font-size:.82em;color:#555">${cls}</td>`;
+    const chk=tr.querySelector('.row-check');
+    chk.addEventListener('change', e=>{ e.stopPropagation(); toggleCheck(id, chk.checked); });
+    tr.querySelector('.td-check').addEventListener('click', e=>e.stopPropagation());
+    tr.addEventListener('click',()=>selectRow(id));
+    tbody.appendChild(tr);
+  });
+  updateProgress();
+}
+
+function applyFilter() {
+  const fType=document.getElementById('filter-type').value;
+  const fStatus=document.getElementById('filter-status').value;
+  const fSearch=document.getElementById('filter-search').value.toLowerCase();
+  const typeCol=HEADERS.includes('type_forme')?'type_forme':HEADERS.includes('type')?'type':'';
+  filteredIds=DATA
+    .filter(r=>!fType||(r[typeCol]===fType))
+    .filter(r=>!fStatus||(fStatus==='done'?getS(r._id).status==='done':getS(r._id).status!=='done'))
+    .filter(r=>!fSearch||Object.values(r).some(v=>String(v).toLowerCase().includes(fSearch)))
+    .map(r=>r._id);
+  renderList();
+}
+
+function updateProgress() {
+  const total=DATA.length, done=Object.values(STATE).filter(s=>s.status==='done').length;
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('progress-fill').style.width=pct+'%';
+  document.getElementById('progress-label').textContent=total?done+' / '+total+' validés':'';
+}
+
+// ── Sélection ligne ──────────────────────────────────────────────
+function selectRow(id) {
+  currentId=id;
+  const r=DATA.find(x=>x._id===id); const s=getS(id); const {prop,hint,conf}=propose(r);
+  document.getElementById('form-empty').style.display='none';
+  document.getElementById('form-body').style.display='block';
+  document.getElementById('mot-ar-big').textContent=findCol(r,COL_AR);
+  document.getElementById('mot-translit').textContent=findCol(r,COL_TR);
+  document.getElementById('mot-id').textContent=r['id']||r._id;
+  document.getElementById('chip-type').textContent=r['type_forme']||'—';
+  const cls=findCol(r,COL_CLASS);
+  const cc=document.getElementById('chip-class'); cc.textContent=cls; cc.style.display=cls?'':'none';
+  // tanween
+  const tw=r['tanween']||''; const ct=document.getElementById('chip-tanween');
+  if(ct){ ct.textContent=tw?'tanween: '+tw:''; ct.style.display=tw?'':'none'; }
+  document.getElementById('lex-box').textContent=findCol(r,COL_ENTRY);
+  // Si le HTML source est chargé, afficher le bloc lexical_entry correspondant
+  if(_htmlDoc) {
+    const eid=r['id']||r._id;
+    const node=_htmlDoc.getElementById(eid);
+    const lb=document.getElementById('lex-box');
+    lb.innerHTML=node ? node.innerHTML : '<em style="color:#999">— non trouvé ('+eid+') —</em>';
+  }
+  const pb=document.getElementById('prop-box');
+  if(prop){
+    pb.style.display='flex';
+    const confL={certain:'✓ certain',probable:'≈ probable',incertain:'? à vérifier'};
+    const confC={certain:'#1a7a1a',probable:'#c07020',incertain:'#cc2020'};
+    document.getElementById('prop-value').textContent=prop;
+    const ph=document.getElementById('prop-hint');
+    ph.textContent=(confL[conf]||'')+(hint?' — '+hint:''); ph.style.color=confC[conf]||'#888';
+  } else pb.style.display='none';
+  document.getElementById('inp-racine').value=s.racine_decidee||prop||'';
+  document.getElementById('inp-type').value=s.type_forme||'';
+  const hasAlif = HEADERS.includes('alif_pos');
+  if(hasAlif) document.getElementById('alif-pos-info').textContent = '— ا pos. ' + (r['alif_pos']||'');
+  else document.getElementById('alif-pos-info').textContent = '';
+  document.getElementById('inp-notes').value=s.notes||'';
+  renderList();
+  document.querySelector('#list-body tr.selected')?.scrollIntoView({block:'nearest'});
+}
+
+// ── Saisie de groupe ────────────────────────────────────────────
+function toggleCheck(id, checked) {
+  if(checked){ if(!checkedIds.includes(id)) checkedIds.push(id); }
+  else checkedIds=checkedIds.filter(x=>x!==id);
+  // Sélectionner le leader (premier coché) si aucune ligne n'est active
+  if(checked && checkedIds.length===1) selectRow(id);
+  updateGroupBar();
+  renderList();
+}
+function updateGroupBar() {
+  const n=checkedIds.length;
+  const single=document.getElementById('btn-valid-single');
+  const grp=document.getElementById('btn-valid-group');
+  const clr=document.getElementById('btn-clear-group');
+  const cnt=document.getElementById('group-count');
+  if(n>0){
+    single.style.display='none';
+    grp.style.display=''; clr.style.display='';
+    cnt.textContent=n;
+  } else {
+    single.style.display=''; grp.style.display='none'; clr.style.display='none';
+  }
+}
+function saveGroup() {
+  if(!checkedIds.length){ setStatus('Aucune ligne cochée'); return; }
+  const f=readForm();
+  const n=checkedIds.length;
+  checkedIds.forEach(id=>{ STATE[id]={...f,status:'done'}; });
+  saveToLS();
+  checkedIds=[]; currentId=null;
+  updateGroupBar();
+  document.getElementById('form-empty').style.display='block';
+  document.getElementById('form-body').style.display='none';
+  renderList();
+  setStatus('✓ '+n+' ligne'+(n>1?'s':'')+' validée'+(n>1?'s':''));
+}
+function clearChecked() {
+  checkedIds=[];
+  updateGroupBar();
+  renderList();
+}
+
+// ── Sauvegarde & navigation ──────────────────────────────────────
+function readForm(){return{racine_decidee:document.getElementById('inp-racine').value.trim(),type_forme:document.getElementById('inp-type').value,notes:document.getElementById('inp-notes').value.trim()};}
+function saveCurrent(markDone=false){
+  if(!currentId)return;
+  const f=readForm();
+  STATE[currentId]={...f,status:markDone?'done':f.racine_decidee?'wip':'todo'};
+  saveToLS();renderList();setStatus(markDone?'✓ Validé':'💾 Sauvegardé');
+}
+function saveAndNext(){
+  saveCurrent(true);
+  const idx=filteredIds.indexOf(currentId),nxt=filteredIds[idx+1];
+  if(nxt)selectRow(nxt);else setStatus('✓ Dernière ligne atteinte');
+}
+function setStatus(msg){
+  const el=document.getElementById('export-status');el.textContent=msg;
+  setTimeout(()=>{if(el.textContent===msg)el.textContent='';},3500);
+}
+
+// ── Sauvegarde File System Access API ───────────────────────────
+let saveHandle = null;  // handle sur le fichier corrections_*
+
+function csvLine(cols, getVal) {
+  return cols.map(c => '"' + String(getVal(c)||'').replace(/"/g,'""') + '"').join(',');
+}
+
+async function saveToFile() {
+  if (!DATA.length) { setStatus('Aucun CSV chargé'); return; }
+  const annot = ['racine_decidee','type_forme','notes'];
+  const cols = [...HEADERS, ...annot.filter(c => !HEADERS.includes(c))];
+  const done = DATA.filter(r => getS(r._id).status==='done' && (getS(r._id).racine_decidee || getS(r._id).type_forme));
+  if (!done.length) { setStatus('⚠ Aucune entrée validée à sauvegarder'); return; }
+  const doneIds = new Set(done.map(r => r._id));
+
+  // ── 1. Choisir le fichier corrections_* ──────────────────────
+  // On utilise showOpenFilePicker (pas de dialogue "Remplacer ?") si le fichier
+  // existe déjà. showSaveFilePicker sert uniquement à la toute première création.
+  if (!saveHandle) {
+    try {
+      // Tentative d'ouverture du fichier existant (lecture + écriture)
+      [saveHandle] = await window.showOpenFilePicker({
+        types: [{ description: 'CSV', accept: { 'text/csv': ['.csv'] } }],
+        multiple: false,
+      });
+    } catch(e) {
+      if (e.name === 'AbortError') return;
+      // Fichier introuvable ou refus → proposer la création d'un nouveau fichier
+      try {
+        saveHandle = await window.showSaveFilePicker({
+          suggestedName: 'corrections_' + currentFile,
+          types: [{ description: 'CSV', accept: { 'text/csv': ['.csv'] } }],
+        });
+      } catch(e2) {
+        if (e2.name !== 'AbortError') setStatus('✗ Erreur sélection corrections : ' + e2.message);
+        return;
+      }
+    }
+  }
+
+  // ── 2. Fusion inter-sessions : conserver les entrées d'autres sources ──
+  let existingRows = [];
+  try {
+    const file = await saveHandle.getFile();
+    const text = await file.text();
+    const {rows: exRows} = parseCSV(text);
+    const currentIds = new Set(DATA.map(r => r._id));
+    existingRows = exRows.filter(r => !currentIds.has(r['id']||''));
+  } catch(e) { /* fichier inexistant ou illisible — première sauvegarde */ }
+
+  // ── 3. Écriture du fichier corrections_* ─────────────────────
+  const corrLines = [csvLine(cols, c => c)];
+  existingRows.forEach(r  => corrLines.push(csvLine(cols, c => r[c])));
+  done.forEach(r          => corrLines.push(csvLine(cols, c => annot.includes(c) ? getS(r._id)[c] : r[c])));
+
+  try {
+    const w = await saveHandle.createWritable();
+    await w.write(corrLines.join('\n'));
+    await w.close();
+  } catch(e) {
+    if (e.name !== 'AbortError') { saveHandle = null; setStatus('✗ Erreur écriture corrections : ' + e.message); }
+    return;
+  }
+
+  // ── 4. Purge du fichier source (flag_*/sans_*) ───────────────
+  let nPurged = 0;
+  const isAnnotable = currentFile.startsWith('flag_') || currentFile.startsWith('sans_');
+  if (sourceHandle && isAnnotable) {
+    const remaining = DATA.filter(r => !doneIds.has(r._id));
+    nPurged = DATA.length - remaining.length;
+    if (nPurged > 0) {
+      const srcLines = [csvLine(HEADERS, c => c)];
+      remaining.forEach(r => srcLines.push(csvLine(HEADERS, c => r[c])));
+      try {
+        const w = await sourceHandle.createWritable();
+        await w.write(srcLines.join('\n'));
+        await w.close();
+        // Mise à jour de la vue en mémoire
+        DATA = remaining;
+        filteredIds = filteredIds.filter(id => !doneIds.has(id));
+        if (doneIds.has(currentId)) {
+          currentId = null;
+          document.getElementById('form-empty').style.display = 'block';
+          document.getElementById('form-body').style.display  = 'none';
+        }
+        renderList();
+      } catch(e) {
+        setStatus('⚠ corrections OK mais erreur purge source : ' + e.message);
+        return;
+      }
+    }
+  }
+
+  const msg = '✅ ' + done.length + ' enregistrée(s) → ' + (saveHandle.name||'corrections')
+            + (nPurged > 0 ? ' · ' + nPurged + ' retirée(s) du source' : '')
+            + (existingRows.length > 0 ? ' · ' + existingRows.length + ' conservée(s) (autres sessions)' : '');
+  setStatus(msg);
+}
+
+// ── Ctrl+S ───────────────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); saveToFile(); }
+});
+
+// ── Init ─────────────────────────────────────────────────────────
+buildVKbd();
+</script>
+</body>
+</html>

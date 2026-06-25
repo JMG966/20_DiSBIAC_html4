@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pipeline 04_ — Vue détaillée</title>
+<style>
+  body { font-family: system-ui, sans-serif; font-size: 14px; margin: 2em; color: #111; background: #fafafa; }
+  h1   { font-size: 1.5em; border-bottom: 2px solid #333; padding-bottom: .3em; }
+  h2   { font-size: 1.15em; margin-top: 2em; color: #222; border-left: 4px solid #6699cc; padding-left: .6em; }
+  table { border-collapse: collapse; width: 100%; margin-top: .8em; }
+  th   { background: #2c3e50; color: #fff; padding: 7px 10px; text-align: left; font-weight: normal; }
+  td   { padding: 6px 10px; vertical-align: top; border-bottom: 1px solid #ddd; }
+  tr:nth-child(even) td { background: #f2f2f2; }
+  code { background: #eee; border-radius: 3px; padding: 1px 4px; font-size: 0.92em; }
+  .résiduel  { background: #fff8e1 !important; }
+  .extrait   { background: #e8f5e9 !important; }
+  .note      { font-size: 0.88em; color: #555; font-style: italic; }
+  .racine-ok { color: #2e7d32; font-weight: bold; }
+  .racine-non{ color: #b71c1c; }
+  .schema-flux { font-family: monospace; font-size: 0.95em; background: #f5f5f5;
+                 border: 1px solid #ccc; padding: 1em 1.4em; border-radius: 4px;
+                 line-height: 1.7; display: inline-block; margin-top: .5em; }
+  .arrow { color: #888; }
+  .nb    { color: #1565c0; font-weight: bold; }
+  .step  { display: inline-block; background: #2c3e50; color: #fff;
+           border-radius: 3px; padding: 1px 6px; font-size: .88em; margin-right: 4px; }
+  blockquote { border-left: 3px solid #aaa; margin: .5em 0 .5em 1em; padding-left: .8em; color: #555; }
+</style>
+</head>
+<body>
+
+<h1>Pipeline 04_ — Classification des entrées lexicales</h1>
+
+<p><strong>Source unique</strong> : <code>docs/20260325_DiSBIAC_04.html</code> — <strong class="nb">29 989</strong> entrées lexicales.</p>
+<p><strong>Principe</strong> : <code>residuel.csv</code> joue le rôle de file d'attente décroissante. Chaque script lit le résiduel, extrait les entrées qu'il sait traiter, réécrit le résiduel sans elles. L'ordre est impératif.</p>
+
+<div class="schema-flux">
+<code>docs/20260325_DiSBIAC_04.html</code>  <span class="arrow">──►</span>  <b>04_01</b>  <span class="arrow">──►</span>  <code>residuel.csv</code>  (29 989 entrées)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓ extrait <span class="nb">9 814</span> → <code>04_01_racine_explicite.csv</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>residuel.csv</code>  = <span class="nb">20 175</span><br>
+<b>04_02</b>  <span class="arrow">──►</span>  extrait <span class="nb">750</span> → <code>04_02_emprunts.csv</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>residuel.csv</code>  = <span class="nb">19 425</span><br>
+<b>04_03a</b> <span class="arrow">──►</span>  extrait <span class="nb">426</span> → <code>04_03a_racine_corps_renvoi.csv</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;extrait <span class="nb">312</span> → <code>04_03a_racine_corps_directe.csv</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>residuel.csv</code>  = <span class="nb">18 687</span><br>
+<b>04_03b</b> <span class="arrow">──►</span>  extrait <span class="nb">3 655</span> → <code>04_03b_renvois_sans_racine.csv</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>residuel.csv</code>  = <span class="nb">15 032</span><br>
+<b>04_04</b>  <span class="arrow">──►</span>  extrait <span class="nb">10 671</span> → <code>04_04_triliteres.csv</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>residuel.csv</code>  = <span class="nb">4 361</span><br>
+<b>04_05a</b> <span class="arrow">──►</span>  extrait <span class="nb">1 681</span> → <code>04_05a_schemas.csv</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;extrait <span class="nb">107</span> → <code>04_05a_manuel.csv</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>residuel.csv</code>  = <span class="nb">2 573</span><br>
+<b>04_05b</b> <span class="arrow">──►</span>  extrait <span class="nb">1 958</span> → <code>04_05b_quadriliteres.csv</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>residuel.csv</code>  = <span class="nb">615</span>  (mono/bilitères + cas difficiles)
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2><span class="step">04_01</span> <code>04_01_sqrt_header.py</code> — √ dans le header</h2>
+
+<table>
+<tr><th style="width:18%">Paramètre</th><th>Valeur</th></tr>
+<tr><td><strong>Source</strong></td><td><code>docs/20260325_DiSBIAC_04.html</code></td></tr>
+<tr><td><strong>Condition</strong></td><td>Le champ <code>ar_word</code> (texte du premier <code>&lt;strong&gt;</code> de <code>p.lexical_entry_header</code>) contient le caractère <code>√</code> (U+221A)</td></tr>
+<tr><td><strong>Ce que fait le script</strong></td>
+<td>
+  <ol>
+    <li><b>Initialise <code>residuel.csv</code></b> à partir du HTML entier (toutes les 29 989 entrées)</li>
+    <li>Extrait les entrées dont <code>ar_word</code> contient <code>√</code> → la racine est explicitement notée par l'auteur dans l'ODT, directement lisible après le signe</li>
+    <li>Réécrit <code>residuel.csv</code> sans ces entrées</li>
+  </ol>
+  <span class="note">Colonnes extraites : <code>entry_id</code>, <code>ar_word</code>, <code>translitt</code>, <code>translitt_norm</code>, <code>tanween</code>, <code>texte_entree</code>, <code>strong</code>. Le champ <code>racine</code> n'est pas rempli séparément car <strong>ces entrées n'ont pas besoin d'être modifiées</strong> : le signe √ suivi de la racine est déjà présent dans <code>ar_word</code> (et dans <code>strong</code>). Lors de la reconstruction du HTML, elles seront laissées intactes.</span>
+</td></tr>
+<tr class="extrait"><td><strong>CSV extrait</strong></td><td><code>04_01_racine_explicite.csv</code> — <span class="nb">9 814</span> lignes<br><span class="racine-ok">✅ Aucune action requise</span> — le signe √ et la racine sont déjà présents dans <code>ar_word</code> tel quel dans le HTML source. Ces entrées ne seront <strong>pas modifiées</strong> lors de la reconstruction du HTML (le √ est déjà en place).</td></tr>
+<tr class="résiduel"><td><strong>Résiduel</strong></td><td><code>residuel.csv</code> — <span class="nb">20 175</span> lignes</td></tr>
+</table>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2><span class="step">04_02</span> <code>04_02_emprunts.py</code> — Emprunts</h2>
+
+<table>
+<tr><th style="width:18%">Paramètre</th><th>Valeur</th></tr>
+<tr><td><strong>Source</strong></td><td><code>travail/residuel.csv</code></td></tr>
+<tr><td><strong>Référentiel</strong></td><td><code>les_refs/foreign_languages_markers.txt</code> — 89 marqueurs entre guillemets (<code>"empr. grec"</code>, <code>"&lt; latin"</code>, <code>"pers."</code>, <code>"turc"</code>…)</td></tr>
+<tr><td><strong>Condition</strong></td><td><code>texte_entree</code> contient au moins un des 89 marqueurs (recherche exacte, sensible à la casse)</td></tr>
+<tr><td><strong>Ce que fait le script</strong></td>
+<td>Identifie les mots empruntés à des langues non-arabes. Ces entrées n'ont pas de racine arabe à analyser morphologiquement → exclues définitivement du traitement.</td></tr>
+<tr class="extrait"><td><strong>CSV extrait</strong></td><td><code>04_02_emprunts.csv</code> — <span class="nb">750</span> lignes<br><span class="racine-non">Pas de racine</span> — par définition (emprunts)</td></tr>
+<tr class="résiduel"><td><strong>Résiduel</strong></td><td><code>residuel.csv</code> — <span class="nb">19 425</span> lignes</td></tr>
+</table>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2><span class="step">04_03a</span> <code>04_03a_sqrt_body.py</code> — √ dans le corps du texte</h2>
+
+<table>
+<tr><th style="width:18%">Paramètre</th><th>Valeur</th></tr>
+<tr><td><strong>Source</strong></td><td><code>travail/residuel.csv</code></td></tr>
+<tr><td><strong>Référentiel</strong></td><td><code>les_refs/les_renvois.txt</code> — mots de renvoi : <em>voir, cf., comparer, v., syn., ant.</em>…</td></tr>
+<tr><td><strong>Condition d'entrée</strong></td><td><code>texte_entree</code> contient <code>√</code> — mais pas dans le <code>&lt;strong&gt;</code> principal (celui-là a déjà été traité par 04_01)</td></tr>
+<tr><td><strong>Ce que fait le script</strong></td>
+<td>
+  Deux cas selon la présence d'un mot de renvoi dans les 200 caractères <em>avant</em> le √ :
+  <ul>
+    <li><b>Cas renvoi</b> : un mot comme <em>voir</em> ou <em>cf.</em> précède le √ → le √ introduit la racine d'une <em>autre</em> entrée, pas celle du mot en cours. La racine de cette entrée reste inconnue ici. <br>→ <code>04_03a_racine_corps_renvoi.csv</code></li>
+    <li><b>Cas direct</b> : pas de mot de renvoi → le √ marque une racine secondaire de l'entrée elle-même, directement lisible dans le texte.<br>→ <code>04_03a_racine_corps_directe.csv</code></li>
+  </ul>
+</td></tr>
+<tr class="extrait"><td><strong>CSV extrait (renvoi)</strong></td><td><code>04_03a_racine_corps_renvoi.csv</code> — <span class="nb">426</span> lignes<br><span class="racine-non">champ <code>racine</code> vide</span> — la racine cible est dans une autre entrée, non résolue ici<br><span class="note">Traité ensuite par <code>04_03aa.py</code> et <code>04_03ab.py</code></span></td></tr>
+<tr class="extrait"><td><strong>CSV extrait (direct)</strong></td><td><code>04_03a_racine_corps_directe.csv</code> — <span class="nb">312</span> lignes<br><span class="racine-ok">champ <code>racine</code> rempli</span> — translittération lue après le √ dans <code>texte_entree</code></td></tr>
+<tr class="résiduel"><td><strong>Résiduel</strong></td><td><code>residuel.csv</code> — <span class="nb">18 687</span> lignes</td></tr>
+</table>
+
+<!-- sous-scripts 03aa et 03ab -->
+<blockquote>
+<strong>Sous-pipeline sur <code>04_03a_racine_corps_renvoi.csv</code></strong> (orchestré par <code>04_03a_corresp.py</code>) :<br>
+<code>04_03aa.py</code> applique les schèmes YAML sur les 426 renvois → <span class="nb">350</span> certains (<code>04_03aa_renvoi_schemas.csv</code>), <span class="nb">2</span> ambigus (<code>04_03aa_renvoi_manuel.csv</code>), <span class="nb">19</span> non résolus restent dans le CSV de renvoi.<br>
+<code>04_03ab.py</code> détecte les quadrilitères parmi les renvois → <span class="nb">55</span> extraits (<code>04_03ab_renvoi_quadri.csv</code>).
+</blockquote>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2><span class="step">04_03b</span> <code>04_03b_renvois_nosqrt.py</code> — Renvois sans √</h2>
+
+<table>
+<tr><th style="width:18%">Paramètre</th><th>Valeur</th></tr>
+<tr><td><strong>Source</strong></td><td><code>travail/residuel.csv</code></td></tr>
+<tr><td><strong>Référentiel</strong></td><td><code>les_refs/les_renvois.txt</code> — mêmes mots de renvoi que 04_03a</td></tr>
+<tr><td><strong>Condition</strong></td><td><code>texte_entree</code> contient un mot de renvoi <strong>ET</strong> ne contient <strong>pas</strong> de √<br>(cas symétrique de 04_03a)</td></tr>
+<tr><td><strong>Ce que fait le script</strong></td>
+<td>Ces entrées renvoient à une autre séquence sans indiquer la racine. Aucune information morphologique disponible → exclues de l'analyse automatique, à traiter manuellement via la cible du renvoi.</td></tr>
+<tr class="extrait"><td><strong>CSV extrait</strong></td><td><code>04_03b_renvois_sans_racine.csv</code> — <span class="nb">3 655</span> lignes<br><span class="racine-non">Pas de racine extractible automatiquement</span></td></tr>
+<tr class="résiduel"><td><strong>Résiduel</strong></td><td><code>residuel.csv</code> — <span class="nb">15 032</span> lignes</td></tr>
+</table>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2><span class="step">04_04</span> <code>04_04_tri_nosqrt.py</code> — Trilitères par squelette consonantique</h2>
+
+<table>
+<tr><th style="width:18%">Paramètre</th><th>Valeur</th></tr>
+<tr><td><strong>Source</strong></td><td><code>travail/residuel.csv</code></td></tr>
+<tr><td><strong>Méthode</strong></td>
+<td>
+  Applique <code>normalise_tr(translitt)</code> sur la translittération :
+  <ol>
+    <li>Supprime <code>āt</code> final (pluriel féminin ات)</li>
+    <li>Supprime <code>aẗ</code> final (ta marbuta ة)</li>
+    <li>Supprime <code>iyy</code> final (suffixe de relation يّ)</li>
+    <li><code>ʾā</code> initial → <code>ʾ</code> (alif madda)</li>
+    <li>Supprime les voyelles courtes <code>a</code>, <code>u</code>, <code>i</code></li>
+  </ol>
+  → Le résultat (<code>translitt_norm</code>) est le squelette consonantique du mot.
+</td></tr>
+<tr><td><strong>Condition</strong></td><td><code>len(translitt_norm) == 3</code> → présumé trilitère</td></tr>
+<tr><td><strong>Limites connues</strong></td>
+<td><span class="note">
+  <code>translitt_norm</code> n'est <em>pas</em> la racine — c'est un squelette brut qui peut contenir des lettres faibles (w, y, ʾ) affixales non encore réduites, ou des géminations (C2=C3) non traitées.<br>
+  Cas non couverts : verbes creux (C2 faible : <em>qāla</em> → <em>qwl</em>), verbes défectueux (C3 faible), formes augmentées (VIII : <em>iftaʿala</em>).
+</span></td></tr>
+<tr class="extrait"><td><strong>CSV extrait</strong></td><td><code>04_04_triliteres.csv</code> — <span class="nb">10 671</span> lignes<br><span class="racine-non">champ <code>racine</code> vide</span>, champ <code>translitt_norm</code> rempli (3 consonnes)<br><span class="note">La racine reste à extraire : nécessite un script de réduction morphologique</span></td></tr>
+<tr class="résiduel"><td><strong>Résiduel</strong></td><td><code>residuel.csv</code> — <span class="nb">4 361</span> lignes</td></tr>
+</table>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2><span class="step">04_05a</span> <code>04_05a.py</code> — Correspondance par schèmes YAML (trilitères)</h2>
+
+<table>
+<tr><th style="width:18%">Paramètre</th><th>Valeur</th></tr>
+<tr><td><strong>Source</strong></td><td><code>travail/residuel.csv</code> + <code>les_refs/schemas_v2_adapted.yaml</code> (125 schèmes trilitères)</td></tr>
+<tr><td><strong>Méthode</strong></td>
+<td>
+  <ol>
+    <li>Normalise le mot arabe (<code>normalise_ar</code>) : 8 règles (tanween, shadda, hamza, alif, etc.)</li>
+    <li>Pour chaque patron YAML : correspondance lettre-à-lettre — les positions ف ع ل donnent les radicales extraites du mot</li>
+    <li>Filtre les radicales invalides (R1=ا, R1=ي, R2=ا, R3=ا ou ى)</li>
+    <li>Décision :
+      <ul>
+        <li><b>0</b> racine valide → reste dans <code>residuel.csv</code></li>
+        <li><b>1</b> racine valide → <code>04_05a_schemas.csv</code> ✅</li>
+        <li><b>2+</b> racines différentes → <code>04_05a_manuel.csv</code> (colonnes dynamiques <code>racine1/scheme1/racine2/scheme2…</code>)</li>
+      </ul>
+    </li>
+  </ol>
+</td></tr>
+<tr class="extrait"><td><strong>CSV certains</strong></td><td><code>04_05a_schemas.csv</code> — <span class="nb">1 681</span> lignes<br><span class="racine-ok">champ <code>racine</code> rempli</span> (en translittération DIN 31635) + <code>scheme</code></td></tr>
+<tr class="extrait"><td><strong>CSV ambigus</strong></td><td><code>04_05a_manuel.csv</code> — <span class="nb">107</span> lignes<br><span class="racine-non">Plusieurs racines candidates</span> — arbitrage humain requis<br><span class="note">Structure : <code>entry_id</code>, <code>ar_word</code>, <code>translitt</code>, <code>racine1</code>, <code>scheme1</code>, <code>racine2</code>, <code>scheme2</code>…</span></td></tr>
+<tr class="résiduel"><td><strong>Résiduel</strong></td><td><code>residuel.csv</code> — <span class="nb">2 573</span> lignes</td></tr>
+</table>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2><span class="step">04_05b</span> <code>04_05b.py</code> — Quadrilitères</h2>
+
+<table>
+<tr><th style="width:18%">Paramètre</th><th>Valeur</th></tr>
+<tr><td><strong>Source</strong></td><td><code>travail/residuel.csv</code></td></tr>
+<tr><td><strong>Méthode</strong></td><td>Analyse la structure consonantique du mot normalisé (4 à 6 consonnes) par <code>identifier_structure()</code> : détecte les patrons C1C2C1C2, C1C2C3C4, C1C2C3C4ان, etc.</td></tr>
+<tr><td><strong>Cas spécial</strong></td><td>Bilitères redoublés (len=2) : si le mot apparaît doublé dans <code>texte_entree</code> (ex. <em>زلزل</em>) → traité comme C1C2C1C2</td></tr>
+<tr class="extrait"><td><strong>CSV extrait</strong></td><td><code>04_05b_quadriliteres.csv</code> — <span class="nb">1 958</span> lignes<br><span class="racine-ok">champ <code>racine</code> rempli</span> + <code>structure</code> (ex. <code>C1C2C3C4</code>, <code>C1C2C1C2</code>…)</td></tr>
+<tr class="résiduel"><td><strong>Résiduel final</strong></td><td><code>residuel.csv</code> — <span class="nb">615</span> lignes<br><span class="note">Mono- et bilitères, hapax, formes atypiques — en attente de <code>04_05c</code> (à écrire)</span></td></tr>
+</table>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2>Tableau de synthèse — état du champ <code>racine</code></h2>
+
+<table>
+<tr>
+  <th>CSV</th>
+  <th>Lignes</th>
+  <th>Racine remplie ?</th>
+  <th>Commentaire</th>
+</tr>
+<tr>
+  <td><code>04_01_racine_explicite.csv</code></td>
+  <td class="nb">9 814</td>
+  <td class="racine-ok">✅ N/A — déjà en place</td>
+  <td>Le √ et la racine sont déjà dans <code>ar_word</code> dans le HTML source. Ces entrées ne seront pas retouchées lors de la reconstruction. Ces entrées seront laissées intactes lors de la reconstruction du HTML — rien à extraire ni à insérer.</td>
+</tr>
+<tr>
+  <td><code>04_02_emprunts.csv</code></td>
+  <td class="nb">750</td>
+  <td class="racine-non">✗ N/A</td>
+  <td>Emprunts — pas de racine arabe</td>
+</tr>
+<tr>
+  <td><code>04_03a_racine_corps_renvoi.csv</code></td>
+  <td class="nb">426→19</td>
+  <td class="racine-non">⚠ Non</td>
+  <td>Renvoi vers une autre entrée ; 407 résolus par 03aa/03ab, 19 restants manuels</td>
+</tr>
+<tr>
+  <td><code>04_03a_racine_corps_directe.csv</code></td>
+  <td class="nb">312</td>
+  <td class="racine-ok">✅ Oui</td>
+  <td>Racine lue directement après √ dans le corps</td>
+</tr>
+<tr>
+  <td><code>04_03aa_renvoi_schemas.csv</code></td>
+  <td class="nb">350</td>
+  <td class="racine-ok">✅ Oui</td>
+  <td>Correspondance YAML certaine sur les renvois</td>
+</tr>
+<tr>
+  <td><code>04_03aa_renvoi_manuel.csv</code></td>
+  <td class="nb">2</td>
+  <td class="racine-non">⚠ Ambiguïté</td>
+  <td>Plusieurs candidats — choix humain</td>
+</tr>
+<tr>
+  <td><code>04_03ab_renvoi_quadri.csv</code></td>
+  <td class="nb">55</td>
+  <td class="racine-ok">✅ Oui</td>
+  <td>Quadrilitères détectés parmi les renvois</td>
+</tr>
+<tr>
+  <td><code>04_03b_renvois_sans_racine.csv</code></td>
+  <td class="nb">3 655</td>
+  <td class="racine-non">✗ Non</td>
+  <td>Renvois sans √ — non analysables automatiquement</td>
+</tr>
+<tr>
+  <td><code>04_04_triliteres.csv</code></td>
+  <td class="nb">10 671</td>
+  <td class="racine-non">⚠ Non — dans <code>translitt_norm</code></td>
+  <td>Squelette consonantique ≠ racine ; réduction morphologique à faire</td>
+</tr>
+<tr>
+  <td><code>04_05a_schemas.csv</code></td>
+  <td class="nb">1 681</td>
+  <td class="racine-ok">✅ Oui</td>
+  <td>Racine + schème identifiés avec certitude par YAML</td>
+</tr>
+<tr>
+  <td><code>04_05a_manuel.csv</code></td>
+  <td class="nb">107</td>
+  <td class="racine-non">⚠ Ambiguïté</td>
+  <td>Plusieurs candidats — choix humain</td>
+</tr>
+<tr>
+  <td><code>04_05b_quadriliteres.csv</code></td>
+  <td class="nb">1 958</td>
+  <td class="racine-ok">✅ Oui</td>
+  <td>Racine + structure quadrilitère identifiées</td>
+</tr>
+<tr style="background:#fff3e0">
+  <td><code>residuel.csv</code></td>
+  <td class="nb">615</td>
+  <td class="racine-non">✗ Non</td>
+  <td>Mono/bilitères, hapax — attente <code>04_05c</code></td>
+</tr>
+</table>
+
+<p style="margin-top:2em; color:#555; font-size:.88em">Généré le 12 avril 2026 — pipeline DiSBIAC 20_DiSBIAC_html4</p>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<h2 style="margin-top:3em">Inventaire des méthodes d'extraction de racine</h2>
+
+<p>Dix méthodes sont utilisées dans le pipeline. Toutes sont <strong>structurelles</strong> —
+aucune ne repose sur un lexique externe (Buckwalter, Wehr) ni sur une analyse morphologique
+complète (Madamira, Farasa…).</p>
+
+<table>
+<thead>
+<tr>
+  <th>N°</th>
+  <th>Étape</th>
+  <th>Source de la racine</th>
+  <th>Méthode</th>
+  <th>Fiabilité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td class="nb">1</td>
+  <td><code>04_01</code></td>
+  <td>√ explicite dans <code>ar_word</code></td>
+  <td>Lecture directe — la racine est déjà marquée dans le texte source par le lexicographe.</td>
+  <td class="racine-ok">✅ Absolue</td>
+</tr>
+<tr>
+  <td class="nb">2</td>
+  <td><code>04_02</code></td>
+  <td>Marqueurs d'emprunt</td>
+  <td>Correspondance sur 89 marqueurs lexicaux ("du grec", "du latin"…) — entrées <em>écartées</em> du calcul de racine.</td>
+  <td class="racine-ok">✅ Absolue</td>
+</tr>
+<tr>
+  <td class="nb">3</td>
+  <td><code>04_03a</code> renvoi</td>
+  <td>√ dans le corps — renvoi vers autre entrée</td>
+  <td>Regex <code>RENVOI_BEFORE_SQRT</code> (voir/cf./→ … √) → <code>racine=''</code>.
+  <code>translitt_norm</code> calculé via <code>ar_to_tr(normalise_ar(ar_word))</code>
+  mais ne représente <em>pas</em> la racine (qui est dans l'entrée cible).</td>
+  <td class="racine-non">⚠ Partielle</td>
+</tr>
+<tr>
+  <td class="nb">4</td>
+  <td><code>04_03a</code> directe</td>
+  <td>√ dans le corps — racine explicite</td>
+  <td>Groupe 3 du regex <code>SQRT_RE</code> : chaîne immédiatement après √, en translittération latine.</td>
+  <td class="racine-ok">✅ Bonne</td>
+</tr>
+<tr>
+  <td class="nb">5</td>
+  <td><code>04_03aa</code></td>
+  <td>Schèmes YAML trilitères — renvois</td>
+  <td><code>corresp_yaml(normalise_ar(ar_word), pattern_normalisé)</code> sur 125 schèmes ;
+  si correspondance unique : <code>ar_to_tr(radicales)</code>.</td>
+  <td class="racine-non">🔶 Dépend de <code>normalise_ar</code></td>
+</tr>
+<tr>
+  <td class="nb">6</td>
+  <td><code>04_03ab</code></td>
+  <td>Quadrilitères — renvois</td>
+  <td><code>identifier_structure(normalise_ar(ar_word))</code> via <code>_01b_quadri</code> —
+  18 structures reconnues (longueurs 4, 5, 6).</td>
+  <td class="racine-non">🔶 Dépend de <code>normalise_ar</code></td>
+</tr>
+<tr>
+  <td class="nb">7</td>
+  <td><code>04_03b</code></td>
+  <td>Renvois sans √</td>
+  <td>Regex sur marqueurs de renvoi → <code>racine=''</code> définitivement.</td>
+  <td class="racine-ok">✅ Pour l'identification</td>
+</tr>
+<tr>
+  <td class="nb">8</td>
+  <td><code>04_04</code></td>
+  <td>Longueur de <code>translitt_norm</code> = 3</td>
+  <td><code>normalise_tr(translitt)</code> → si <code>len == 3</code>, la <code>translitt_norm</code>
+  <em>est</em> la racine. ⚠ Opère sur la translittération source : les voyelles longues
+  <em>ā ī ū</em> génèrent des <em>w y</em> parasites.</td>
+  <td class="racine-non">⚠ Problématique</td>
+</tr>
+<tr>
+  <td class="nb">9</td>
+  <td><code>04_05a</code></td>
+  <td>Schèmes YAML trilitères — résiduel général</td>
+  <td>Identique à 04_03aa.</td>
+  <td class="racine-non">🔶 Dépend de <code>normalise_ar</code></td>
+</tr>
+<tr>
+  <td class="nb">10</td>
+  <td><code>04_05b</code></td>
+  <td>Quadrilitères — résiduel général</td>
+  <td>Identique à 04_03ab.</td>
+  <td class="racine-non">🔶 Dépend de <code>normalise_ar</code></td>
+</tr>
+</tbody>
+</table>
+
+<h3 style="margin-top:2em">Problèmes structurels identifiés</h3>
+
+<table>
+<thead>
+<tr>
+  <th>Méthode</th>
+  <th>Opère sur</th>
+  <th>Problème</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>04_04</code></td>
+  <td><code>normalise_tr(translitt)</code></td>
+  <td>Voyelles longues <em>ā ī ū</em> → <em>y w</em> conservées comme consonnes</td>
+</tr>
+<tr>
+  <td><code>04_03aa / 04_03ab / 04_05a / 04_05b</code></td>
+  <td><code>normalise_ar(ar_word)</code></td>
+  <td>Matres lectionis ي و ا non distinguées des consonnes radicales</td>
+</tr>
+<tr>
+  <td><code>04_03a</code> renvoi</td>
+  <td><code>ar_to_tr(normalise_ar(ar_word))</code></td>
+  <td>Même problème + racine réelle dans l'entrée cible, non récupérée</td>
+</tr>
+</tbody>
+</table>
+
+<p style="margin-top:2em; color:#555; font-size:.88em">Mis à jour le 12 avril 2026</p>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<h2 style="margin-top:3em">Modules internes : <code>_01_norm</code>, <code>_01a_trilit</code>, <code>_01b_quadri</code></h2>
+
+<!-- _01_norm.py ─────────────────────────────────────────────────────────── -->
+<h3><code>_01_norm.py</code> — Normalisation de base</h3>
+
+<p><strong>Constantes</strong> : <code>SHADDA</code>, <code>VOWELS</code>, <code>TANWEEN_FATH/DAMM/KASR</code>,
+<code>ALEF</code>, <code>ALEF_MAQSURA</code>, <code>TA_MARBUTA</code>, <code>WAW</code>,
+<code>RADICAL_LETTERS</code> = {ف، ع، ل},
+<code>_AR_CONS</code> : table des 28 consonnes arabes → translittération DIN 31635.</p>
+
+<table>
+<thead><tr><th>Fonction</th><th>Entrée</th><th>Ce qu'elle fait</th></tr></thead>
+<tbody>
+<tr>
+  <td><code>ar_to_tr(s)</code></td>
+  <td>chaîne arabe</td>
+  <td>Traduit consonne par consonne via <code>_AR_CONS</code></td>
+</tr>
+<tr>
+  <td><code>normalise_ar(s, translitt, tanween)</code></td>
+  <td>mot arabe</td>
+  <td>
+    8 règles appliquées dans l'ordre :
+    <table style="margin:.5em 0; font-size:.9em">
+    <thead><tr><th>#</th><th>Opération</th><th>Supprime / transforme</th><th>Exemple</th></tr></thead>
+    <tbody>
+    <tr><td>r1</td><td><code>re.sub('ات$', '', s)</code></td><td>Pluriel féminin régulier final</td><td>كَلِمَات → كَلِم</td></tr>
+    <tr><td>r2</td><td><code>re.sub('ة$', '', s)</code></td><td>Ta marbuta finale</td><td>مَدْرَسَة → مَدْرَس</td></tr>
+    <tr><td>r3</td><td><code>re.sub('يّ$', '', s)</code></td><td>Suffixe de relation masculin</td><td>عَرَبِيّ → عَرَب</td></tr>
+    <tr><td>r4</td><td><code>s.replace('آ', 'ء')</code></td><td>Alif madda → hamza simple</td><td>آمَن → ءَمَن</td></tr>
+    <tr><td>r5</td><td>Boucle : chaque ّ duplique la consonne précédente (en sautant les voyelles)</td><td>Shadda expansé</td><td>كَتَّبَ → كَتَتَبَ</td></tr>
+    <tr><td>r6</td><td><code>re.sub('[أإئؤ]', 'ء', s)</code></td><td>Unification des hamzas</td><td>أَكَلَ، إِبِل، ئ، ؤ → ء</td></tr>
+    <tr><td>r7</td><td>Logique conditionnelle selon <code>tanween</code> + <code>translitt</code></td><td>Suffixes de tanwīn (-an/-in) avec alif/alif maqsura finale</td><td>كِتَابًا → كِتَاب ou كِتَب selon longueur</td></tr>
+    <tr><td>r8</td><td><code>''.join(c for c in s if c not in VOWELS)</code></td><td>Toutes les voyelles courtes (fatha, damma, kasra, sukun, tanwins)</td><td>كَتَبَ → كتب</td></tr>
+    </tbody>
+    </table>
+    <small>⚠ r5 : la shadda suit son diacritique en Unicode — la boucle cherche en arrière le premier caractère hors <code>VOWELS</code> pour savoir quelle consonne dupliquer.<br>
+    ⚠ Les matres lectionis ا و ي ne sont <strong>pas</strong> supprimées (pas des voyelles courtes) — source de faux positifs.</small>
+  </td>
+</tr>
+<tr>
+  <td><code>normalise_tr(t)</code></td>
+  <td>translittération latine</td>
+  <td>
+    5 règles appliquées dans l'ordre :
+    <table style="margin:.5em 0; font-size:.9em">
+    <thead><tr><th>#</th><th>Regex</th><th>Supprime / transforme</th><th>Équivalent arabe</th></tr></thead>
+    <tbody>
+    <tr><td>r1</td><td><code>re.sub(r'āt$', '', t)</code></td><td>Pluriel féminin régulier</td><td>ات$</td></tr>
+    <tr><td>r2</td><td><code>re.sub(r'aẗ$', '', t)</code></td><td>Ta marbuta</td><td>ة$</td></tr>
+    <tr><td>r3</td><td><code>re.sub(r'iyy$', '', t)</code></td><td>Suffixe de relation</td><td>يّ$</td></tr>
+    <tr><td>r4</td><td><code>re.sub(r'^ʾā', 'ʾ', t)</code></td><td>Alif madda initial (de construction)</td><td>آ initial</td></tr>
+    <tr><td>r5</td><td><code>re.sub(r'[aui]', '', t)</code></td><td>Voyelles courtes</td><td>fatha / damma / kasra</td></tr>
+    </tbody>
+    </table>
+    <small>⚠ Limite critique : les voyelles longues <em>ā ī ū</em> et semi-consonnes <em>w y</em> ne sont <strong>pas</strong> supprimées.
+    Ex. : <em>ʾibrīz</em> → <em>ʾbrīz</em> (5 chars au lieu de 3 pour une racine trilitère).</small>
+  </td>
+</tr>
+<tr>
+  <td><code>canon_row(**kwargs)</code></td>
+  <td>champs nommés</td>
+  <td>Retourne un dict avec tous les champs <code>FIELDS_CANON</code> vides par défaut</td>
+</tr>
+</tbody>
+</table>
+
+<!-- _01a_trilit.py ──────────────────────────────────────────────────────── -->
+<h3><code>_01a_trilit.py</code> — Correspondance trilitère par schèmes YAML</h3>
+
+<p>Importe <code>normalise_ar</code> et <code>RADICAL_LETTERS</code> depuis <code>_01_norm</code>.</p>
+
+<table>
+<thead><tr><th>Fonction</th><th>Ce qu'elle fait</th></tr></thead>
+<tbody>
+<tr>
+  <td><code>load_yaml(path)</code></td>
+  <td>Charge le YAML, normalise chaque pattern, ne garde que ceux contenant {ف،ع،ل} → <strong>125 schèmes</strong> utilisables</td>
+</tr>
+<tr>
+  <td><code>corresp_yaml(word_norm, pat_norm)</code></td>
+  <td>
+    Correspondance lettre-à-lettre avec gestion de la gémination (shadda expansé).
+    Après <code>normalise_ar</code>, un schème comme فَعَّال devient فععال (5 chars) et
+    le mot comme حزّاز devient حززاز (5 chars).<br><br>
+    Algorithme (parcours simultané mot + pattern) :
+    <ul style="margin:.4em 0">
+      <li>Longueurs différentes → <code>None</code></li>
+      <li>pat[i] ∈ {ف،ع،ل} <strong>et</strong> pat[i+1] == pat[i] : géminée → word[i] doit == word[i+1] ; absorber 2 positions, 1 seule radicale</li>
+      <li>pat[i] ∈ {ف،ع،ل} (cas simple) : ajouter word[i] comme radicale</li>
+      <li>pat[i] ∉ {ف،ع،ل} (lettre de construction) : word[i] doit être identique, sinon <code>None</code></li>
+    </ul>
+    Retourne la liste des radicales extraites ou <code>None</code>.
+  </td>
+</tr>
+<tr>
+  <td><code>valid_radicales(radicals)</code></td>
+  <td>
+    Valide un triplet de radicales extraites par <code>corresp_yaml</code> :
+    <ul style="margin:.4em 0">
+      <li>Exactement 3 radicales requises</li>
+      <li>R1 ∉ {ا، ي} — lettres de construction / ambiguës en C1</li>
+      <li>R2 ≠ ا — alif ne peut pas être C2</li>
+      <li>R3 ∉ {ا، ى} — alif et alif maqsura exclus en C3</li>
+    </ul>
+  </td>
+</tr>
+<tr>
+  <td><code>decision_finale(candidates)</code></td>
+  <td>
+    Prend le dict <code>{racine: pattern_brut}</code> après filtrage par <code>valid_radicales</code> :
+    <ul style="margin:.4em 0">
+      <li>0 candidat → <code>('aucune', '', '')</code> → entrée reste dans residuel</li>
+      <li>1 candidat → <code>('certaine', racine, scheme)</code> → CSV schemas</li>
+      <li>N candidats → <code>('ambigue', [(racine1, scheme1), …])</code> → CSV manuel</li>
+    </ul>
+  </td>
+</tr>
+</tbody>
+</table>
+
+<!-- _01b_quadri.py ──────────────────────────────────────────────────────── -->
+<h3><code>_01b_quadri.py</code> — Identification des structures quadrilitères</h3>
+
+<p>Module autonome (pas d'import <code>_01_norm</code>).<br>
+<strong>Constantes</strong> : <code>SEMI_VOYELLES</code> = {ا، ي} (و autorisé, radical des verbes assimilés) ·
+<code>C1_REJETEES</code> = {ا، ي، م، ت} (lettres de construction initiales ; ن autorisé).</p>
+
+<table>
+<thead><tr><th>Fonction</th><th>Longueur</th><th>Structures reconnues</th></tr></thead>
+<tbody>
+<tr>
+  <td><code>len_4(w)</code></td>
+  <td>4</td>
+  <td>
+    Contraintes préalables : toutes les positions ∈ consonnes · C1 ∉ C1_REJETEES.<br>
+    Structures testées dans l'ordre :
+    <table style="margin:.4em 0; font-size:.9em">
+    <thead><tr><th>Structure</th><th>Condition</th><th>Racine</th></tr></thead>
+    <tbody>
+    <tr><td>C1C2C1C2</td><td>w[0]==w[2] et w[1]==w[3]</td><td>les 4 chars (bigramme redoublé)</td></tr>
+    <tr><td>C1C2C1C3</td><td>w[0]==w[2] et w[1]≠w[3]</td><td>les 4 chars (C1 répété, C3 nouveau)</td></tr>
+    <tr><td>C1C2C3C3</td><td>w[2]==w[3] et w[0]≠w[2]</td><td>les 4 chars (C3 géminée finale)</td></tr>
+    <tr><td>C1C1C2C3</td><td>w[0]==w[1]</td><td>les 4 chars (C1 géminé en tête)</td></tr>
+    <tr><td>C1C2C3C2</td><td>w[1]==w[3] et w[0]≠w[2]</td><td>les 4 chars (C2 répété en finale)</td></tr>
+    <tr><td>C1C2C3C4</td><td>4 consonnes toutes distinctes</td><td>les 4 chars</td></tr>
+    </tbody>
+    </table>
+  </td>
+</tr>
+<tr>
+  <td><code>len_5(w)</code></td>
+  <td>5</td>
+  <td>
+    Extension en position w[3] (ا، و، ي) ou w[2] (ا، ي) ou géminée interne :
+    <table style="margin:.4em 0; font-size:.9em">
+    <thead><tr><th>Structure</th><th>Condition</th><th>Racine</th></tr></thead>
+    <tbody>
+    <tr><td>C1C2C1اC2</td><td>w[3]==ا · w[0]==w[2] · w[4]==w[1]</td><td>C1C2C1C2</td></tr>
+    <tr><td>C1C2C3اC4</td><td>w[3]==ا · 4 consonnes distinctes en 0,1,2,4</td><td>C1C2C3C4</td></tr>
+    <tr><td>C1C2C1وC3</td><td>w[3]==و · w[0]==w[2] · C3≠C2</td><td>C1C2C1C3</td></tr>
+    <tr><td>C1C2C3وC3</td><td>w[3]==و · w[2]==w[4] · w[0]≠w[2]</td><td>C1C2C3C3</td></tr>
+    <tr><td>C1C2C3وC4</td><td>w[3]==و · 4 consonnes distinctes en 0,1,2,4</td><td>C1C2C3C4</td></tr>
+    <tr><td>C1C2C3يC4</td><td>w[3]==ي · 4 consonnes distinctes en 0,1,2,4</td><td>C1C2C3C4</td></tr>
+    <tr><td>C1C2اC1C2</td><td>w[2]==ا · w[0]==w[3] · w[1]==w[4]</td><td>C1C2C1C2</td></tr>
+    <tr><td>C1C2يC1C2</td><td>w[2]==ي · w[0]==w[3] · w[1]==w[4]</td><td>C1C2C1C2</td></tr>
+    <tr><td>C1C2C3C3C4</td><td>toutes consonnes · w[2]==w[3] · 4 distinctes</td><td>C1C2C3C4 (C3 dédoublée absorbée)</td></tr>
+    </tbody>
+    </table>
+  </td>
+</tr>
+<tr>
+  <td><code>len_6(w)</code></td>
+  <td>6</td>
+  <td>
+    <table style="margin:.4em 0; font-size:.9em">
+    <thead><tr><th>Structure</th><th>Condition</th><th>Racine</th></tr></thead>
+    <tbody>
+    <tr><td>C1C2C1C2ان</td><td>w[4]==ا · w[5]==ن · w[0]==w[2] · w[1]==w[3]</td><td>C1C2C1C2</td></tr>
+    <tr><td>C1C2اC3يC4</td><td>w[2]==ا · w[4]==ي · 4 consonnes distinctes en 0,1,3,5</td><td>C1C2C3C4</td></tr>
+    <tr><td>C1C2اC3يC3</td><td>w[2]==ا · w[4]==ي · w[3]==w[5] (C3 géminée)</td><td>C1C2C3C3</td></tr>
+    </tbody>
+    </table>
+  </td>
+</tr>
+<tr>
+  <td><code>identifier_structure(w)</code></td>
+  <td>4/5/6</td>
+  <td>Point d'entrée unifié — délègue à <code>len_4</code> / <code>len_5</code> / <code>len_6</code> selon <code>len(w)</code> · retourne <code>(structure, racine)</code> ou <code>(None, None)</code></td>
+</tr>
+</tbody>
+</table>
+
+<!-- Hiérarchie ──────────────────────────────────────────────────────────── -->
+<h3>Hiérarchie des dépendances</h3>
+<pre style="background:#f5f5f5; padding:1em; border-radius:4px; font-size:.9em">
+_01_norm.py             ← base de tout
+    ↑
+    ├── _01a_trilit.py  ← importe normalise_ar, RADICAL_LETTERS
+    │       ↑
+    │   04_03aa, 04_05a
+    │
+    └── _01b_quadri.py  ← autonome (aucun import _01_norm)
+            ↑
+        04_03ab, 04_05b
+</pre>
+
+<p style="margin-top:2em; color:#555; font-size:.88em">Mis à jour le 12 avril 2026</p>
+
+</body>
+</html>
